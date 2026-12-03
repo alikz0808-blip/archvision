@@ -1,0 +1,9 @@
+.git
+.claude
+**/node_modules
+**/__pycache__
+frontend/dist
+backend/.venv
+backend/data
+backend/.env
+*.tsbuildinfo

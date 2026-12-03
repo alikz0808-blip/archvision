@@ -1,0 +1,244 @@
+[
+  {
+    "slug": "sagrada-familia",
+    "qid": "Q48435",
+    "name_ru": "Саграда Фамилия",
+    "name_full_ru": "Искупительный храм Святого Семейства",
+    "name_en": "Basílica de la Sagrada Família",
+    "city": "Барселона",
+    "country": "Испания",
+    "coords": {"lat": 41.40369, "lon": 2.17433},
+    "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%A1%D0%B0%D0%B3%D1%80%D0%B0%D0%B4%D0%B0_%D0%A4%D0%B0%D0%BC%D0%B8%D0%BB%D0%B8%D1%8F",
+    "extract_ru": "Искупительный храм Святого Семейства или Саграда Фамилия — католический храм в Барселоне, в районе Эшампле, строящийся с 1882 года.",
+    "architects": ["Антонио Гауди"],
+    "styles": ["каталонский модерн", "неоготика"],
+    "materials": ["камень", "бетон", "древесина", "стекло"],
+    "heritage": ["всемирное наследие", "объект культурного наследия Испании"],
+    "instance_of": ["малая базилика"],
+    "inception": "+1882-03-19T00:00:00Z",
+    "height_m": 172.5,
+    "floors": null,
+    "photos": [
+      {"file": "SF maig 2026.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/SF_maig_2026.jpg/1920px-SF_maig_2026.jpg", "page": "https://commons.wikimedia.org/wiki/File:SF_maig_2026.jpg", "w": 2588, "h": 1786, "author": "Canaan", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"},
+      {"file": "SF maig 2 cropped.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/SF_maig_2_cropped.jpg", "page": "https://commons.wikimedia.org/wiki/File:SF_maig_2_cropped.jpg", "w": 1227, "h": 1786, "author": "Canaan", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+    ],
+    "plan": {"file": "Planta de la Sagrada Família.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Planta_de_la_Sagrada_Fam%C3%ADlia.jpg", "page": "https://commons.wikimedia.org/wiki/File:Planta_de_la_Sagrada_Fam%C3%ADlia.jpg", "w": 1080, "h": 1327, "author": "Antoni Gaudí", "license": "Public domain"},
+    "curated": {
+      "structural_system": {"value": "hybrid_masonry_rc", "note": "Каменные колонны и своды Гауди; части, возведённые с конца XX века, — железобетон и армированный камень"},
+      "building_type": {"value": "religious"}
+    },
+    "notes": ["Строительство ведётся с 1882 года; Гауди руководил им с 1883 года до своей смерти в 1926-м."]
+  },
+  {
+    "slug": "ascension-cathedral-almaty",
+    "qid": "Q1078589",
+    "name_ru": "Вознесенский собор",
+    "name_full_ru": "Вознесенский кафедральный собор",
+    "name_en": "Ascension Cathedral",
+    "city": "Алматы",
+    "country": "Казахстан",
+    "coords": {"lat": 43.258611111111, "lon": 76.953333333333},
+    "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%92%D0%BE%D0%B7%D0%BD%D0%B5%D1%81%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_(%D0%90%D0%BB%D0%BC%D0%B0-%D0%90%D1%82%D0%B0)",
+    "extract_ru": "Вознесенский собор — православный храм в Алма-Ате, один из двух кафедральных соборов Астанайской и Алматинской епархии Русской православной церкви.",
+    "architects": [],
+    "styles": ["эклектика"],
+    "materials": ["древесина"],
+    "heritage": [],
+    "instance_of": ["кафедральный православный собор", "деревянная церковь"],
+    "inception": "+1907-00-00T00:00:00Z",
+    "height_m": null,
+    "floors": null,
+    "photos": [
+      {"file": "Алматы, Вознесенский собор (1).jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B%2C_%D0%92%D0%BE%D0%B7%D0%BD%D0%B5%D1%81%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_%281%29.jpg/1920px-%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B%2C_%D0%92%D0%BE%D0%B7%D0%BD%D0%B5%D1%81%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_%281%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B,_%D0%92%D0%BE%D0%B7%D0%BD%D0%B5%D1%81%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_(1).jpg", "w": 5216, "h": 3906, "author": "Nikolai Bulykin", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+    ],
+    "plan": null,
+    "curated": {
+      "structural_system": {"value": "timber", "note": "Деревянное здание; по Wikidata — деревянная церковь, материал — древесина"},
+      "architect": {"value": "К. А. Борисоглебский (проект), А. П. Зенков (строительство)", "note": "Редакционная справка по открытым источникам — сверить с ru.wikipedia"},
+      "building_type": {"value": "religious"}
+    },
+    "notes": ["Собор пережил Кеминское землетрясение 1911 года — пример поведения деревянной конструкции в зоне высокой сейсмичности."]
+  },
+  {
+    "slug": "sydney-opera-house",
+    "qid": "Q45178",
+    "name_ru": "Сиднейский оперный театр",
+    "name_full_ru": "Сиднейский оперный театр",
+    "name_en": "Sydney Opera House",
+    "city": "Сидней",
+    "country": "Австралия",
+    "coords": {"lat": -33.857058, "lon": 151.214897},
+    "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%B4%D0%BD%D0%B5%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D0%BE%D0%BF%D0%B5%D1%80%D0%BD%D1%8B%D0%B9_%D1%82%D0%B5%D0%B0%D1%82%D1%80",
+    "extract_ru": "Сиднейский оперный театр — оперный театр, дом номер 21 по Круговой набережной в Сиднее, Новый Южный Уэльс, Австралия.",
+    "architects": ["Йёрн Утзон", "Питер Холл"],
+    "styles": ["экспрессионизм"],
+    "materials": ["бетон"],
+    "heritage": ["всемирное наследие", "Австралийский национальный список наследия"],
+    "instance_of": ["оперный театр", "памятник архитектуры"],
+    "inception": "+1973-00-00T00:00:00Z",
+    "opening": "+1973-10-20T00:00:00Z",
+    "height_m": 67,
+    "floors": null,
+    "photos": [
+      {"file": "00 1375 Sydney Opera House (Australia).jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/00_1375_Sydney_Opera_House_%28Australia%29.jpg/1920px-00_1375_Sydney_Opera_House_%28Australia%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:00_1375_Sydney_Opera_House_(Australia).jpg", "w": 3063, "h": 2000, "author": "W. Bulach", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"},
+      {"file": "Sydneyoperahouse at night.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Sydneyoperahouse_at_night.jpg/1920px-Sydneyoperahouse_at_night.jpg", "page": "https://commons.wikimedia.org/wiki/File:Sydneyoperahouse_at_night.jpg", "w": 5831, "h": 3692, "author": "Thomas Adams", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+    ],
+    "plan": null,
+    "curated": {
+      "structural_system": {"value": "rc_shell", "note": "Оболочки «парусов» из сборных железобетонных рёбер на монолитном подиуме"},
+      "building_type": {"value": "public"}
+    },
+    "notes": ["Строительство шло с 1959 по 1973 год; Утзон покинул проект в 1966-м, интерьеры завершала команда Питера Холла."]
+  },
+  {
+    "slug": "guggenheim-bilbao",
+    "qid": "Q179199",
+    "name_ru": "Музей Гуггенхайма в Бильбао",
+    "name_full_ru": "Музей Гуггенхайма в Бильбао",
+    "name_en": "Guggenheim Museum Bilbao",
+    "city": "Бильбао",
+    "country": "Испания",
+    "coords": {"lat": 43.26883, "lon": -2.934099},
+    "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%9C%D1%83%D0%B7%D0%B5%D0%B9_%D0%93%D1%83%D0%B3%D0%B3%D0%B5%D0%BD%D1%85%D0%B0%D0%B9%D0%BC%D0%B0_%D0%B2_%D0%91%D0%B8%D0%BB%D1%8C%D0%B1%D0%B0%D0%BE",
+    "extract_ru": "Музей Гуггенха́йма в Бильба́о — музей современного искусства в Бильбао, стране Басков, Испании. Является одним из филиалов музея современного искусства Соломона Гуггенхайма. Расположен на берегу реки Нервьон.",
+    "architects": ["Фрэнк Гери"],
+    "styles": [],
+    "materials": [],
+    "heritage": [],
+    "instance_of": ["здание музея"],
+    "inception": "+1997-10-18T00:00:00Z",
+    "opening": "+1997-10-18T00:00:00Z",
+    "height_m": null,
+    "floors": null,
+    "photos": [
+      {"file": "Museo Guggenheim, Bilbao (31273245344).jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Museo_Guggenheim%2C_Bilbao_%2831273245344%29.jpg/1920px-Museo_Guggenheim%2C_Bilbao_%2831273245344%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Museo_Guggenheim,_Bilbao_(31273245344).jpg", "w": 4272, "h": 2848, "author": "Naotake Murayama", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0"}
+    ],
+    "plan": null,
+    "curated": {
+      "structural_system": {"value": "steel_frame", "note": "Стальной каркас сложной формы, облицовка титановыми листами, известняком и стеклом"},
+      "style": {"value": "деконструктивизм", "note": "Стиль не указан в Wikidata — редакционная справка"},
+      "building_type": {"value": "public"}
+    },
+    "notes": ["Форма рассчитывалась в авиационной CAD-системе CATIA — один из первых примеров цифрового проектирования в архитектуре."]
+  },
+  {
+    "slug": "fallingwater",
+    "qid": "Q463179",
+    "name_ru": "Дом над водопадом",
+    "name_full_ru": "«Дом над водопадом» (Fallingwater)",
+    "name_en": "Fallingwater",
+    "city": "Милл-Ран, Пенсильвания",
+    "country": "США",
+    "coords": {"lat": 39.90638888888889, "lon": -79.46805555555555},
+    "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%BC_%D0%BD%D0%B0%D0%B4_%D0%B2%D0%BE%D0%B4%D0%BE%D0%BF%D0%B0%D0%B4%D0%BE%D0%BC",
+    "extract_ru": "«Дом над водопа́дом» — загородный дом, построенный в 1936—1939 годах по проекту американского архитектора Фрэнка Ллойда Райта на юго-западе штата Пенсильвания, в 80 километрах к юго-востоку от Питтсбурга, в местности под названием «Медвежий ручей».",
+    "architects": ["Фрэнк Ллойд Райт"],
+    "styles": ["архитектурный модернизм", "органическая архитектура"],
+    "materials": ["железобетон"],
+    "heritage": ["национальный исторический памятник США", "часть объекта всемирного наследия"],
+    "instance_of": ["частный дом", "исторический дом-музей"],
+    "inception": "+1936-00-00T00:00:00Z",
+    "height_m": null,
+    "floors": null,
+    "photos": [
+      {"file": "Fallingwater 2007.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Fallingwater_2007.jpg/1920px-Fallingwater_2007.jpg", "page": "https://commons.wikimedia.org/wiki/File:Fallingwater_2007.jpg", "w": 2957, "h": 1940, "author": "Carol M. Highsmith", "license": "Public domain"},
+      {"file": "Wrightfallingwater.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Wrightfallingwater.jpg/1920px-Wrightfallingwater.jpg", "page": "https://commons.wikimedia.org/wiki/File:Wrightfallingwater.jpg", "w": 1948, "h": 2929, "author": "Sxenko", "license": "CC BY 3.0", "license_url": "https://creativecommons.org/licenses/by/3.0"}
+    ],
+    "plan": {"file": "Fallingwaterfloorplan.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Fallingwaterfloorplan.jpg", "page": "https://commons.wikimedia.org/wiki/File:Fallingwaterfloorplan.jpg", "w": 1150, "h": 719, "author": "Arsenalbubs", "license": "CC0", "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"},
+    "curated": {
+      "structural_system": {"value": "hybrid_masonry_rc", "note": "Железобетонные консольные террасы и стены из местного песчаника"},
+      "building_type": {"value": "residential_single"}
+    },
+    "notes": ["Консоли террас со временем дали прогиб; в 2002 году их усилили преднапряжёнными стальными канатами."]
+  },
+  {
+    "slug": "burj-khalifa",
+    "qid": "Q12495",
+    "name_ru": "Бурдж-Халифа",
+    "name_full_ru": "Бурдж-Халифа",
+    "name_en": "Burj Khalifa",
+    "city": "Дубай",
+    "country": "ОАЭ",
+    "coords": {"lat": 25.197222222222223, "lon": 55.274166666666666},
+    "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%91%D1%83%D1%80%D0%B4%D0%B6-%D0%A5%D0%B0%D0%BB%D0%B8%D1%84%D0%B0",
+    "extract_ru": "«Бурдж-Хали́фа» — сверхвысотный небоскрёб высотой 828 метров в Дубае (ОАЭ), самое высокое и самое многоэтажное здание в мире, а также самое высокое сооружение. Уступчатая форма здания напоминает сталагмит.",
+    "architects": ["Эдриан Смит (SOM)", "Маршалл Страбала", "Джордж Эфстатиу", "Уильям Бейкер (конструктор)"],
+    "styles": ["хай-тек", "неофутуризм"],
+    "materials": ["железобетон", "сталь", "алюминий", "стекло"],
+    "heritage": [],
+    "instance_of": ["небоскрёб"],
+    "inception": "+2004-00-00T00:00:00Z",
+    "opening": "+2010-01-04T00:00:00Z",
+    "height_m": 828,
+    "floors": 163,
+    "photos": [
+      {"file": "Burj Khalifa (16260269606).jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Burj_Khalifa_%2816260269606%29.jpg/1920px-Burj_Khalifa_%2816260269606%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Burj_Khalifa_(16260269606).jpg", "w": 5184, "h": 3456, "author": "Laika ac", "license": "CC BY-SA 2.0", "license_url": "https://creativecommons.org/licenses/by-sa/2.0"}
+    ],
+    "plan": null,
+    "curated": {
+      "structural_system": {"value": "rc_wall", "note": "Ж/б «укреплённое ядро» (buttressed core) с тремя крыльями, стальной шпиль"},
+      "building_type": {"value": "office"}
+    },
+    "notes": ["Y-образный план снижает ветровую нагрузку: крылья «путают» вихри, сходящие с башни."]
+  },
+  {
+    "slug": "bayterek",
+    "qid": "Q804210",
+    "name_ru": "Байтерек",
+    "name_full_ru": "Монумент «Байтерек»",
+    "name_en": "Bayterek",
+    "city": "Астана",
+    "country": "Казахстан",
+    "coords": {"lat": 51.12833333333333, "lon": 71.43055555555556},
+    "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%91%D0%B0%D0%B9%D1%82%D0%B5%D1%80%D0%B5%D0%BA_(%D0%BC%D0%BE%D0%BD%D1%83%D0%BC%D0%B5%D0%BD%D1%82)",
+    "extract_ru": "«Байтере́к» — монумент и смотровая башня в столице Казахстана — Астане. Монумент был построен как символ переноса столицы Казахстана в 1997 году. Входит в список памятников истории и культуры местного значения Астаны.",
+    "architects": ["Норман Фостер", "Акмурза Рустембеков"],
+    "styles": [],
+    "materials": [],
+    "heritage": ["памятник истории и культуры местного значения Астаны"],
+    "instance_of": ["памятник", "смотровая башня"],
+    "inception": null,
+    "opening": "+2002-00-00T00:00:00Z",
+    "height_m": 105,
+    "floors": null,
+    "photos": [
+      {"file": "Baiterek August.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Baiterek_August.jpg/1920px-Baiterek_August.jpg", "page": "https://commons.wikimedia.org/wiki/File:Baiterek_August.jpg", "w": 4000, "h": 6000, "author": "Quarot", "license": "CC0", "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"}
+    ],
+    "plan": null,
+    "curated": {
+      "structural_system": {"value": "steel_frame", "note": "Стальная несущая конструкция «ствола» и шар из стекла на высоте около 97 м"},
+      "opening_year": {"value": 2002, "note": "Год открытия монумента — редакционная справка"},
+      "building_type": {"value": "public"}
+    },
+    "notes": ["Высота 97 м до смотровой площадки отсылает к 1997 году — году переноса столицы."]
+  },
+  {
+    "slug": "hagia-sophia",
+    "qid": "Q12506",
+    "name_ru": "Собор Святой Софии",
+    "name_full_ru": "Айя-София (собор Святой Софии Константинопольской)",
+    "name_en": "Hagia Sophia",
+    "city": "Стамбул",
+    "country": "Турция",
+    "coords": {"lat": 41.00833333333333, "lon": 28.98},
+    "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D0%BE%D1%80_%D0%A1%D0%B2%D1%8F%D1%82%D0%BE%D0%B9_%D0%A1%D0%BE%D1%84%D0%B8%D0%B8_(%D0%9A%D0%BE%D0%BD%D1%81%D1%82%D0%B0%D0%BD%D1%82%D0%B8%D0%BD%D0%BE%D0%BF%D0%BE%D0%BB%D1%8C)",
+    "extract_ru": "Собо́р Свято́й Софи́и — Айя-София — памятник архитектуры в Турции, всемирно известный памятник византийского зодчества, символ «золотого века» Византии. Храм построен в 532—537 годах. Официальное название сейчас — Большая мечеть Айя-София.",
+    "architects": ["Исидор Милетский", "Анфимий из Тралл", "Трдат (восстановление купола)", "Мимар Синан (укрепление)"],
+    "styles": ["византийская архитектура"],
+    "materials": ["кирпич"],
+    "heritage": ["часть объекта всемирного наследия"],
+    "instance_of": ["историческое здание", "мечеть"],
+    "inception": "+0537-12-27T00:00:00Z",
+    "height_m": 55,
+    "floors": null,
+    "photos": [
+      {"file": "Hagia Sophia Mars 2013.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Hagia_Sophia_Mars_2013.jpg/1920px-Hagia_Sophia_Mars_2013.jpg", "page": "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_Mars_2013.jpg", "w": 5514, "h": 3681, "author": "Arild Vågen", "license": "CC BY-SA 3.0", "license_url": "https://creativecommons.org/licenses/by-sa/3.0"}
+    ],
+    "plan": {"file": "Hagia-Sophia-Grundriss.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Hagia-Sophia-Grundriss.jpg/1920px-Hagia-Sophia-Grundriss.jpg", "page": "https://commons.wikimedia.org/wiki/File:Hagia-Sophia-Grundriss.jpg", "w": 4173, "h": 2467, "author": "автор не указан", "license": "Public domain"},
+    "curated": {
+      "structural_system": {"value": "masonry_unreinforced", "note": "Кирпичная и каменная кладка на известковом растворе, кирпичный купол на парусах"},
+      "building_type": {"value": "religious"}
+    },
+    "notes": ["Первый купол обрушился в 558 году после серии землетрясений; позднейшие частичные обрушения были в 989 и 1346 годах. Мимар Синан в XVI веке добавил контрфорсы."]
+  }
+]

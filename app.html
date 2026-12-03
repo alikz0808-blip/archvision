@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STRATA — рабочее пространство</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body class="app">
+  <div class="shell">
+    <aside class="rail" id="rail"></aside>
+    <main class="main">
+      <div class="topbar">
+        <div class="crumbs" id="crumbs"></div>
+        <div class="top-actions">
+          <div class="role-switch" id="roleSwitch"></div>
+          <div class="avatar" title="Демо-пользователь">ДП</div>
+        </div>
+      </div>
+      <div id="view"></div>
+    </main>
+  </div>
+
+  <aside class="drawer glass" id="drawer" aria-hidden="true"></aside>
+  <div class="toast" id="toast"></div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

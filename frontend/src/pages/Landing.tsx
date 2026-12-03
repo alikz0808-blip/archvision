@@ -1,0 +1,115 @@
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { api, type ShowcaseItem } from '../api'
+import Credit from '../components/Credit'
+import { TIER_LABEL } from '../components/ui'
+
+const STEPS = [
+  ['01', 'Фото', 'Загрузите снимок. Из EXIF берутся координаты, дата и направление съёмки.'],
+  ['02', 'Распознавание', 'Claude Vision оценивает несущую систему, этажность, форму плана — только то, что видно на фото.'],
+  ['03', 'Открытые данные', 'OpenStreetMap даёт контур и окружение, Wikidata — архитектора, год, стиль и материалы.'],
+  ['04', 'Слияние', 'Каждое значение — утверждение с источниками и весом. Факт отдельно от гипотезы, конфликты видны.'],
+  ['05', 'Скрининг', 'Класс уязвимости EMS-98 × сейсмичность площадки. Предварительно, без замены экспертизы.'],
+]
+
+export function ObjectCards({ items }: { items: ShowcaseItem[] }) {
+  return (
+    <div className="cards">
+      {items.map(it => (
+        <Link key={it.slug} to={`/examples/${it.slug}`} className="card-obj">
+          <div className="img"><img src={it.photo.url} alt={it.name_ru} loading="lazy" /></div>
+          <div className="meta"><span>{it.city}, {it.country}</span><span className="mono">{it.year ?? '—'}</span></div>
+          <h3>{it.name_ru}</h3>
+          <div className="sub">{it.architects.slice(0, 2).join(', ') || 'архитектор не указан в Wikidata'}</div>
+          <div className="tags">
+            {it.vulnerability_class && <span className="chip">EMS-98: {it.vulnerability_class}</span>}
+            <span className="chip src">{it.risk_tier === 'insufficient_data' ? 'нет данных о сейсмичности' : TIER_LABEL[it.risk_tier]}</span>
+          </div>
+        </Link>
+      ))}
+    </div>
+  )
+}
+
+export default function Landing() {
+  const [items, setItems] = useState<ShowcaseItem[]>([])
+  useEffect(() => { api.showcase().then(setItems).catch(() => {}) }, [])
+  const hero = items.find(i => i.slug === 'sagrada-familia') ?? items[0]
+
+  return (
+    <>
+      <section className="hero">
+        <div className="hero-text">
+          <div>
+            <span className="eyebrow">GASA Vision · прототип 2026</span>
+            <h1>ArchVision <em>AI</em></h1>
+            <p className="lead">Анализ архитектурного объекта по фотографии и открытым данным: конструктив, контекст, генплан и предварительный сейсмический скрининг. Каждый вывод — с источником и степенью достоверности.</p>
+            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+              <Link className="btn" to="/examples">Смотреть разборы →</Link>
+              <Link className="btn ghost" to="/login?register=1">Загрузить своё здание</Link>
+            </div>
+          </div>
+          <div className="hero-meta">
+            <div><b>{items.length || 8}</b><span className="label">разобранных объектов</span></div>
+            <div><b>5</b><span className="label">открытых источников</span></div>
+            <div><b>0</b><span className="label">значений без источника</span></div>
+          </div>
+        </div>
+        <figure className="hero-photo">
+          {hero && <>
+            <img src={hero.photo.url} alt={hero.name_ru} />
+            <figcaption className="cap">
+              <div><span className="eyebrow" style={{ color: 'rgba(255,255,255,.75)' }}>Разбор · {hero.city}</span><b>{hero.name_ru}</b></div>
+              <Credit p={hero.photo} light />
+            </figcaption>
+          </>}
+        </figure>
+      </section>
+
+      <section className="section" id="examples">
+        <div className="wrap">
+          <div className="sec-head">
+            <span className="num">01 / Каталог</span>
+            <h2>Всемирно известные объекты, разобранные системой</h2>
+            <p>Реальные фото с Wikimedia Commons, сведения из Wikidata и Википедии, генпланы по OpenStreetMap. Те же правила слияния и скрининга, что и для ваших загрузок.</p>
+          </div>
+          <ObjectCards items={items} />
+        </div>
+      </section>
+
+      <section className="section" id="method">
+        <div className="wrap">
+          <div className="sec-head">
+            <span className="num">02 / Метод</span>
+            <h2>Как это работает</h2>
+            <p>ИИ не выдаёт «ответ»: система собирает свидетельства из независимых источников и показывает, что подтверждено, что предполагается и где источники расходятся.</p>
+          </div>
+          <div className="steps">
+            {STEPS.map(([n, t, d]) => <div key={n} className="step"><span className="label">{n}</span><h4>{t}</h4><p>{d}</p></div>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="team">
+        <div className="wrap team">
+          <h2>GASA<br />Vision</h2>
+          <div>
+            <span className="eyebrow">Команда</span>
+            <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--ink-2)' }}>
+              Проект ArchVision AI — инструмент для студентов-архитекторов и практиков: быстрый предпроектный разбор здания, сравнение аналогов
+              и первичная оценка сейсмических рисков для регионов вроде Казахстана.
+            </p>
+            <p className="sub">Конструктивная и сейсмическая оценка — предварительный аналитический скрининг, не заменяющий инженерное обследование и экспертизу.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer className="foot">
+        <div className="wrap">
+          <span>© 2026 GASA Vision · ArchVision AI</span>
+          <span>Фото: Wikimedia Commons (авторы и лицензии на страницах объектов) · Карты: © участники OpenStreetMap, ODbL · Сведения: Wikidata (CC0), Википедия (CC BY-SA)</span>
+        </div>
+      </footer>
+    </>
+  )
+}
