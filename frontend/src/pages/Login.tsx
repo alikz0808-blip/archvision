@@ -12,7 +12,7 @@ export default function Login() {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [photo, setPhoto] = useState<ShowcaseItem | null>(null)
-  useEffect(() => { api.showcase().then(xs => setPhoto(xs.find(x => x.slug === 'hagia-sophia') ?? xs[0] ?? null)).catch(() => {}) }, [])
+  useEffect(() => { api.showcase().then(xs => setPhoto(xs.find(x => x.slug === 'hagia-sophia' && x.photo) ?? xs.find(x => x.photo) ?? null)).catch(() => {}) }, [])
   if (user) return <Navigate to="/app" replace />
 
   const submit = async (e: FormEvent) => {
@@ -28,7 +28,7 @@ export default function Login() {
   return (
     <div className="auth-page">
       <figure className="auth-photo hero-photo">
-        {photo && <><img src={photo.photo.url} alt={photo.name_ru} />
+        {photo?.photo && <><img src={photo.photo.url} alt={photo.name_ru} />
           <figcaption className="cap"><div><b>{photo.name_ru}</b></div><Credit p={photo.photo} light /></figcaption></>}
       </figure>
       <form className="auth-card" onSubmit={submit}>

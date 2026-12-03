@@ -1,27 +1,129 @@
-import { Fragment, useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { api, type ShowcaseDetail, type ShowcaseItem, type SitePlan } from '../api'
+import { thumb } from '../thumb'
+import { Fragment, useEffect, useState, type FormEvent } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import { api, download, type CollectionT, type ShowcaseDetail, type SitePlan, type Vocab } from '../api'
+import { useAuth } from '../auth'
 import Credit from '../components/Credit'
+import { CompareButton, GROUP_COLOR, Modal, useToast } from '../components/kit'
 import { FootprintScheme, SitePlanDrawing } from '../components/SitePlan'
 import { ConfBar, StatusChip, TIER_COLOR } from '../components/ui'
-import { ObjectCards } from './Landing'
 
-const SECTIONS = [['passport', 'Паспорт'], ['site', 'Генплан'], ['plan', 'План / схема'], ['analysis', 'Анализ'], ['seismic', 'Сейсмика'], ['sources', 'Источники']]
+const SECTIONS = [['passport', 'Паспорт'], ['site', 'Генплан'], ['plan', 'План / схема'], ['analysis', 'Анализ'], ['seismic', 'Сейсмика'], ['ai', 'ИИ-модель'], ['sources', 'Источники']]
+const FIELD_LABELS: Record<string, string> = {
+  architects: 'Архитекторы (через запятую)', styles: 'Стили (через запятую)', year: 'Год', height_m: 'Высота, м', floors: 'Этажность',
+  structural_system: 'Несущая система', building_type: 'Тип здания', materials: 'Материалы (через запятую)', city: 'Город',
+  country: 'Страна', name_full_ru: 'Полное название', extract_ru: 'Описание', heritage: 'Охранный статус',
+}
 
-export function Examples() {
-  const [items, setItems] = useState<ShowcaseItem[]>([])
-  useEffect(() => { api.showcase().then(setItems).catch(() => {}) }, [])
+function ActionBar({ a }: { a: ShowcaseDetail }) {
+  const { user } = useAuth()
+  const nav = useNavigate()
+  const toast = useToast()
+  const [cols, setCols] = useState<CollectionT[] | null>(null)
+  const [menu, setMenu] = useState(false)
+  const [suggest, setSuggest] = useState(false)
+  const openMenu = async () => {
+    if (!user) { nav('/login'); return }
+    setMenu(m => !m)
+    if (!cols) setCols(await api.collections())
+  }
+  const addTo = async (c: CollectionT) => {
+    await api.addToCollection(c.id, a.slug); setMenu(false); toast(`Добавлено в «${c.title}»`)
+    setCols(await api.collections())
+  }
+  const newCol = async () => {
+    const title = prompt('Название новой коллекции')
+    if (!title) return
+    const c = await api.createCollection({ title }); await addTo(c)
+  }
   return (
-    <section className="section">
-      <div className="wrap">
-        <div className="sec-head">
-          <span className="num">Каталог</span>
-          <h2>Разобранные объекты</h2>
-          <p>Нажмите на объект, чтобы увидеть паспорт, генплан, план, утверждения с источниками и сейсмический скрининг.</p>
-        </div>
-        <ObjectCards items={items} />
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+      <CompareButton slug={a.slug} />
+      <div className="dropdown">
+        <button className="btn ghost" style={{ height: 40 }} onClick={openMenu}>В коллекцию ▾</button>
+        {menu && cols && <div className="dropdown-menu">
+          {cols.map(c => <button key={c.id} onClick={() => addTo(c)}>{c.slugs?.includes(a.slug) ? '✓ ' : ''}{c.title} <span className="mono">({c.count})</span></button>)}
+          <button onClick={newCol}>+ Новая коллекция…</button>
+        </div>}
       </div>
-    </section>
+      <button className="btn ghost" style={{ height: 40 }} onClick={async () => { toast('Готовлю PDF…'); download(await api.objectPdf(a.slug), `archvision-${a.slug}.pdf`) }}>PDF-отчёт</button>
+      <button className="btn ghost" style={{ height: 40 }} onClick={() => (user ? setSuggest(true) : nav('/login'))}>Предложить правку</button>
+      {a.can_edit && <Link className="btn" style={{ height: 40 }} to={`/admin/objects/${a.id}`}>Редактировать</Link>}
+      <SuggestModal open={suggest} onClose={() => setSuggest(false)} slug={a.slug} />
+    </div>
+  )
+}
+
+function SuggestModal({ open, onClose, slug }: { open: boolean; onClose: () => void; slug: string }) {
+  const [field, setField] = useState('year')
+  const [value, setValue] = useState('')
+  const [comment, setComment] = useState('')
+  const [vocab, setVocab] = useState<Vocab | null>(null)
+  const [err, setErr] = useState('')
+  const toast = useToast()
+  useEffect(() => { if (open && !vocab) api.vocab().then(setVocab) }, [open, vocab])
+  const options = field === 'structural_system' ? vocab?.structural_systems : field === 'building_type' ? vocab?.building_types : null
+  const submit = async (e: FormEvent) => {
+    e.preventDefault()
+    if (!value.trim()) { setErr('Укажите значение'); return }
+    try {
+      await api.suggest(slug, { field, value: ['architects', 'styles', 'materials', 'heritage'].includes(field) ? value.split(',').map(s => s.trim()) : value, comment })
+      toast('Правка отправлена на модерацию'); setValue(''); setComment(''); setErr(''); onClose()
+    } catch (ex) { setErr((ex as Error).message) }
+  }
+  return (
+    <Modal open={open} onClose={onClose} title="Предложить правку">
+      <form className="form" onSubmit={submit}>
+        <p className="sub" style={{ margin: 0 }}>Правку проверит редактор. После одобрения она попадёт в каталог и будет помечена как «редакционная справка».</p>
+        <label>Поле<select value={field} onChange={e => { setField(e.target.value); setValue('') }}>
+          {Object.entries(FIELD_LABELS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>
+        <label>Новое значение{options
+          ? <select value={value} onChange={e => setValue(e.target.value)}><option value="">— выберите —</option>{Object.entries(options).filter(([k]) => k !== 'unknown').map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>
+          : field === 'extract_ru' ? <textarea value={value} onChange={e => setValue(e.target.value)} /> : <input value={value} onChange={e => setValue(e.target.value)} />}</label>
+        <label>Источник или обоснование<input value={comment} onChange={e => setComment(e.target.value)} placeholder="ссылка, книга, обмер…" /></label>
+        {err && <div className="form-error">{err}</div>}
+        <button className="btn" type="submit">Отправить на модерацию</button>
+      </form>
+    </Modal>
+  )
+}
+
+function AiSection({ a }: { a: ShowcaseDetail }) {
+  const m = a.ml
+  if (!m) return <p className="sub">Модель ещё не обучена. <Link to="/ai">Перейти на страницу ИИ →</Link></p>
+  const labels: Record<string, string> = { masonry: 'Кладка', concrete: 'Бетон', steel: 'Сталь', timber: 'Дерево' }
+  return (
+    <div style={{ display: 'grid', gap: 32 }}>
+      <div className="two">
+        <div>
+          <span className="eyebrow">Прогноз модели v{m.version}{m.out_of_fold ? ' · объект не участвовал в обучении этой оценки' : ''}</span>
+          <div className="tier-big" style={{ marginTop: 10, color: GROUP_COLOR[m.group] }}>{m.label}</div>
+          {m.truth && <p style={{ fontSize: 15 }}>Эталон в базе: <b>{m.truth_label}</b> — {m.correct ? <span className="ok-mark">модель угадала ✓</span> : <span className="bad-mark">модель ошиблась ✕</span>}</p>}
+          <div style={{ marginTop: 16 }}>
+            {Object.entries(m.probabilities).sort((x, y) => y[1] - x[1]).map(([g, p]) =>
+              <div key={g} className="prob"><span>{labels[g]}</span><span className="track"><i style={{ width: `${p * 100}%`, background: GROUP_COLOR[g] }} /></span><span className="mono">{(p * 100).toFixed(0)}%</span></div>)}
+          </div>
+          <p className="sub">Логистическая регрессия. Соседи (kNN) голосуют за: <b>{labels[m.knn_group]}</b>.</p>
+        </div>
+        <div>
+          <span className="eyebrow">Почему модель так решила</span>
+          <p className="sub">Вклад признаков в итоговый балл класса «{m.label}» (вес × стандартизованное значение):</p>
+          {m.contributions.map(c => (
+            <div key={c.feature} className="prob"><span>{c.label}</span>
+              <span className="track" style={{ position: 'relative' }}><i style={{ width: `${Math.min(100, Math.abs(c.value) * 25)}%`, background: c.value >= 0 ? 'var(--ok)' : 'var(--bad)' }} /></span>
+              <span className="mono">{c.value > 0 ? '+' : ''}{c.value.toFixed(2)}</span></div>))}
+          <Link className="arrow-link" to="/ai">Как устроена модель →</Link>
+        </div>
+      </div>
+      {a.similar && a.similar.length > 0 && <div>
+        <span className="eyebrow" style={{ marginBottom: 14 }}>Похожие здания (близость в пространстве признаков модели)</span>
+        <div className="sim-cards">{a.similar.map(s => (
+          <Link key={s.slug} to={`/examples/${s.slug}`}>
+            {s.photo ? <img src={thumb(s.photo, 500)} alt={s.name_ru} loading="lazy" /> : <div className="img" style={{ aspectRatio: '4/3', background: 'var(--paper-2)' }} />}
+            <b>{s.name_ru}</b><span className="sub">{s.city} · {s.year ?? '—'} · сходство {(s.similarity * 100).toFixed(0)}%</span>
+          </Link>))}</div>
+      </div>}
+    </div>
   )
 }
 
@@ -52,8 +154,8 @@ export default function Example() {
     <>
       <section className="obj-hero">
         <figure className="hero-photo">
-          <img src={a.photos[0].url} alt={a.name_ru} />
-          <figcaption className="cap"><span /><Credit p={a.photos[0]} light /></figcaption>
+          {a.photos[0] ? <><img src={a.photos[0].url} alt={a.name_ru} />
+            <figcaption className="cap"><span /><Credit p={a.photos[0]} light /></figcaption></> : <div style={{ height: '100%', display: 'grid', placeItems: 'center' }} className="mono">фото не добавлено</div>}
         </figure>
         <div className="obj-title">
           <Link to="/examples" className="mono" style={{ textDecoration: 'none' }}>← Каталог объектов</Link>
@@ -63,9 +165,9 @@ export default function Example() {
             <p className="where" style={{ marginBottom: 0 }}>{a.name_full_ru !== a.name_ru ? a.name_full_ru + ' · ' : ''}{a.name_en}</p>
           </div>
           <dl className="passport">
-            <dt>Архитектор</dt><dd>{a.architects.join(', ') || '—'}</dd>
+            <dt>Архитектор</dt><dd>{a.architects.length ? a.architects.map((x, i) => <Fragment key={x.id}>{i ? ', ' : ''}<Link to={`/examples?architect=${x.id}`}>{x.name}</Link></Fragment>) : '—'}</dd>
             <dt>Год</dt><dd>{a.year ?? '—'}</dd>
-            <dt>Стиль</dt><dd>{c('style')?.value_label ?? '—'}</dd>
+            <dt>Стиль</dt><dd>{a.styles.length ? a.styles.map((x, i) => <Fragment key={x.id}>{i ? ', ' : ''}<Link to={`/examples?style=${x.id}`}>{x.name}</Link></Fragment>) : '—'}</dd>
             <dt>Конструкция</dt><dd>{c('structural_system')?.value_label ?? '—'}</dd>
             {c('height_m') && <><dt>Высота</dt><dd>{c('height_m')!.value_label} м</dd></>}
             <dt>Координаты</dt><dd className="mono" style={{ fontSize: 12, textTransform: 'none' }}>{a.coords.lat.toFixed(5)}, {a.coords.lon.toFixed(5)}</dd>
@@ -75,6 +177,7 @@ export default function Example() {
             <div><b>{facts}/{a.claims.length}</b><span className="label">фактов</span></div>
             <div><b>{r.vulnerability_class ?? '—'}</b><span className="label">класс EMS-98</span></div>
           </div>
+          <ActionBar a={a} />
         </div>
       </section>
 
@@ -85,7 +188,7 @@ export default function Example() {
       <div className="wrap">
         <section className="obj-sec" id="passport">
           <div className="sec-head"><span className="num">01 / Паспорт</span><h2>Об объекте</h2>
-            <p>{a.extract_ru} <a href={a.wiki_ru} target="_blank" rel="noreferrer" className="mono" style={{ fontSize: 11 }}>Википедия ↗</a></p></div>
+            <p>{a.extract_ru ?? ''} {a.wiki_ru && <a href={a.wiki_ru} target="_blank" rel="noreferrer" className="mono" style={{ fontSize: 11 }}>Википедия ↗</a>}</p></div>
           <div className="two-1">
             <div style={{ display: 'grid', gap: 20 }}>
               {a.notes.map(n => <p key={n} className="note" style={{ margin: 0 }}>{n}</p>)}
@@ -112,7 +215,7 @@ export default function Example() {
           <div className="sec-head"><span className="num">03 / План</span><h2>{a.plan ? 'План здания' : 'Схема пятна застройки'}</h2>
             <p>{a.plan ? 'Исторический или обмерный план из открытого архива Wikimedia Commons.' : 'Опубликованного плана в открытом доступе нет — схема построена по контуру здания в OpenStreetMap.'}</p></div>
           <div className={a.plan && site && a.footprint ? 'two' : ''}>
-            {a.plan && <figure className="plan-img"><img src={a.plan.url} alt={`План: ${a.name_ru}`} /><figcaption><span className="credit">План: {a.plan.author} · {a.plan.license} · <a href={a.plan.page} target="_blank" rel="noreferrer">Wikimedia Commons</a></span></figcaption></figure>}
+            {a.plan && <figure className="plan-img"><img src={a.plan.url} alt={`План: ${a.name_ru}`} /><figcaption><span className="credit">План: {a.plan.author} · {a.plan.license} · <a href={a.plan.page ?? undefined} target="_blank" rel="noreferrer">Wikimedia Commons</a></span></figcaption></figure>}
             {site && a.footprint && <FootprintScheme plan={site} targetId={a.footprint.id} area={a.footprint.area_m2} dims={[a.footprint.length_m, a.footprint.width_m]} />}
           </div>
         </section>
@@ -176,14 +279,20 @@ export default function Example() {
           </div>
         </section>
 
+        <section className="obj-sec" id="ai">
+          <div className="sec-head"><span className="num">06 / ИИ</span><h2>Что думает модель</h2>
+            <p>Своя модель ArchVision, обученная на объектах каталога, предсказывает тип несущей системы по году, высоте, материалам, типу и широте, а также находит похожие здания.</p></div>
+          <AiSection a={a} />
+        </section>
+
         <section className="obj-sec" id="sources" style={{ borderBottom: 0 }}>
-          <div className="sec-head"><span className="num">06 / Источники</span><h2>Данные и лицензии</h2><p>Все сведения взяты из открытых источников и сохранены как снимок на дату.</p></div>
+          <div className="sec-head"><span className="num">07 / Источники</span><h2>Данные и лицензии</h2><p>Все сведения взяты из открытых источников и сохранены как снимок на дату.</p></div>
           <dl className="passport" style={{ gridTemplateColumns: '200px 1fr' }}>
-            <dt>Wikidata</dt><dd><a href={a.sources.wikidata} target="_blank" rel="noreferrer">{a.qid}</a> · CC0</dd>
-            <dt>Википедия</dt><dd><a href={a.wiki_ru} target="_blank" rel="noreferrer">статья</a> · CC BY-SA</dd>
+            {a.sources.wikidata && <><dt>Wikidata</dt><dd><a href={a.sources.wikidata} target="_blank" rel="noreferrer">{a.qid}</a> · CC0</dd></>}
+            {a.wiki_ru && <><dt>Википедия</dt><dd><a href={a.wiki_ru} target="_blank" rel="noreferrer">статья</a> · CC BY-SA</dd></>}
             <dt>OpenStreetMap</dt><dd>{a.sources.osm_license}{a.sources.osm_retrieved ? ` · снимок ${a.sources.osm_retrieved}` : ''}</dd>
             {a.photos.map((p, i) => <Fragment key={p.file}><dt>Фото {i + 1}</dt><dd><Credit p={p} /></dd></Fragment>)}
-            {a.plan && <><dt>План</dt><dd className="credit">{a.plan.author} · {a.plan.license} · <a href={a.plan.page} target="_blank" rel="noreferrer">Commons</a></dd></>}
+            {a.plan && <><dt>План</dt><dd className="credit">{a.plan.author} · {a.plan.license} · <a href={a.plan.page ?? undefined} target="_blank" rel="noreferrer">Commons</a></dd></>}
             <dt>Справка</dt><dd>Редакционная справка GASA Vision (вес 0.7) — помечена в доказательствах отдельно.</dd>
           </dl>
         </section>

@@ -1,7 +1,9 @@
+import { thumb } from '../thumb'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, type ShowcaseItem } from '../api'
 import Credit from '../components/Credit'
+import { CompareButton } from '../components/kit'
 import { TIER_LABEL } from '../components/ui'
 
 const STEPS = [
@@ -10,6 +12,7 @@ const STEPS = [
   ['03', 'Открытые данные', 'OpenStreetMap даёт контур и окружение, Wikidata — архитектора, год, стиль и материалы.'],
   ['04', 'Слияние', 'Каждое значение — утверждение с источниками и весом. Факт отдельно от гипотезы, конфликты видны.'],
   ['05', 'Скрининг', 'Класс уязвимости EMS-98 × сейсмичность площадки. Предварительно, без замены экспертизы.'],
+  ['06', 'Своя модель', 'Обученная на каталоге модель предсказывает тип конструкции и находит похожие здания. Метрики — на странице «ИИ».'],
 ]
 
 export function ObjectCards({ items }: { items: ShowcaseItem[] }) {
@@ -17,14 +20,16 @@ export function ObjectCards({ items }: { items: ShowcaseItem[] }) {
     <div className="cards">
       {items.map(it => (
         <Link key={it.slug} to={`/examples/${it.slug}`} className="card-obj">
-          <div className="img"><img src={it.photo.url} alt={it.name_ru} loading="lazy" /></div>
-          <div className="meta"><span>{it.city}, {it.country}</span><span className="mono">{it.year ?? '—'}</span></div>
-          <h3>{it.name_ru}</h3>
-          <div className="sub">{it.architects.slice(0, 2).join(', ') || 'архитектор не указан в Wikidata'}</div>
+          <div className="img">{it.photo ? <img src={thumb(it.photo.url, 500)} alt={it.name_ru} loading="lazy" /> : <div style={{ height: '100%', display: 'grid', placeItems: 'center' }} className="mono">нет фото</div>}</div>
+          <div className="meta"><span>{[it.city, it.country].filter(Boolean).join(', ')}</span><span className="mono">{it.year ?? '—'}</span></div>
+          <h3>{it.name_ru}{it.status === 'draft' ? ' · черновик' : ''}</h3>
+          <div className="sub">{it.architects.slice(0, 2).join(', ') || 'архитектор не указан'}</div>
           <div className="tags">
+            {it.structural_label && <span className="chip">{it.structural_label}</span>}
             {it.vulnerability_class && <span className="chip">EMS-98: {it.vulnerability_class}</span>}
-            <span className="chip src">{it.risk_tier === 'insufficient_data' ? 'нет данных о сейсмичности' : TIER_LABEL[it.risk_tier]}</span>
+            {it.risk_tier !== 'insufficient_data' && <span className="chip src">{TIER_LABEL[it.risk_tier]}</span>}
           </div>
+          <div className="card-actions"><CompareButton slug={it.slug} small /></div>
         </Link>
       ))}
     </div>
@@ -34,7 +39,7 @@ export function ObjectCards({ items }: { items: ShowcaseItem[] }) {
 export default function Landing() {
   const [items, setItems] = useState<ShowcaseItem[]>([])
   useEffect(() => { api.showcase().then(setItems).catch(() => {}) }, [])
-  const hero = items.find(i => i.slug === 'sagrada-familia') ?? items[0]
+  const hero = items.find(i => i.slug === 'sagrada-familia' && i.photo) ?? items.find(i => i.photo)
 
   return (
     <>
@@ -57,10 +62,10 @@ export default function Landing() {
         </div>
         <figure className="hero-photo">
           {hero && <>
-            <img src={hero.photo.url} alt={hero.name_ru} />
+            <img src={hero.photo!.url} alt={hero.name_ru} />
             <figcaption className="cap">
               <div><span className="eyebrow" style={{ color: 'rgba(255,255,255,.75)' }}>Разбор · {hero.city}</span><b>{hero.name_ru}</b></div>
-              <Credit p={hero.photo} light />
+              <Credit p={hero.photo!} light />
             </figcaption>
           </>}
         </figure>
@@ -73,7 +78,8 @@ export default function Landing() {
             <h2>Всемирно известные объекты, разобранные системой</h2>
             <p>Реальные фото с Wikimedia Commons, сведения из Wikidata и Википедии, генпланы по OpenStreetMap. Те же правила слияния и скрининга, что и для ваших загрузок.</p>
           </div>
-          <ObjectCards items={items} />
+          <ObjectCards items={items.slice(0, 8)} />
+          <div style={{ marginTop: 24, display: 'flex', gap: 20, flexWrap: 'wrap' }}><Link className="arrow-link" to="/examples">Весь каталог ({items.length}) →</Link><Link className="arrow-link" to="/map">Карта объектов →</Link><Link className="arrow-link" to="/timeline">Хронология →</Link><Link className="arrow-link" to="/stats">Статистика →</Link></div>
         </div>
       </section>
 

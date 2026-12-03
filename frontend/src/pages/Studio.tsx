@@ -6,7 +6,7 @@ import { AuthedImage, ConfBar, Icon, Ring, StatusChip, TIER_COLOR, fmtDate } fro
 
 const TABS = [['overview', 'Сводка'], ['evidence', 'Доказательства'], ['seismic', 'Сейсмика'], ['versions', 'Версии']] as const
 type Tab = typeof TABS[number][0]
-const MODULE_NAMES: Record<string, string> = { M0: 'Ingest', M1: 'Классификация', M2: 'Геолокация', M3: 'Знания', M5: 'Сейсмика' }
+const MODULE_NAMES: Record<string, string> = { M0: 'Ingest', M1: 'Классификация', M2: 'Геолокация', M3: 'Знания', ML: 'Своя модель', M5: 'Сейсмика' }
 const MODULE_STATUS: Record<string, string> = { done: 'готово', cached: 'из кеша', partial: 'частично', skipped: 'пропущен', failed: 'ошибка' }
 const TRIGGERS: Record<string, string> = { initial: 'первичный анализ', claim_asserted: 'ручное утверждение', manual_rerun: 'повторный прогон' }
 

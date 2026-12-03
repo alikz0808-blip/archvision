@@ -13,8 +13,12 @@ export default function Shell() {
         <NavLink end className={item} to="/app">{Icon.hub}<span className="lbl">Мои объекты</span></NavLink>
         <NavLink className={item} to="/app/new">{Icon.plus}<span className="lbl">Новый анализ</span></NavLink>
         <NavLink className={item} to="/app/favorites">{Icon.star}<span className="lbl">Избранное</span></NavLink>
+        <NavLink className={item} to="/app/collections">{Icon.star}<span className="lbl">Коллекции</span></NavLink>
+        <NavLink className={item} to="/app/suggestions">{Icon.arrow}<span className="lbl">Мои правки</span></NavLink>
         <span className="rail-sep" />
-        <NavLink className={item} to="/examples">{Icon.arrow}<span className="lbl">Каталог примеров</span></NavLink>
+        <NavLink className={item} to="/examples">{Icon.arrow}<span className="lbl">Каталог</span></NavLink>
+        <NavLink className={item} to="/compare">{Icon.arrow}<span className="lbl">Сравнение</span></NavLink>
+        <NavLink className={item} to="/ai">{Icon.arrow}<span className="lbl">ИИ-модель</span></NavLink>
         <button className="rail-btn" onClick={() => { signOut(); nav('/') }}>{Icon.logout}<span className="lbl">Выйти</span></button>
       </aside>
       <main className="main">

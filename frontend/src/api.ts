@@ -1,6 +1,6 @@
 // Тонкий клиент к FastAPI. Токен хранится в localStorage.
-export type Role = 'student' | 'architect'
-export interface User { id: number; email: string; name: string; role: Role; role_label: string }
+export type Role = 'student' | 'architect' | 'editor' | 'admin'
+export interface User { id: number; email: string; name: string; role: Role; role_label: string; permissions: string[] }
 export type ClaimStatus = 'fact' | 'hypothesis' | 'conflict' | 'verified' | 'rejected'
 export interface EvidenceItem {
   id: number; source_kind: string; module: string; value: unknown; value_label: string
@@ -41,11 +41,14 @@ export interface Diff {
 }
 interface DiffSide { value_label: string; confidence: number; status: ClaimStatus }
 
-// ---------- Каталог примеров ----------
-export interface Photo { file: string; url: string; page: string; w: number; h: number; author: string; license: string; license_url?: string }
+// ---------- Каталог ----------
+export interface Photo { id?: number; kind?: string; file: string | null; url: string; page: string | null; w: number | null; h: number | null; author: string | null; license: string | null; license_url?: string | null }
+export interface Ref { id: number; name: string }
 export interface ShowcaseItem {
-  slug: string; name_ru: string; name_en: string; city: string; country: string; architects: string[]; year: number | null
-  overall_confidence: number; photo: Photo; risk_tier: string; vulnerability_class: string | null
+  id: number; slug: string; status: string; name_ru: string; name_en: string | null; city: string | null; country: string | null
+  architects: string[]; styles: string[]; year: number | null; height_m: number | null; structural_system: string | null
+  structural_label: string | null; overall_confidence: number; photo: Photo | null; risk_tier: string
+  vulnerability_class: string | null; coords: { lat: number; lon: number }; era?: string | null
 }
 export interface ShowcaseEvidence {
   source_kind: string; source_title: string; reliability: number; module: string; value: unknown; value_label: string
@@ -53,15 +56,78 @@ export interface ShowcaseEvidence {
 }
 export interface ShowcaseClaim extends Omit<Claim, 'id' | 'evidence'> { evidence: ShowcaseEvidence[] }
 export interface Footprint { id: string; name: string | null; area_m2: number; length_m: number; width_m: number; vertices: number; shape: string; contains_point: boolean }
+export interface MLPrediction {
+  group: string; label: string; probability: number; probabilities: Record<string, number>; knn_probabilities: Record<string, number>
+  knn_group: string; contributions: { feature: string; label: string; value: number }[]; structural_system: string
+  out_of_fold?: boolean; truth?: string | null; truth_label?: string; correct?: boolean | null; version: number; algorithm?: string
+}
+export interface Similar { slug: string; similarity: number; group: string; name_ru?: string; city?: string | null; year?: number | null; photo?: string | null }
 export interface ShowcaseDetail {
-  slug: string; qid: string; name_ru: string; name_full_ru: string; name_en: string; city: string; country: string
-  coords: { lat: number; lon: number }; wiki_ru: string; extract_ru: string; photos: Photo[]; plan: Photo | null; notes: string[]
-  architects: string[]; year: number | null; overall_confidence: number; weakest_attribute: string | null
-  claims: ShowcaseClaim[]; footprint: Footprint | null; risk: Risk
-  sources: { wikidata: string; osm_license: string; osm_retrieved: string | null }
+  id: number; slug: string; qid: string | null; status: string; name_ru: string; name_full_ru: string; name_en: string | null
+  city: string | null; country: string | null; coords: { lat: number; lon: number }; wiki_ru: string | null; extract_ru: string | null
+  photos: Photo[]; plan: Photo | null; notes: string[]; architects: Ref[]; styles: Ref[]; year: number | null
+  height_m: number | null; floors: number | null; materials: string[]; structural_system: string | null; era: string | null
+  overall_confidence: number; weakest_attribute: string | null; claims: ShowcaseClaim[]; footprint: Footprint | null; risk: Risk
+  sources: { wikidata: string | null; osm_license: string; osm_retrieved: string | null }
+  ml?: MLPrediction; similar?: Similar[]; can_edit: boolean
 }
 export interface SiteFeature { id: string; k: string; name: string | null; levels: string | null; geom: [number, number][] }
 export interface SitePlan { bbox: number[]; center: [number, number]; features: SiteFeature[]; retrieved: string; license: string }
+export interface CatalogResult {
+  total: number; count: number; items: ShowcaseItem[]
+  facets: { countries: [string, number][]; structures: [string, string, number][]; eras: [string, string, number][];
+    vclasses: [string, number][]; styles: [number, string][]; architects: [number, string][] }
+}
+export interface MapPoint { slug: string; name_ru: string; city: string | null; year: number | null; lat: number; lon: number; tier: string; group: string | null; photo: string | null }
+export interface TimelineItem { slug: string; name_ru: string; year: number; city: string | null; country: string | null; era: string; group: string | null; architects: string[]; photo: string | null }
+export interface CompareItem extends ShowcaseItem {
+  floors: number | null; footprint: Footprint | null; risk: Risk; claims_total: number; facts: number; materials: string[]; building_type: string | null
+}
+export interface Stats {
+  objects: number; claims: number; facts_share: number; avg_confidence: number
+  by_structure: [string, number][]; by_era: [string, number][]; by_country: [string, number][]; by_vclass: [string, number][]
+  by_tier: [string, number][]; by_source: [string, number][]; top_architects: [string, number][]
+  tallest: { slug: string; name: string; height: number }[]
+}
+export interface CollectionT {
+  id: number; title: string; description: string; is_public: boolean; count: number; created_at: string; user_id: number
+  slugs?: string[]; items?: { slug: string; name_ru: string; city: string | null; year: number | null; note: string; photo: string | null }[]
+}
+export interface Vocab { structural_systems: Record<string, string>; building_types: Record<string, string>; groups: Record<string, string>; eras: [string, string][]; editable_fields: string[] }
+export interface Zone { id: number; place: string; lat: number; lon: number; radius_km: number; intensity: number; source_code: string; reliability: number; note: string }
+export interface MLMetrics {
+  classes: string[]; class_labels: Record<string, string>; k_folds: number; class_counts: Record<string, number>
+  logreg: ModelScore; knn: ModelScore; baseline: ModelScore; train_accuracy_logreg: number
+  loss_history: { epoch: number; loss: number }[]; importance: { feature: string; label: string; weight: number }[]
+  weights: Record<string, Record<string, number>>; train_seconds: number
+}
+export interface ModelScore { accuracy: number; macro_f1: number; confusion: number[][]; per_class: Record<string, { precision: number; recall: number; f1: number; support: number }> }
+export interface MLVersion { id: number; version: number; algorithm: string; n_samples: number; active: boolean; trained_at: string; accuracy: number; macro_f1: number; knn_accuracy: number; baseline_accuracy: number }
+export interface MLStatus {
+  active: (MLVersion & { metrics: MLMetrics; predictions: { slug: string; name: string; label: string; logreg: string; logreg_p: number; knn: string; knn_p: number }[] }) | null
+  versions: MLVersion[]; groups: Record<string, string>; features: { key: string; label: string }[]; min_samples: number; available_samples: number
+}
+export interface AdminObjectRow {
+  id: number; slug: string; name_ru: string; city: string | null; country: string | null; year: number | null; status: string
+  qid: string | null; structural_system: string | null; photos: number; has_plan: boolean; site_features: number
+  pending_suggestions: number; updated_at: string; photo: string | null
+}
+export interface AdminObject {
+  id: number; slug: string; qid: string | null; status: string; name_ru: string; name_full_ru: string | null; name_en: string | null
+  city: string | null; country: string | null; lat: number; lon: number; year: number | null; height_m: number | null; floors: number | null
+  structural_system: string | null; structural_note: string | null; building_type: string | null; materials: string[]; heritage: string[]
+  notes: string[]; extract_ru: string | null; wiki_ru: string | null; field_sources: Record<string, string>; architects: string[]; styles: string[]
+  photos: { id: number; kind: string; url: string; page: string | null; author: string | null; license: string | null; position: number }[]
+  site: { features: number; retrieved: string | null }
+}
+export interface SuggestionRow {
+  id: number; object_id: number; slug: string; object: string; field: string; value: unknown; current: unknown; comment: string
+  status: string; author: string; author_role: string; created_at: string; review_comment: string
+}
+export interface AuditRow { id: number; actor: string; action: string; entity: string; entity_id: string | null; payload: Record<string, unknown>; at: string }
+export interface AdminUser { id: number; email: string; name: string; role: Role; role_label: string; created_at: string }
+export type Filters = Partial<Record<'q' | 'style' | 'architect' | 'country' | 'structure' | 'vclass' | 'era' | 'tier' | 'sort', string>>
+export const qs = (f: Filters) => { const p = new URLSearchParams(); Object.entries(f).forEach(([k, v]) => v && p.set(k, v)); const s = p.toString(); return s ? `?${s}` : '' }
 
 const TOKEN_KEY = 'archvision-token'
 export const token = {
@@ -112,7 +178,62 @@ export const api = {
   favorite: (id: number, on: boolean) => request<void>(`/buildings/${id}/favorite`, { method: on ? 'PUT' : 'DELETE' }),
   media: (id: number) => request<Blob>(`/media/${id}`),
   report: (runId: number) => request<Blob>(`/runs/${runId}/report.pdf`),
-  showcase: () => request<ShowcaseItem[]>('/showcase'),
-  example: (slug: string) => request<ShowcaseDetail>(`/showcase/${slug}`),
-  site: (slug: string) => request<SitePlan>(`/showcase/${slug}/site`),
+  // каталог
+  catalog: (f: Filters = {}) => request<CatalogResult>(`/catalog${qs(f)}`),
+  showcase: () => request<CatalogResult>('/catalog').then(r => r.items),
+  example: (slug: string) => request<ShowcaseDetail>(`/catalog/${slug}`),
+  site: (slug: string) => request<SitePlan>(`/catalog/${slug}/site`),
+  objectPdf: (slug: string) => request<Blob>(`/catalog/${slug}/report.pdf`),
+  csv: (f: Filters) => request<Blob>(`/catalog/export.csv${qs(f)}`),
+  map: () => request<MapPoint[]>('/catalog/map'),
+  timeline: () => request<TimelineItem[]>('/catalog/timeline'),
+  stats: () => request<Stats>('/catalog/stats'),
+  compare: (slugs: string[]) => request<CompareItem[]>(`/compare?slugs=${slugs.join(',')}`),
+  vocab: () => request<Vocab>('/meta/vocab'),
+  zones: () => request<Zone[]>('/zones'),
+  suggest: (slug: string, b: { field: string; value: unknown; comment: string }) =>
+    request<{ id: number }>(`/catalog/${slug}/suggestions`, { method: 'POST', body: JSON.stringify(b) }),
+  mySuggestions: () => request<{ id: number; object: string; slug: string; field: string; value: unknown; status: string; review_comment: string; created_at: string }[]>('/me/suggestions'),
+  // коллекции
+  collections: () => request<CollectionT[]>('/collections'),
+  collection: (id: number) => request<CollectionT>(`/collections/${id}`),
+  createCollection: (b: { title: string; description?: string; is_public?: boolean }) => request<CollectionT>('/collections', { method: 'POST', body: JSON.stringify(b) }),
+  updateCollection: (id: number, b: { title: string; description: string; is_public: boolean }) => request<CollectionT>(`/collections/${id}`, { method: 'PUT', body: JSON.stringify(b) }),
+  deleteCollection: (id: number) => request<void>(`/collections/${id}`, { method: 'DELETE' }),
+  addToCollection: (id: number, slug: string) => request<CollectionT>(`/collections/${id}/items/${slug}`, { method: 'PUT' }),
+  removeFromCollection: (id: number, slug: string) => request<CollectionT>(`/collections/${id}/items/${slug}`, { method: 'DELETE' }),
+  // ML
+  mlStatus: () => request<MLStatus>('/ml/status'),
+  mlTrain: () => request<MLVersion>('/ml/train', { method: 'POST' }),
+  mlActivate: (id: number) => request<void>(`/ml/models/${id}/activate`, { method: 'POST' }),
+  mlPredict: (b: Record<string, unknown>) => request<MLPrediction & { similar: Similar[] }>('/ml/predict', { method: 'POST', body: JSON.stringify(b) }),
+  // админка
+  adminOverview: () => request<{ objects: number; published: number; drafts: number; without_structure: number; without_photo: number; pending_suggestions: number; users: number; zones: number }>('/admin/overview'),
+  adminObjects: () => request<AdminObjectRow[]>('/admin/objects'),
+  adminObject: (id: number) => request<AdminObject>(`/admin/objects/${id}`),
+  adminCreate: (b: Record<string, unknown>) => request<{ id: number; slug: string; site: string | null }>('/admin/objects', { method: 'POST', body: JSON.stringify(b) }),
+  adminUpdate: (id: number, changes: Record<string, unknown>) => request<{ fields: string[] }>(`/admin/objects/${id}`, { method: 'PUT', body: JSON.stringify({ changes }) }),
+  adminStatus: (id: number, status: 'draft' | 'published') => request<void>(`/admin/objects/${id}/status/${status}`, { method: 'POST' }),
+  adminDelete: (id: number) => request<void>(`/admin/objects/${id}`, { method: 'DELETE' }),
+  adminSite: (id: number) => request<{ features: number; retrieved: string }>(`/admin/objects/${id}/site-plan`, { method: 'POST' }),
+  adminAddPhoto: (id: number, b: Record<string, unknown>) => request<void>(`/admin/objects/${id}/photos`, { method: 'POST', body: JSON.stringify(b) }),
+  adminMainPhoto: (pid: number) => request<void>(`/admin/photos/${pid}/main`, { method: 'POST' }),
+  adminDeletePhoto: (pid: number) => request<void>(`/admin/photos/${pid}`, { method: 'DELETE' }),
+  adminSuggestions: (status = 'pending') => request<SuggestionRow[]>(`/admin/suggestions?status=${status}`),
+  adminReview: (id: number, decision: 'approve' | 'reject', comment: string) => request<void>(`/admin/suggestions/${id}/${decision}`, { method: 'POST', body: JSON.stringify({ comment }) }),
+  adminAudit: () => request<AuditRow[]>('/admin/audit?limit=200'),
+  adminAddZone: (b: Record<string, unknown>) => request<void>('/admin/zones', { method: 'POST', body: JSON.stringify(b) }),
+  adminDeleteZone: (id: number) => request<void>(`/admin/zones/${id}`, { method: 'DELETE' }),
+  adminUsers: () => request<AdminUser[]>('/admin/users'),
+  adminSetRole: (id: number, role: Role) => request<void>(`/admin/users/${id}/role`, { method: 'PUT', body: JSON.stringify({ role }) }),
+  adminExport: () => request<unknown[]>('/admin/export.json'),
+}
+
+export const can = (u: User | null, perm: string) => !!u && u.permissions?.includes(perm)
+
+export function download(blob: Blob, name: string) {
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove()
+  setTimeout(() => URL.revokeObjectURL(url), 30_000)
 }

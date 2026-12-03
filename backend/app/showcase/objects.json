@@ -1,244 +1,3637 @@
 [
-  {
-    "slug": "sagrada-familia",
-    "qid": "Q48435",
-    "name_ru": "Саграда Фамилия",
-    "name_full_ru": "Искупительный храм Святого Семейства",
-    "name_en": "Basílica de la Sagrada Família",
-    "city": "Барселона",
-    "country": "Испания",
-    "coords": {"lat": 41.40369, "lon": 2.17433},
-    "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%A1%D0%B0%D0%B3%D1%80%D0%B0%D0%B4%D0%B0_%D0%A4%D0%B0%D0%BC%D0%B8%D0%BB%D0%B8%D1%8F",
-    "extract_ru": "Искупительный храм Святого Семейства или Саграда Фамилия — католический храм в Барселоне, в районе Эшампле, строящийся с 1882 года.",
-    "architects": ["Антонио Гауди"],
-    "styles": ["каталонский модерн", "неоготика"],
-    "materials": ["камень", "бетон", "древесина", "стекло"],
-    "heritage": ["всемирное наследие", "объект культурного наследия Испании"],
-    "instance_of": ["малая базилика"],
-    "inception": "+1882-03-19T00:00:00Z",
-    "height_m": 172.5,
-    "floors": null,
-    "photos": [
-      {"file": "SF maig 2026.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/SF_maig_2026.jpg/1920px-SF_maig_2026.jpg", "page": "https://commons.wikimedia.org/wiki/File:SF_maig_2026.jpg", "w": 2588, "h": 1786, "author": "Canaan", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"},
-      {"file": "SF maig 2 cropped.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/SF_maig_2_cropped.jpg", "page": "https://commons.wikimedia.org/wiki/File:SF_maig_2_cropped.jpg", "w": 1227, "h": 1786, "author": "Canaan", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
-    ],
-    "plan": {"file": "Planta de la Sagrada Família.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Planta_de_la_Sagrada_Fam%C3%ADlia.jpg", "page": "https://commons.wikimedia.org/wiki/File:Planta_de_la_Sagrada_Fam%C3%ADlia.jpg", "w": 1080, "h": 1327, "author": "Antoni Gaudí", "license": "Public domain"},
-    "curated": {
-      "structural_system": {"value": "hybrid_masonry_rc", "note": "Каменные колонны и своды Гауди; части, возведённые с конца XX века, — железобетон и армированный камень"},
-      "building_type": {"value": "religious"}
-    },
-    "notes": ["Строительство ведётся с 1882 года; Гауди руководил им с 1883 года до своей смерти в 1926-м."]
+ {
+  "slug": "sagrada-familia",
+  "qid": "Q48435",
+  "status": "published",
+  "name_ru": "Саграда Фамилия",
+  "name_full_ru": "Искупительный храм Святого Семейства",
+  "name_en": "Basílica de la Sagrada Família",
+  "city": "Барселона",
+  "country": "Испания",
+  "coords": {
+   "lat": 41.40369,
+   "lon": 2.17433
   },
-  {
-    "slug": "ascension-cathedral-almaty",
-    "qid": "Q1078589",
-    "name_ru": "Вознесенский собор",
-    "name_full_ru": "Вознесенский кафедральный собор",
-    "name_en": "Ascension Cathedral",
-    "city": "Алматы",
-    "country": "Казахстан",
-    "coords": {"lat": 43.258611111111, "lon": 76.953333333333},
-    "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%92%D0%BE%D0%B7%D0%BD%D0%B5%D1%81%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_(%D0%90%D0%BB%D0%BC%D0%B0-%D0%90%D1%82%D0%B0)",
-    "extract_ru": "Вознесенский собор — православный храм в Алма-Ате, один из двух кафедральных соборов Астанайской и Алматинской епархии Русской православной церкви.",
-    "architects": [],
-    "styles": ["эклектика"],
-    "materials": ["древесина"],
-    "heritage": [],
-    "instance_of": ["кафедральный православный собор", "деревянная церковь"],
-    "inception": "+1907-00-00T00:00:00Z",
-    "height_m": null,
-    "floors": null,
-    "photos": [
-      {"file": "Алматы, Вознесенский собор (1).jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B%2C_%D0%92%D0%BE%D0%B7%D0%BD%D0%B5%D1%81%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_%281%29.jpg/1920px-%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B%2C_%D0%92%D0%BE%D0%B7%D0%BD%D0%B5%D1%81%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_%281%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B,_%D0%92%D0%BE%D0%B7%D0%BD%D0%B5%D1%81%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_(1).jpg", "w": 5216, "h": 3906, "author": "Nikolai Bulykin", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
-    ],
-    "plan": null,
-    "curated": {
-      "structural_system": {"value": "timber", "note": "Деревянное здание; по Wikidata — деревянная церковь, материал — древесина"},
-      "architect": {"value": "К. А. Борисоглебский (проект), А. П. Зенков (строительство)", "note": "Редакционная справка по открытым источникам — сверить с ru.wikipedia"},
-      "building_type": {"value": "religious"}
-    },
-    "notes": ["Собор пережил Кеминское землетрясение 1911 года — пример поведения деревянной конструкции в зоне высокой сейсмичности."]
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%A1%D0%B0%D0%B3%D1%80%D0%B0%D0%B4%D0%B0_%D0%A4%D0%B0%D0%BC%D0%B8%D0%BB%D0%B8%D1%8F",
+  "extract_ru": "Искупительный храм Святого Семейства или Саграда Фамилия — католический храм в Барселоне, в районе Эшампле, строящийся с 1882 года.",
+  "architects": [
+   "Антонио Гауди"
+  ],
+  "styles": [
+   "каталонский модерн",
+   "неоготика"
+  ],
+  "materials": [
+   "камень",
+   "бетон",
+   "древесина",
+   "стекло"
+  ],
+  "heritage": [
+   "всемирное наследие",
+   "объект культурного наследия Испании"
+  ],
+  "instance_of": [
+   "малая базилика"
+  ],
+  "year": 1882,
+  "height_m": 172.5,
+  "floors": null,
+  "structural_system": "hybrid_masonry_rc",
+  "structural_note": "Каменные колонны и своды Гауди; части, возведённые с конца XX века, — железобетон и армированный камень",
+  "building_type": "religious",
+  "notes": [
+   "Строительство ведётся с 1882 года; Гауди руководил им с 1883 года до своей смерти в 1926-м."
+  ],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "wikidata",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "wikidata",
+   "styles": "wikidata"
   },
-  {
-    "slug": "sydney-opera-house",
-    "qid": "Q45178",
-    "name_ru": "Сиднейский оперный театр",
-    "name_full_ru": "Сиднейский оперный театр",
-    "name_en": "Sydney Opera House",
-    "city": "Сидней",
-    "country": "Австралия",
-    "coords": {"lat": -33.857058, "lon": 151.214897},
-    "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%B4%D0%BD%D0%B5%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D0%BE%D0%BF%D0%B5%D1%80%D0%BD%D1%8B%D0%B9_%D1%82%D0%B5%D0%B0%D1%82%D1%80",
-    "extract_ru": "Сиднейский оперный театр — оперный театр, дом номер 21 по Круговой набережной в Сиднее, Новый Южный Уэльс, Австралия.",
-    "architects": ["Йёрн Утзон", "Питер Холл"],
-    "styles": ["экспрессионизм"],
-    "materials": ["бетон"],
-    "heritage": ["всемирное наследие", "Австралийский национальный список наследия"],
-    "instance_of": ["оперный театр", "памятник архитектуры"],
-    "inception": "+1973-00-00T00:00:00Z",
-    "opening": "+1973-10-20T00:00:00Z",
-    "height_m": 67,
-    "floors": null,
-    "photos": [
-      {"file": "00 1375 Sydney Opera House (Australia).jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/00_1375_Sydney_Opera_House_%28Australia%29.jpg/1920px-00_1375_Sydney_Opera_House_%28Australia%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:00_1375_Sydney_Opera_House_(Australia).jpg", "w": 3063, "h": 2000, "author": "W. Bulach", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"},
-      {"file": "Sydneyoperahouse at night.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Sydneyoperahouse_at_night.jpg/1920px-Sydneyoperahouse_at_night.jpg", "page": "https://commons.wikimedia.org/wiki/File:Sydneyoperahouse_at_night.jpg", "w": 5831, "h": 3692, "author": "Thomas Adams", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
-    ],
-    "plan": null,
-    "curated": {
-      "structural_system": {"value": "rc_shell", "note": "Оболочки «парусов» из сборных железобетонных рёбер на монолитном подиуме"},
-      "building_type": {"value": "public"}
-    },
-    "notes": ["Строительство шло с 1959 по 1973 год; Утзон покинул проект в 1966-м, интерьеры завершала команда Питера Холла."]
-  },
-  {
-    "slug": "guggenheim-bilbao",
-    "qid": "Q179199",
-    "name_ru": "Музей Гуггенхайма в Бильбао",
-    "name_full_ru": "Музей Гуггенхайма в Бильбао",
-    "name_en": "Guggenheim Museum Bilbao",
-    "city": "Бильбао",
-    "country": "Испания",
-    "coords": {"lat": 43.26883, "lon": -2.934099},
-    "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%9C%D1%83%D0%B7%D0%B5%D0%B9_%D0%93%D1%83%D0%B3%D0%B3%D0%B5%D0%BD%D1%85%D0%B0%D0%B9%D0%BC%D0%B0_%D0%B2_%D0%91%D0%B8%D0%BB%D1%8C%D0%B1%D0%B0%D0%BE",
-    "extract_ru": "Музей Гуггенха́йма в Бильба́о — музей современного искусства в Бильбао, стране Басков, Испании. Является одним из филиалов музея современного искусства Соломона Гуггенхайма. Расположен на берегу реки Нервьон.",
-    "architects": ["Фрэнк Гери"],
-    "styles": [],
-    "materials": [],
-    "heritage": [],
-    "instance_of": ["здание музея"],
-    "inception": "+1997-10-18T00:00:00Z",
-    "opening": "+1997-10-18T00:00:00Z",
-    "height_m": null,
-    "floors": null,
-    "photos": [
-      {"file": "Museo Guggenheim, Bilbao (31273245344).jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Museo_Guggenheim%2C_Bilbao_%2831273245344%29.jpg/1920px-Museo_Guggenheim%2C_Bilbao_%2831273245344%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Museo_Guggenheim,_Bilbao_(31273245344).jpg", "w": 4272, "h": 2848, "author": "Naotake Murayama", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0"}
-    ],
-    "plan": null,
-    "curated": {
-      "structural_system": {"value": "steel_frame", "note": "Стальной каркас сложной формы, облицовка титановыми листами, известняком и стеклом"},
-      "style": {"value": "деконструктивизм", "note": "Стиль не указан в Wikidata — редакционная справка"},
-      "building_type": {"value": "public"}
-    },
-    "notes": ["Форма рассчитывалась в авиационной CAD-системе CATIA — один из первых примеров цифрового проектирования в архитектуре."]
-  },
-  {
-    "slug": "fallingwater",
-    "qid": "Q463179",
-    "name_ru": "Дом над водопадом",
-    "name_full_ru": "«Дом над водопадом» (Fallingwater)",
-    "name_en": "Fallingwater",
-    "city": "Милл-Ран, Пенсильвания",
-    "country": "США",
-    "coords": {"lat": 39.90638888888889, "lon": -79.46805555555555},
-    "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%BC_%D0%BD%D0%B0%D0%B4_%D0%B2%D0%BE%D0%B4%D0%BE%D0%BF%D0%B0%D0%B4%D0%BE%D0%BC",
-    "extract_ru": "«Дом над водопа́дом» — загородный дом, построенный в 1936—1939 годах по проекту американского архитектора Фрэнка Ллойда Райта на юго-западе штата Пенсильвания, в 80 километрах к юго-востоку от Питтсбурга, в местности под названием «Медвежий ручей».",
-    "architects": ["Фрэнк Ллойд Райт"],
-    "styles": ["архитектурный модернизм", "органическая архитектура"],
-    "materials": ["железобетон"],
-    "heritage": ["национальный исторический памятник США", "часть объекта всемирного наследия"],
-    "instance_of": ["частный дом", "исторический дом-музей"],
-    "inception": "+1936-00-00T00:00:00Z",
-    "height_m": null,
-    "floors": null,
-    "photos": [
-      {"file": "Fallingwater 2007.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Fallingwater_2007.jpg/1920px-Fallingwater_2007.jpg", "page": "https://commons.wikimedia.org/wiki/File:Fallingwater_2007.jpg", "w": 2957, "h": 1940, "author": "Carol M. Highsmith", "license": "Public domain"},
-      {"file": "Wrightfallingwater.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Wrightfallingwater.jpg/1920px-Wrightfallingwater.jpg", "page": "https://commons.wikimedia.org/wiki/File:Wrightfallingwater.jpg", "w": 1948, "h": 2929, "author": "Sxenko", "license": "CC BY 3.0", "license_url": "https://creativecommons.org/licenses/by/3.0"}
-    ],
-    "plan": {"file": "Fallingwaterfloorplan.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Fallingwaterfloorplan.jpg", "page": "https://commons.wikimedia.org/wiki/File:Fallingwaterfloorplan.jpg", "w": 1150, "h": 719, "author": "Arsenalbubs", "license": "CC0", "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"},
-    "curated": {
-      "structural_system": {"value": "hybrid_masonry_rc", "note": "Железобетонные консольные террасы и стены из местного песчаника"},
-      "building_type": {"value": "residential_single"}
-    },
-    "notes": ["Консоли террас со временем дали прогиб; в 2002 году их усилили преднапряжёнными стальными канатами."]
-  },
-  {
-    "slug": "burj-khalifa",
-    "qid": "Q12495",
-    "name_ru": "Бурдж-Халифа",
-    "name_full_ru": "Бурдж-Халифа",
-    "name_en": "Burj Khalifa",
-    "city": "Дубай",
-    "country": "ОАЭ",
-    "coords": {"lat": 25.197222222222223, "lon": 55.274166666666666},
-    "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%91%D1%83%D1%80%D0%B4%D0%B6-%D0%A5%D0%B0%D0%BB%D0%B8%D1%84%D0%B0",
-    "extract_ru": "«Бурдж-Хали́фа» — сверхвысотный небоскрёб высотой 828 метров в Дубае (ОАЭ), самое высокое и самое многоэтажное здание в мире, а также самое высокое сооружение. Уступчатая форма здания напоминает сталагмит.",
-    "architects": ["Эдриан Смит (SOM)", "Маршалл Страбала", "Джордж Эфстатиу", "Уильям Бейкер (конструктор)"],
-    "styles": ["хай-тек", "неофутуризм"],
-    "materials": ["железобетон", "сталь", "алюминий", "стекло"],
-    "heritage": [],
-    "instance_of": ["небоскрёб"],
-    "inception": "+2004-00-00T00:00:00Z",
-    "opening": "+2010-01-04T00:00:00Z",
-    "height_m": 828,
-    "floors": 163,
-    "photos": [
-      {"file": "Burj Khalifa (16260269606).jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Burj_Khalifa_%2816260269606%29.jpg/1920px-Burj_Khalifa_%2816260269606%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Burj_Khalifa_(16260269606).jpg", "w": 5184, "h": 3456, "author": "Laika ac", "license": "CC BY-SA 2.0", "license_url": "https://creativecommons.org/licenses/by-sa/2.0"}
-    ],
-    "plan": null,
-    "curated": {
-      "structural_system": {"value": "rc_wall", "note": "Ж/б «укреплённое ядро» (buttressed core) с тремя крыльями, стальной шпиль"},
-      "building_type": {"value": "office"}
-    },
-    "notes": ["Y-образный план снижает ветровую нагрузку: крылья «путают» вихри, сходящие с башни."]
-  },
-  {
-    "slug": "bayterek",
-    "qid": "Q804210",
-    "name_ru": "Байтерек",
-    "name_full_ru": "Монумент «Байтерек»",
-    "name_en": "Bayterek",
-    "city": "Астана",
-    "country": "Казахстан",
-    "coords": {"lat": 51.12833333333333, "lon": 71.43055555555556},
-    "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%91%D0%B0%D0%B9%D1%82%D0%B5%D1%80%D0%B5%D0%BA_(%D0%BC%D0%BE%D0%BD%D1%83%D0%BC%D0%B5%D0%BD%D1%82)",
-    "extract_ru": "«Байтере́к» — монумент и смотровая башня в столице Казахстана — Астане. Монумент был построен как символ переноса столицы Казахстана в 1997 году. Входит в список памятников истории и культуры местного значения Астаны.",
-    "architects": ["Норман Фостер", "Акмурза Рустембеков"],
-    "styles": [],
-    "materials": [],
-    "heritage": ["памятник истории и культуры местного значения Астаны"],
-    "instance_of": ["памятник", "смотровая башня"],
-    "inception": null,
-    "opening": "+2002-00-00T00:00:00Z",
-    "height_m": 105,
-    "floors": null,
-    "photos": [
-      {"file": "Baiterek August.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Baiterek_August.jpg/1920px-Baiterek_August.jpg", "page": "https://commons.wikimedia.org/wiki/File:Baiterek_August.jpg", "w": 4000, "h": 6000, "author": "Quarot", "license": "CC0", "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"}
-    ],
-    "plan": null,
-    "curated": {
-      "structural_system": {"value": "steel_frame", "note": "Стальная несущая конструкция «ствола» и шар из стекла на высоте около 97 м"},
-      "opening_year": {"value": 2002, "note": "Год открытия монумента — редакционная справка"},
-      "building_type": {"value": "public"}
-    },
-    "notes": ["Высота 97 м до смотровой площадки отсылает к 1997 году — году переноса столицы."]
-  },
-  {
-    "slug": "hagia-sophia",
-    "qid": "Q12506",
-    "name_ru": "Собор Святой Софии",
-    "name_full_ru": "Айя-София (собор Святой Софии Константинопольской)",
-    "name_en": "Hagia Sophia",
-    "city": "Стамбул",
-    "country": "Турция",
-    "coords": {"lat": 41.00833333333333, "lon": 28.98},
-    "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D0%BE%D1%80_%D0%A1%D0%B2%D1%8F%D1%82%D0%BE%D0%B9_%D0%A1%D0%BE%D1%84%D0%B8%D0%B8_(%D0%9A%D0%BE%D0%BD%D1%81%D1%82%D0%B0%D0%BD%D1%82%D0%B8%D0%BD%D0%BE%D0%BF%D0%BE%D0%BB%D1%8C)",
-    "extract_ru": "Собо́р Свято́й Софи́и — Айя-София — памятник архитектуры в Турции, всемирно известный памятник византийского зодчества, символ «золотого века» Византии. Храм построен в 532—537 годах. Официальное название сейчас — Большая мечеть Айя-София.",
-    "architects": ["Исидор Милетский", "Анфимий из Тралл", "Трдат (восстановление купола)", "Мимар Синан (укрепление)"],
-    "styles": ["византийская архитектура"],
-    "materials": ["кирпич"],
-    "heritage": ["часть объекта всемирного наследия"],
-    "instance_of": ["историческое здание", "мечеть"],
-    "inception": "+0537-12-27T00:00:00Z",
-    "height_m": 55,
-    "floors": null,
-    "photos": [
-      {"file": "Hagia Sophia Mars 2013.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Hagia_Sophia_Mars_2013.jpg/1920px-Hagia_Sophia_Mars_2013.jpg", "page": "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_Mars_2013.jpg", "w": 5514, "h": 3681, "author": "Arild Vågen", "license": "CC BY-SA 3.0", "license_url": "https://creativecommons.org/licenses/by-sa/3.0"}
-    ],
-    "plan": {"file": "Hagia-Sophia-Grundriss.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Hagia-Sophia-Grundriss.jpg/1920px-Hagia-Sophia-Grundriss.jpg", "page": "https://commons.wikimedia.org/wiki/File:Hagia-Sophia-Grundriss.jpg", "w": 4173, "h": 2467, "author": "автор не указан", "license": "Public domain"},
-    "curated": {
-      "structural_system": {"value": "masonry_unreinforced", "note": "Кирпичная и каменная кладка на известковом растворе, кирпичный купол на парусах"},
-      "building_type": {"value": "religious"}
-    },
-    "notes": ["Первый купол обрушился в 558 году после серии землетрясений; позднейшие частичные обрушения были в 989 и 1346 годах. Мимар Синан в XVI веке добавил контрфорсы."]
+  "photos": [
+   {
+    "file": "SF maig 2026.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/SF_maig_2026.jpg/1920px-SF_maig_2026.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:SF_maig_2026.jpg",
+    "author": "Canaan",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "w": 2588,
+    "h": 1786
+   },
+   {
+    "file": "SF maig 2 cropped.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/SF_maig_2_cropped.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:SF_maig_2_cropped.jpg",
+    "author": "Canaan",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "w": 1227,
+    "h": 1786
+   }
+  ],
+  "plan": {
+   "file": "Planta de la Sagrada Família.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Planta_de_la_Sagrada_Fam%C3%ADlia.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Planta_de_la_Sagrada_Fam%C3%ADlia.jpg",
+   "author": "Antoni Gaudí",
+   "license": "Public domain",
+   "license_url": null,
+   "w": 1080,
+   "h": 1327
   }
+ },
+ {
+  "slug": "ascension-cathedral-almaty",
+  "qid": "Q1078589",
+  "status": "published",
+  "name_ru": "Вознесенский собор",
+  "name_full_ru": "Вознесенский кафедральный собор",
+  "name_en": "Ascension Cathedral",
+  "city": "Алматы",
+  "country": "Казахстан",
+  "coords": {
+   "lat": 43.258611111111,
+   "lon": 76.953333333333
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%92%D0%BE%D0%B7%D0%BD%D0%B5%D1%81%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_(%D0%90%D0%BB%D0%BC%D0%B0-%D0%90%D1%82%D0%B0)",
+  "extract_ru": "Вознесенский собор — православный храм в Алма-Ате, один из двух кафедральных соборов Астанайской и Алматинской епархии Русской православной церкви.",
+  "architects": [
+   "К. А. Борисоглебский (проект), А. П. Зенков (строительство)"
+  ],
+  "styles": [
+   "эклектика"
+  ],
+  "materials": [
+   "древесина"
+  ],
+  "heritage": [],
+  "instance_of": [
+   "кафедральный православный собор",
+   "деревянная церковь"
+  ],
+  "year": 1907,
+  "height_m": null,
+  "floors": null,
+  "structural_system": "timber",
+  "structural_note": "Деревянное здание; по Wikidata — деревянная церковь, материал — древесина",
+  "building_type": "religious",
+  "notes": [
+   "Собор пережил Кеминское землетрясение 1911 года — пример поведения деревянной конструкции в зоне высокой сейсмичности."
+  ],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "wikidata",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "editor",
+   "structural_system": "wikidata",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Алматы, Вознесенский собор (1).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B%2C_%D0%92%D0%BE%D0%B7%D0%BD%D0%B5%D1%81%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_%281%29.jpg/1920px-%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B%2C_%D0%92%D0%BE%D0%B7%D0%BD%D0%B5%D1%81%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_%281%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B,_%D0%92%D0%BE%D0%B7%D0%BD%D0%B5%D1%81%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_(1).jpg",
+    "author": "Nikolai Bulykin",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "w": 5216,
+    "h": 3906
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "sydney-opera-house",
+  "qid": "Q45178",
+  "status": "published",
+  "name_ru": "Сиднейский оперный театр",
+  "name_full_ru": "Сиднейский оперный театр",
+  "name_en": "Sydney Opera House",
+  "city": "Сидней",
+  "country": "Австралия",
+  "coords": {
+   "lat": -33.857058,
+   "lon": 151.214897
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%B4%D0%BD%D0%B5%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D0%BE%D0%BF%D0%B5%D1%80%D0%BD%D1%8B%D0%B9_%D1%82%D0%B5%D0%B0%D1%82%D1%80",
+  "extract_ru": "Сиднейский оперный театр — оперный театр, дом номер 21 по Круговой набережной в Сиднее, Новый Южный Уэльс, Австралия.",
+  "architects": [
+   "Йёрн Утзон",
+   "Питер Холл"
+  ],
+  "styles": [
+   "экспрессионизм"
+  ],
+  "materials": [
+   "бетон"
+  ],
+  "heritage": [
+   "всемирное наследие",
+   "Австралийский национальный список наследия"
+  ],
+  "instance_of": [
+   "оперный театр",
+   "памятник архитектуры"
+  ],
+  "year": 1973,
+  "height_m": 67.0,
+  "floors": null,
+  "structural_system": "rc_shell",
+  "structural_note": "Оболочки «парусов» из сборных железобетонных рёбер на монолитном подиуме",
+  "building_type": "public",
+  "notes": [
+   "Строительство шло с 1959 по 1973 год; Утзон покинул проект в 1966-м, интерьеры завершала команда Питера Холла."
+  ],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "wikidata",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "wikidata",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "00 1375 Sydney Opera House (Australia).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/00_1375_Sydney_Opera_House_%28Australia%29.jpg/1920px-00_1375_Sydney_Opera_House_%28Australia%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:00_1375_Sydney_Opera_House_(Australia).jpg",
+    "author": "W. Bulach",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "w": 3063,
+    "h": 2000
+   },
+   {
+    "file": "Sydneyoperahouse at night.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Sydneyoperahouse_at_night.jpg/1920px-Sydneyoperahouse_at_night.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Sydneyoperahouse_at_night.jpg",
+    "author": "Thomas Adams",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "w": 5831,
+    "h": 3692
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "guggenheim-bilbao",
+  "qid": "Q179199",
+  "status": "published",
+  "name_ru": "Музей Гуггенхайма в Бильбао",
+  "name_full_ru": "Музей Гуггенхайма в Бильбао",
+  "name_en": "Guggenheim Museum Bilbao",
+  "city": "Бильбао",
+  "country": "Испания",
+  "coords": {
+   "lat": 43.26883,
+   "lon": -2.934099
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%9C%D1%83%D0%B7%D0%B5%D0%B9_%D0%93%D1%83%D0%B3%D0%B3%D0%B5%D0%BD%D1%85%D0%B0%D0%B9%D0%BC%D0%B0_%D0%B2_%D0%91%D0%B8%D0%BB%D1%8C%D0%B1%D0%B0%D0%BE",
+  "extract_ru": "Музей Гуггенха́йма в Бильба́о — музей современного искусства в Бильбао, стране Басков, Испании. Является одним из филиалов музея современного искусства Соломона Гуггенхайма. Расположен на берегу реки Нервьон.",
+  "architects": [
+   "Фрэнк Гери"
+  ],
+  "styles": [
+   "деконструктивизм"
+  ],
+  "materials": [],
+  "heritage": [],
+  "instance_of": [
+   "здание музея"
+  ],
+  "year": 1997,
+  "height_m": null,
+  "floors": null,
+  "structural_system": "steel_frame",
+  "structural_note": "Стальной каркас сложной формы, облицовка титановыми листами, известняком и стеклом",
+  "building_type": "public",
+  "notes": [
+   "Форма рассчитывалась в авиационной CAD-системе CATIA — один из первых примеров цифрового проектирования в архитектуре."
+  ],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "wikidata",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "wikidata",
+   "styles": "editor"
+  },
+  "photos": [
+   {
+    "file": "Museo Guggenheim, Bilbao (31273245344).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Museo_Guggenheim%2C_Bilbao_%2831273245344%29.jpg/1920px-Museo_Guggenheim%2C_Bilbao_%2831273245344%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Museo_Guggenheim,_Bilbao_(31273245344).jpg",
+    "author": "Naotake Murayama",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "w": 4272,
+    "h": 2848
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "fallingwater",
+  "qid": "Q463179",
+  "status": "published",
+  "name_ru": "Дом над водопадом",
+  "name_full_ru": "«Дом над водопадом» (Fallingwater)",
+  "name_en": "Fallingwater",
+  "city": "Милл-Ран, Пенсильвания",
+  "country": "США",
+  "coords": {
+   "lat": 39.90638888888889,
+   "lon": -79.46805555555555
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%BC_%D0%BD%D0%B0%D0%B4_%D0%B2%D0%BE%D0%B4%D0%BE%D0%BF%D0%B0%D0%B4%D0%BE%D0%BC",
+  "extract_ru": "«Дом над водопа́дом» — загородный дом, построенный в 1936—1939 годах по проекту американского архитектора Фрэнка Ллойда Райта на юго-западе штата Пенсильвания, в 80 километрах к юго-востоку от Питтсбурга, в местности под названием «Медвежий ручей».",
+  "architects": [
+   "Фрэнк Ллойд Райт"
+  ],
+  "styles": [
+   "архитектурный модернизм",
+   "органическая архитектура"
+  ],
+  "materials": [
+   "железобетон"
+  ],
+  "heritage": [
+   "национальный исторический памятник США",
+   "часть объекта всемирного наследия"
+  ],
+  "instance_of": [
+   "частный дом",
+   "исторический дом-музей"
+  ],
+  "year": 1936,
+  "height_m": null,
+  "floors": null,
+  "structural_system": "hybrid_masonry_rc",
+  "structural_note": "Железобетонные консольные террасы и стены из местного песчаника",
+  "building_type": "residential_single",
+  "notes": [
+   "Консоли террас со временем дали прогиб; в 2002 году их усилили преднапряжёнными стальными канатами."
+  ],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "wikidata",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "wikidata",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Fallingwater 2007.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Fallingwater_2007.jpg/1920px-Fallingwater_2007.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Fallingwater_2007.jpg",
+    "author": "Carol M. Highsmith",
+    "license": "Public domain",
+    "license_url": null,
+    "w": 2957,
+    "h": 1940
+   },
+   {
+    "file": "Wrightfallingwater.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Wrightfallingwater.jpg/1920px-Wrightfallingwater.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Wrightfallingwater.jpg",
+    "author": "Sxenko",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "w": 1948,
+    "h": 2929
+   }
+  ],
+  "plan": {
+   "file": "Fallingwaterfloorplan.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Fallingwaterfloorplan.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Fallingwaterfloorplan.jpg",
+   "author": "Arsenalbubs",
+   "license": "CC0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "w": 1150,
+   "h": 719
+  }
+ },
+ {
+  "slug": "burj-khalifa",
+  "qid": "Q12495",
+  "status": "published",
+  "name_ru": "Бурдж-Халифа",
+  "name_full_ru": "Бурдж-Халифа",
+  "name_en": "Burj Khalifa",
+  "city": "Дубай",
+  "country": "ОАЭ",
+  "coords": {
+   "lat": 25.197222222222223,
+   "lon": 55.274166666666666
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%91%D1%83%D1%80%D0%B4%D0%B6-%D0%A5%D0%B0%D0%BB%D0%B8%D1%84%D0%B0",
+  "extract_ru": "«Бурдж-Хали́фа» — сверхвысотный небоскрёб высотой 828 метров в Дубае (ОАЭ), самое высокое и самое многоэтажное здание в мире, а также самое высокое сооружение. Уступчатая форма здания напоминает сталагмит.",
+  "architects": [
+   "Эдриан Смит (SOM)",
+   "Маршалл Страбала",
+   "Джордж Эфстатиу",
+   "Уильям Бейкер (конструктор)"
+  ],
+  "styles": [
+   "хай-тек",
+   "неофутуризм"
+  ],
+  "materials": [
+   "железобетон",
+   "сталь",
+   "алюминий",
+   "стекло"
+  ],
+  "heritage": [],
+  "instance_of": [
+   "небоскрёб"
+  ],
+  "year": 2004,
+  "height_m": 828.0,
+  "floors": 163,
+  "structural_system": "rc_wall",
+  "structural_note": "Ж/б «укреплённое ядро» (buttressed core) с тремя крыльями, стальной шпиль",
+  "building_type": "office",
+  "notes": [
+   "Y-образный план снижает ветровую нагрузку: крылья «путают» вихри, сходящие с башни."
+  ],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "wikidata",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "wikidata",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Burj Khalifa (16260269606).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Burj_Khalifa_%2816260269606%29.jpg/1920px-Burj_Khalifa_%2816260269606%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Burj_Khalifa_(16260269606).jpg",
+    "author": "Laika ac",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "w": 5184,
+    "h": 3456
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "bayterek",
+  "qid": "Q804210",
+  "status": "published",
+  "name_ru": "Байтерек",
+  "name_full_ru": "Монумент «Байтерек»",
+  "name_en": "Bayterek",
+  "city": "Астана",
+  "country": "Казахстан",
+  "coords": {
+   "lat": 51.12833333333333,
+   "lon": 71.43055555555556
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%91%D0%B0%D0%B9%D1%82%D0%B5%D1%80%D0%B5%D0%BA_(%D0%BC%D0%BE%D0%BD%D1%83%D0%BC%D0%B5%D0%BD%D1%82)",
+  "extract_ru": "«Байтере́к» — монумент и смотровая башня в столице Казахстана — Астане. Монумент был построен как символ переноса столицы Казахстана в 1997 году. Входит в список памятников истории и культуры местного значения Астаны.",
+  "architects": [
+   "Норман Фостер",
+   "Акмурза Рустембеков"
+  ],
+  "styles": [],
+  "materials": [],
+  "heritage": [
+   "памятник истории и культуры местного значения Астаны"
+  ],
+  "instance_of": [
+   "памятник",
+   "смотровая башня"
+  ],
+  "year": 2002,
+  "height_m": 105.0,
+  "floors": null,
+  "structural_system": "steel_frame",
+  "structural_note": "Стальная несущая конструкция «ствола» и шар из стекла на высоте около 97 м",
+  "building_type": "public",
+  "notes": [
+   "Высота 97 м до смотровой площадки отсылает к 1997 году — году переноса столицы."
+  ],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "wikidata",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "wikidata",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Baiterek August.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Baiterek_August.jpg/1920px-Baiterek_August.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Baiterek_August.jpg",
+    "author": "Quarot",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "w": 4000,
+    "h": 6000
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "hagia-sophia",
+  "qid": "Q12506",
+  "status": "published",
+  "name_ru": "Собор Святой Софии",
+  "name_full_ru": "Айя-София (собор Святой Софии Константинопольской)",
+  "name_en": "Hagia Sophia",
+  "city": "Стамбул",
+  "country": "Турция",
+  "coords": {
+   "lat": 41.00833333333333,
+   "lon": 28.98
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D0%BE%D1%80_%D0%A1%D0%B2%D1%8F%D1%82%D0%BE%D0%B9_%D0%A1%D0%BE%D1%84%D0%B8%D0%B8_(%D0%9A%D0%BE%D0%BD%D1%81%D1%82%D0%B0%D0%BD%D1%82%D0%B8%D0%BD%D0%BE%D0%BF%D0%BE%D0%BB%D1%8C)",
+  "extract_ru": "Собо́р Свято́й Софи́и — Айя-София — памятник архитектуры в Турции, всемирно известный памятник византийского зодчества, символ «золотого века» Византии. Храм построен в 532—537 годах. Официальное название сейчас — Большая мечеть Айя-София.",
+  "architects": [
+   "Исидор Милетский",
+   "Анфимий из Тралл",
+   "Трдат (восстановление купола)",
+   "Мимар Синан (укрепление)"
+  ],
+  "styles": [
+   "византийская архитектура"
+  ],
+  "materials": [
+   "кирпич"
+  ],
+  "heritage": [
+   "часть объекта всемирного наследия"
+  ],
+  "instance_of": [
+   "историческое здание",
+   "мечеть"
+  ],
+  "year": 537,
+  "height_m": 55.0,
+  "floors": null,
+  "structural_system": "masonry_unreinforced",
+  "structural_note": "Кирпичная и каменная кладка на известковом растворе, кирпичный купол на парусах",
+  "building_type": "religious",
+  "notes": [
+   "Первый купол обрушился в 558 году после серии землетрясений; позднейшие частичные обрушения были в 989 и 1346 годах. Мимар Синан в XVI веке добавил контрфорсы."
+  ],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "wikidata",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "wikidata",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Hagia Sophia Mars 2013.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Hagia_Sophia_Mars_2013.jpg/1920px-Hagia_Sophia_Mars_2013.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_Mars_2013.jpg",
+    "author": "Arild Vågen",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "w": 5514,
+    "h": 3681
+   }
+  ],
+  "plan": {
+   "file": "Hagia-Sophia-Grundriss.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Hagia-Sophia-Grundriss.jpg/1920px-Hagia-Sophia-Grundriss.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Hagia-Sophia-Grundriss.jpg",
+   "author": "автор не указан",
+   "license": "Public domain",
+   "license_url": null,
+   "w": 4173,
+   "h": 2467
+  }
+ },
+ {
+  "slug": "pantheon",
+  "qid": "Q99309",
+  "status": "published",
+  "name_ru": "Пантеон",
+  "name_full_ru": "Пантеон",
+  "name_en": "Pantheon",
+  "city": "Рим",
+  "country": "Италия",
+  "coords": {
+   "lat": 41.89861111111111,
+   "lon": 12.476944444444445
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D0%BD%D1%82%D0%B5%D0%BE%D0%BD_(%D0%A0%D0%B8%D0%BC)",
+  "extract_ru": "Пантео́н — так называемый «Храм всех богов», памятник истории и архитектуры древнего Рима, построенный между 118 и 128 годами н. э.",
+  "architects": [
+   "Аполлодор из Дамаска"
+  ],
+  "styles": [
+   "архитектура Древнего Рима"
+  ],
+  "materials": [
+   "бетон"
+  ],
+  "heritage": [
+   "культурное наследие Италии"
+  ],
+  "instance_of": [
+   "римский храм",
+   "Roman archaeological site",
+   "малая базилика",
+   "secularized religious building"
+  ],
+  "year": 128,
+  "height_m": 43.3,
+  "floors": null,
+  "structural_system": "masonry_unreinforced",
+  "structural_note": "Неармированный римский бетон и кирпичная кладка; купол без арматуры",
+  "building_type": "religious",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Pantheon (Rome) - Right side and front.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Pantheon_%28Rome%29_-_Right_side_and_front.jpg/1920px-Pantheon_%28Rome%29_-_Right_side_and_front.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Pantheon_(Rome)_-_Right_side_and_front.jpg",
+    "author": "NikonZ7II",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "w": 7512,
+    "h": 6048
+   }
+  ],
+  "plan": {
+   "file": "Dehio 1 Pantheon Floor plan.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Dehio_1_Pantheon_Floor_plan.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Dehio_1_Pantheon_Floor_plan.jpg",
+   "author": "Georg Dehio/Gustav von Bezold",
+   "license": "Public domain",
+   "license_url": null,
+   "w": 1750,
+   "h": 2599
+  }
+ },
+ {
+  "slug": "colosseum",
+  "qid": "Q10285",
+  "status": "published",
+  "name_ru": "Колизей",
+  "name_full_ru": "Колизей",
+  "name_en": "Colosseum",
+  "city": "Roma Capitale",
+  "country": "Италия",
+  "coords": {
+   "lat": 41.890277777778,
+   "lon": 12.492222222222
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BB%D0%B8%D0%B7%D0%B5%D0%B9",
+  "extract_ru": "Колизе́й, или амфитеатр Флавиев — амфитеатр, памятник архитектуры Древнего Рима, наиболее известное и одно из самых грандиозных сооружений Древнего мира, сохранившихся до нашего времени. Находится в Риме, в низине между Эсквилинским, Палатинским и Целиевым холмами.",
+  "architects": [],
+  "styles": [
+   "архитектура Древнего Рима"
+  ],
+  "materials": [
+   "Римский травертин",
+   "вулканический туф",
+   "бетон"
+  ],
+  "heritage": [
+   "культурное наследие Италии"
+  ],
+  "instance_of": [
+   "римский амфитеатр",
+   "археологический памятник",
+   "стадион",
+   "archaeological artifact museum"
+  ],
+  "year": 82,
+  "height_m": 48.0,
+  "floors": null,
+  "structural_system": "masonry_unreinforced",
+  "structural_note": "Травертин, туф и кирпич на растворе, римский бетон",
+  "building_type": "public",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Colosseo 2020.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/1920px-Colosseo_2020.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg",
+    "author": "FeaturedPics",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "w": 12051,
+    "h": 8442
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "notre-dame-de-paris",
+  "qid": "Q2981",
+  "status": "published",
+  "name_ru": "Собор Парижской Богоматери",
+  "name_full_ru": "Собор Парижской Богоматери",
+  "name_en": "Notre-Dame de Paris",
+  "city": "Quartier Notre-Dame",
+  "country": "Франция",
+  "coords": {
+   "lat": 48.853,
+   "lon": 2.3498
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D0%BE%D1%80_%D0%9F%D0%B0%D1%80%D0%B8%D0%B6%D1%81%D0%BA%D0%BE%D0%B9_%D0%91%D0%BE%D0%B3%D0%BE%D0%BC%D0%B0%D1%82%D0%B5%D1%80%D0%B8",
+  "extract_ru": "Собо́р Пари́жской Богома́тери, также Парижский собор Нотр-Да́м или Нотр-Да́м-де-Пари́ — католический храм в центре Парижа, один из символов французской столицы. Кафедральный собор архиепархии Парижа. Расположен в восточной части острова Сите, в 4-м городском округе, на месте первой христианской церкви Парижа — базилики Святого Стефана, построенной, в свою очередь, на фундаменте галло-римского храма Юпитера. Собор представляет собой памятник архитектуры ранней французской готики. Собор возводили по инициативе парижского епископа Мориса де Сюлли в период 1163—1345 годов. Алтарная часть освящена в 1182 году; западный фасад и башни закончены во второй четверти XIII века. С 1235 года вносились большие изменения: обустроены капеллы между контрфорсами нефа ; увеличен размер трансепта ; добавлены капеллы хора и большие аркбутаны деамбулатория. В XIX веке под руководством Виолле-ле-Дюка отреставрирована повреждённая в Революцию скульптурная часть, восстановлены витражные розы нефа и возведён новый шпиль вместо утраченного.",
+  "architects": [
+   "Жан де Шелль",
+   "Пьер де Монтрёй",
+   "Пьер де Шель",
+   "Жан Рави",
+   "Раймон дю Тампль"
+  ],
+  "styles": [
+   "готическая архитектура Франции",
+   "Ранняя готика",
+   "лучистая готика",
+   "классическая готика"
+  ],
+  "materials": [
+   "белый камень"
+  ],
+  "heritage": [
+   "исторический памятник классифицированный"
+  ],
+  "instance_of": [
+   "католический собор",
+   "малая базилика",
+   "приходской храм"
+  ],
+  "year": 1163,
+  "height_m": 69.0,
+  "floors": null,
+  "structural_system": "masonry_unreinforced",
+  "structural_note": "Каменная кладка, готические своды и аркбутаны",
+  "building_type": "religious",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Notre-Dame de Paris 2013-07-24.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Notre-Dame_de_Paris_2013-07-24.jpg/1920px-Notre-Dame_de_Paris_2013-07-24.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Notre-Dame_de_Paris_2013-07-24.jpg",
+    "author": "P e z i",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "w": 3348,
+    "h": 4519
+   }
+  ],
+  "plan": {
+   "file": "Plan.cathedrale.Paris.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Plan.cathedrale.Paris.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Plan.cathedrale.Paris.png",
+   "author": "",
+   "license": "Public domain",
+   "license_url": null,
+   "w": 589,
+   "h": 458
+  }
+ },
+ {
+  "slug": "cologne-cathedral",
+  "qid": "Q4176",
+  "status": "published",
+  "name_ru": "Кёльнский собор",
+  "name_full_ru": "Кёльнский собор",
+  "name_en": "Cologne Cathedral",
+  "city": "Альтштадт-Норд",
+  "country": "Германия",
+  "coords": {
+   "lat": 50.94138888888889,
+   "lon": 6.958333333333333
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%9A%D1%91%D0%BB%D1%8C%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80",
+  "extract_ru": "Кёльнский собор — римско-католический готический собор в немецком городе Кёльне. Занимает четвертое место в списке самых высоких церквей мира и внесён в список объектов Всемирного культурного наследия.",
+  "architects": [
+   "Andreas von Everdingen",
+   "Arnold Wolff",
+   "Варвара Вернер",
+   "Bernhard Hertel",
+   "Эрнст Цвирнер",
+   "Эрвин фон Штейнбах",
+   "Friedrich Adolf Ahlert",
+   "Fritz Schaller",
+   "Hans Alex Güldenpfennig",
+   "Johann Kuene van Franckenberg",
+   "Johannes von Köln",
+   "Карл Фридрих Шинкель",
+   "Kaspar Kraemer",
+   "Master Builder of Cologne Cathedral",
+   "Konrad Kuene",
+   "Герард фон Риле",
+   "Nikolaus van Bueren",
+   "Петр Парлерж",
+   "Richard Voigtel",
+   "Willy Weyres"
+  ],
+  "styles": [
+   "готическая архитектура"
+  ],
+  "materials": [],
+  "heritage": [
+   "всемирное наследие",
+   "памятник архитектуры"
+  ],
+  "instance_of": [
+   "католический собор"
+  ],
+  "year": 1248,
+  "height_m": 157.0,
+  "floors": null,
+  "structural_system": "masonry_unreinforced",
+  "structural_note": "Каменная кладка, готические своды",
+  "building_type": "religious",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Kölner Dom von Osten.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/K%C3%B6lner_Dom_von_Osten.jpg/1920px-K%C3%B6lner_Dom_von_Osten.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:K%C3%B6lner_Dom_von_Osten.jpg",
+    "author": "Thomas Wolf, www.foto-tw.de",
+    "license": "CC BY-SA 3.0 de",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "w": 4589,
+    "h": 7220
+   }
+  ],
+  "plan": {
+   "file": "1911 Britannica-Architecture-Cologne.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/40/1911_Britannica-Architecture-Cologne.png",
+   "page": "https://commons.wikimedia.org/wiki/File:1911_Britannica-Architecture-Cologne.png",
+   "author": "Encyclopædia Britannica, 1911",
+   "license": "Public domain",
+   "license_url": null,
+   "w": 414,
+   "h": 688
+  }
+ },
+ {
+  "slug": "st-peter-s-basilica",
+  "qid": "Q12512",
+  "status": "published",
+  "name_ru": "Собор Святого Петра",
+  "name_full_ru": "Собор Святого Петра",
+  "name_en": "St. Peter's Basilica",
+  "city": "Ватикан",
+  "country": "Ватикан",
+  "coords": {
+   "lat": 41.90222222222222,
+   "lon": 12.453416666666667
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D0%BE%D1%80_%D0%A1%D0%B2%D1%8F%D1%82%D0%BE%D0%B3%D0%BE_%D0%9F%D0%B5%D1%82%D1%80%D0%B0",
+  "extract_ru": "Собор Святого Петра — католический собор, главный храм Римско-католической церкви, центральное и наиболее крупное сооружение Ватикана.\nЭто самая большая из четырёх «великих папских базилик» Рима, вторая по площади христианская церковь в мире. Она занимает первое место в списке семи паломнических базилик Рима.",
+  "architects": [
+   "Микеланджело",
+   "Джулиано да Сангалло",
+   "Донато Браманте",
+   "Рафаэль Санти",
+   "Фра Джованни Джокондо",
+   "Антонио да Сангалло",
+   "Бальдассаре Перуцци",
+   "Бернардо Росселлино",
+   "Джакомо Делла Порта",
+   "Джакомо да Виньола",
+   "Пирро Лигорио",
+   "Карло Мадерна",
+   "Джованни Лоренцо Бернини"
+  ],
+  "styles": [
+   "архитектура Возрождения",
+   "архитектура барокко"
+  ],
+  "materials": [
+   "цемент",
+   "мрамор"
+  ],
+  "heritage": [
+   "часть объекта всемирного наследия"
+  ],
+  "instance_of": [
+   "великая базилика",
+   "Папская базилика",
+   "памятник архитектуры",
+   "приходской храм"
+  ],
+  "year": 1506,
+  "height_m": 136.6,
+  "floors": null,
+  "structural_system": "masonry_unreinforced",
+  "structural_note": "Кирпичная и каменная кладка, кирпичный купол",
+  "building_type": "religious",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Basilica di San Pietro in Vaticano September 2015-1a.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg/1920px-Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg",
+    "author": "Alvesgaspar",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "w": 13066,
+    "h": 6823
+   }
+  ],
+  "plan": {
+   "file": "StPetersplan OttoLeuger1904.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/StPetersplan_OttoLeuger1904.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:StPetersplan_OttoLeuger1904.jpg",
+   "author": "",
+   "license": "Public domain",
+   "license_url": null,
+   "w": 447,
+   "h": 322
+  }
+ },
+ {
+  "slug": "florence-cathedral",
+  "qid": "Q191739",
+  "status": "published",
+  "name_ru": "Санта-Мария-дель-Фьоре",
+  "name_full_ru": "Санта-Мария-дель-Фьоре",
+  "name_en": "Florence Cathedral",
+  "city": "Флоренция",
+  "country": "Италия",
+  "coords": {
+   "lat": 43.77305555555556,
+   "lon": 11.256944444444445
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%A1%D0%B0%D0%BD%D1%82%D0%B0-%D0%9C%D0%B0%D1%80%D0%B8%D1%8F-%D0%B4%D0%B5%D0%BB%D1%8C-%D0%A4%D1%8C%D0%BE%D1%80%D0%B5",
+  "extract_ru": "Собор Санта-Мария-дель-Фьоре — кафедральный собор во Флоренции, столице Тосканы, самое знаменитое из архитектурных сооружений флорентийского кватроченто. Находится в центре города, на Соборной площади. Церковь была заложена 8 сентября 1296 года в день Рождества Пресвятой Девы Марии и посвящена в 1412 году «Святой Деве Марии с цветком лилии в руке».",
+  "architects": [
+   "Арнольфо ди Камбио",
+   "Филиппо Брунеллески",
+   "Эмилио Де Фабрис",
+   "Giovanni di Lapo Ghini",
+   "Андреа Бонайути",
+   "Таддео Гадди",
+   "Benci di Cione Dami",
+   "Neri di Fioravante",
+   "Андреа Пизано",
+   "Франческо Таленти",
+   "Джотто ди Бондоне",
+   "Antonio Ciaccheri"
+  ],
+  "styles": [
+   "архитектура Возрождения",
+   "итальянская готика"
+  ],
+  "materials": [
+   "мрамор",
+   "кирпич"
+  ],
+  "heritage": [
+   "часть объекта всемирного наследия",
+   "культурное наследие Италии"
+  ],
+  "instance_of": [
+   "малая базилика",
+   "кафедральный собор",
+   "музей"
+  ],
+  "year": 1296,
+  "height_m": 114.5,
+  "floors": null,
+  "structural_system": "masonry_unreinforced",
+  "structural_note": "Кирпичный купол Брунеллески, каменная кладка",
+  "building_type": "religious",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Florence Duomo from Michelangelo hill.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Florence_Duomo_from_Michelangelo_hill.jpg/1920px-Florence_Duomo_from_Michelangelo_hill.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Florence_Duomo_from_Michelangelo_hill.jpg",
+    "author": "Petar Milošević",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "w": 3308,
+    "h": 2399
+   }
+  ],
+  "plan": {
+   "file": "SMDFplan36.gif",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/SMDFplan36.gif",
+   "page": "https://commons.wikimedia.org/wiki/File:SMDFplan36.gif",
+   "author": "",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "w": 1772,
+   "h": 1594
+  }
+ },
+ {
+  "slug": "taj-mahal",
+  "qid": "Q9141",
+  "status": "published",
+  "name_ru": "Тадж-Махал",
+  "name_full_ru": "Тадж-Махал",
+  "name_en": "Taj Mahal",
+  "city": "Агра",
+  "country": "Индия",
+  "coords": {
+   "lat": 27.175,
+   "lon": 78.04194444444444
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%A2%D0%B0%D0%B4%D0%B6-%D0%9C%D0%B0%D1%85%D0%B0%D0%BB",
+  "extract_ru": "Тадж-Маха́л — архитектурный ансамбль, находящийся в Агре, Индия, на берегу реки Джамна .\nОсновное здание ансамбля — мавзолей с четырьмя минаретами по углам, а также расположенными по бокам от него мечетью и джавабом. Главные ворота комплекса отделены от его основной части садом.\nВозведён по приказу падишаха империи Великих Моголов Шах Джахана I, в память о жене Мумтаз-Махал, умершей при родах четырнадцатого ребёнка. Позже в мавзолее был похоронен и сам Шах Джахан I.",
+  "architects": [
+   "Устад Ахмад Лахаури"
+  ],
+  "styles": [
+   "исламская архитектура",
+   "архитектура Ирана",
+   "архитектура Великих Моголов"
+  ],
+  "materials": [
+   "мрамор"
+  ],
+  "heritage": [
+   "значительный памятник",
+   "всемирное наследие"
+  ],
+  "instance_of": [
+   "мавзолей",
+   "гробница"
+  ],
+  "year": 1631,
+  "height_m": 73.0,
+  "floors": null,
+  "structural_system": "masonry_unreinforced",
+  "structural_note": "Кирпичная кладка с облицовкой мрамором",
+  "building_type": "religious",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Taj Mahal (Edited).jpeg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Taj_Mahal_%28Edited%29.jpeg/1920px-Taj_Mahal_%28Edited%29.jpeg",
+    "page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_(Edited).jpeg",
+    "author": "Yann; edited by Jim Carter",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "w": 3840,
+    "h": 2525
+   }
+  ],
+  "plan": {
+   "file": "Taj site plan.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Taj_site_plan.png/1920px-Taj_site_plan.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Taj_site_plan.png",
+   "author": "Mcginnly",
+   "license": "Public domain",
+   "license_url": null,
+   "w": 3000,
+   "h": 1245
+  }
+ },
+ {
+  "slug": "parthenon",
+  "qid": "Q10288",
+  "status": "published",
+  "name_ru": "Парфенон",
+  "name_full_ru": "Парфенон",
+  "name_en": "Parthenon",
+  "city": "Афины",
+  "country": "Греция",
+  "coords": {
+   "lat": 37.971527,
+   "lon": 23.726601
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D1%84%D0%B5%D0%BD%D0%BE%D0%BD",
+  "extract_ru": "Парфено́н — памятник древнегреческой архитектуры, расположенный на Афинском акрополе. Главный храм в древних Афинах, посвящённый покровительнице этого города и всей Аттики, богине Афине-Палладе. Построен в 447−438 годах до н. э. архитектором Калликратом по проекту Иктина и украшен в 438−431 годах до н. э. под руководством Фидия при правлении Перикла. Одно из самых знаковых зданий в мире, возможно даже, самое известное — символ Афин «для нас сегодня, как и для греков любой эпохи».\nВ настоящее время находится в полуразрушенном состоянии, ведутся восстановительные работы.",
+  "architects": [
+   "Иктин",
+   "Калликрат",
+   "Фидий"
+  ],
+  "styles": [
+   "дорический ордер",
+   "Периптер"
+  ],
+  "materials": [
+   "Пентелийский мрамор"
+  ],
+  "heritage": [
+   "археологический памятник Греции",
+   "часть объекта всемирного наследия"
+  ],
+  "instance_of": [
+   "древнегреческий храм",
+   "древнегреческий археологический памятник",
+   "religious building ruin"
+  ],
+  "year": -500,
+  "height_m": 13.72,
+  "floors": null,
+  "structural_system": "masonry_unreinforced",
+  "structural_note": "Сухая кладка из мрамора",
+  "building_type": "religious",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "The Parthenon in Athens.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/The_Parthenon_in_Athens.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Parthenon_in_Athens.jpg",
+    "author": "Steve Swayne",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "w": 1144,
+    "h": 804
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "westminster-abbey",
+  "qid": "Q5933",
+  "status": "published",
+  "name_ru": "Вестминстерское аббатство",
+  "name_full_ru": "Вестминстерское аббатство",
+  "name_en": "Westminster Abbey",
+  "city": "Вестминстер",
+  "country": "Великобритания",
+  "coords": {
+   "lat": 51.4994,
+   "lon": -0.127367
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D1%81%D1%82%D0%BC%D0%B8%D0%BD%D1%81%D1%82%D0%B5%D1%80%D1%81%D0%BA%D0%BE%D0%B5_%D0%B0%D0%B1%D0%B1%D0%B0%D1%82%D1%81%D1%82%D0%B2%D0%BE",
+  "extract_ru": "Вестми́нстерское абба́тство, также Коллегиа́льная це́рковь Свято́го Петра́ в Ве́стминстере — готическая церковь в Вестминстере (Лондон).",
+  "architects": [],
+  "styles": [
+   "готическая архитектура",
+   "готика"
+  ],
+  "materials": [],
+  "heritage": [
+   "реестровое здание 1 степени"
+  ],
+  "instance_of": [
+   "англиканский собор",
+   "Royal Peculiar",
+   "монастырский храм",
+   "англиканский храм"
+  ],
+  "year": 901,
+  "height_m": null,
+  "floors": null,
+  "structural_system": "masonry_unreinforced",
+  "structural_note": "Каменная кладка, готические своды",
+  "building_type": "religious",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Westminster-Abbey.JPG",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Westminster-Abbey.JPG/1920px-Westminster-Abbey.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Westminster-Abbey.JPG",
+    "author": "Σπάρτακος",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "w": 3000,
+    "h": 4000
+   }
+  ],
+  "plan": {
+   "file": "36 of 'Places worth seeing in London ... With ... illustrations' (11056451255).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/91/36_of_%27Places_worth_seeing_in_London_..._With_..._illustrations%27_%2811056451255%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:36_of_%27Places_worth_seeing_in_London_..._With_..._illustrations%27_(11056451255).jpg",
+   "author": "The British Library",
+   "license": "No restrictions",
+   "license_url": "https://www.flickr.com/commons/usage/",
+   "w": 1296,
+   "h": 1701
+  }
+ },
+ {
+  "slug": "milan-cathedral",
+  "qid": "Q18068",
+  "status": "published",
+  "name_ru": "Миланский собор",
+  "name_full_ru": "Миланский собор",
+  "name_en": "Milan Cathedral",
+  "city": "Милан",
+  "country": "Италия",
+  "coords": {
+   "lat": 45.463968,
+   "lon": 9.190578
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%9C%D0%B8%D0%BB%D0%B0%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80",
+  "extract_ru": "Мила́нский собо́р, или Собор Рождества Девы Марии , — кафедральный собор, расположенный в историческом центре Милана. Посвящён Рождеству Пресвятой Девы Марии.",
+  "architects": [
+   "Simone da Orsenigo"
+  ],
+  "styles": [
+   "итальянская готика",
+   "пламенеющая готика"
+  ],
+  "materials": [
+   "мрамор"
+  ],
+  "heritage": [
+   "культурное наследие Италии"
+  ],
+  "instance_of": [
+   "католический собор",
+   "туристическая достопримечательность",
+   "христианский храм",
+   "архитектурный ансамбль"
+  ],
+  "year": 1386,
+  "height_m": 108.5,
+  "floors": null,
+  "structural_system": "masonry_unreinforced",
+  "structural_note": "Кирпичная кладка с облицовкой мрамором",
+  "building_type": "religious",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "20110724 Milan Cathedral 5260.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/20110724_Milan_Cathedral_5260.jpg/1920px-20110724_Milan_Cathedral_5260.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:20110724_Milan_Cathedral_5260.jpg",
+    "author": "Jakub Hałun",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "w": 3140,
+    "h": 2728
+   }
+  ],
+  "plan": {
+   "file": "Plan-of-the-Milan-Cathedral.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Plan-of-the-Milan-Cathedral.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Plan-of-the-Milan-Cathedral.png",
+   "author": "Unknown authorUnknown author",
+   "license": "Public domain",
+   "license_url": null,
+   "w": 539,
+   "h": 795
+  }
+ },
+ {
+  "slug": "st-basil-s-cathedral",
+  "qid": "Q129846",
+  "status": "published",
+  "name_ru": "Храм Василия Блаженного",
+  "name_full_ru": "Храм Василия Блаженного",
+  "name_en": "St. Basil's Cathedral",
+  "city": "Тверской район",
+  "country": "Россия",
+  "coords": {
+   "lat": 55.7525,
+   "lon": 37.62305555555555
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%A5%D1%80%D0%B0%D0%BC_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D0%B8%D1%8F_%D0%91%D0%BB%D0%B0%D0%B6%D0%B5%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE",
+  "extract_ru": "Храм Васи́лия Блаже́нного, официально собо́р Покрова́ Пресвято́й Богоро́дицы, что на Рву — православный храм на Красной площади в Москве, памятник русской архитектуры. Построен в 1555—1561 годах.",
+  "architects": [
+   "Постник Яковлев"
+  ],
+  "styles": [
+   "русская архитектура",
+   "шатровый храм"
+  ],
+  "materials": [
+   "кирпич"
+  ],
+  "heritage": [
+   "объект культурного наследия России федерального значения"
+  ],
+  "instance_of": [
+   "православный храм",
+   "памятник архитектуры"
+  ],
+  "year": 1555,
+  "height_m": 47.5,
+  "floors": null,
+  "structural_system": "masonry_unreinforced",
+  "structural_note": "Кирпичная кладка",
+  "building_type": "religious",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "00 0568 Saint Basil's Cathedral - Moscow.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/00_0568_Saint_Basil%27s_Cathedral_-_Moscow.jpg/1920px-00_0568_Saint_Basil%27s_Cathedral_-_Moscow.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:00_0568_Saint_Basil%27s_Cathedral_-_Moscow.jpg",
+    "author": "W. Bulach",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "w": 2000,
+    "h": 3000
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "mausoleum-of-khoja-ahmed-yasawi",
+  "qid": "Q46069",
+  "status": "published",
+  "name_ru": "Мавзолей Ходжи Ахмеда Ясави",
+  "name_full_ru": "Мавзолей Ходжи Ахмеда Ясави",
+  "name_en": "Mausoleum of Khoja Ahmed Yasawi",
+  "city": "Туркестанская область",
+  "country": "Казахстан",
+  "coords": {
+   "lat": 43.2976445,
+   "lon": 68.2710419
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D0%B2%D0%B7%D0%BE%D0%BB%D0%B5%D0%B9_%D0%A5%D0%BE%D0%B4%D0%B6%D0%B8_%D0%90%D1%85%D0%BC%D0%B5%D0%B4%D0%B0_%D0%AF%D1%81%D0%B0%D0%B2%D0%B8",
+  "extract_ru": "Мавзолей Ходжи Ахмеда Ясави — мавзолей на могиле тюркского поэта и основателя суфийского ордена Яссавия Ходжи Ахмеда Ясави, расположенный в городе Туркестане в Туркестанской области Казахстана. Является центральным объектом на территории историко-культурного музея-заповедника «Әзірет Сұлтан» «Хазрет-султан». Находится вблизи ворот «Жеті ата» и мечети Баб Араб.",
+  "architects": [],
+  "styles": [
+   "тимуридская архитектура"
+  ],
+  "materials": [
+   "кирпич"
+  ],
+  "heritage": [
+   "всемирное наследие",
+   "памятник истории и культуры Казахстана республиканского значения"
+  ],
+  "instance_of": [
+   "мавзолей"
+  ],
+  "year": 1400,
+  "height_m": null,
+  "floors": null,
+  "structural_system": "masonry_unreinforced",
+  "structural_note": "Кладка из обожжённого кирпича",
+  "building_type": "religious",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Ханака Ахмеда Ясави 2010 003.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/%D0%A5%D0%B0%D0%BD%D0%B0%D0%BA%D0%B0_%D0%90%D1%85%D0%BC%D0%B5%D0%B4%D0%B0_%D0%AF%D1%81%D0%B0%D0%B2%D0%B8_2010_003.jpg/1920px-%D0%A5%D0%B0%D0%BD%D0%B0%D0%BA%D0%B0_%D0%90%D1%85%D0%BC%D0%B5%D0%B4%D0%B0_%D0%AF%D1%81%D0%B0%D0%B2%D0%B8_2010_003.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%A5%D0%B0%D0%BD%D0%B0%D0%BA%D0%B0_%D0%90%D1%85%D0%BC%D0%B5%D0%B4%D0%B0_%D0%AF%D1%81%D0%B0%D0%B2%D0%B8_2010_003.jpg",
+    "author": "Yuriy75",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "w": 3456,
+    "h": 2592
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "notre-dame-de-chartres",
+  "qid": "Q180274",
+  "status": "published",
+  "name_ru": "Шартрский собор",
+  "name_full_ru": "Шартрский собор",
+  "name_en": "Notre-Dame de Chartres",
+  "city": "Шартр",
+  "country": "Франция",
+  "coords": {
+   "lat": 48.44777777777778,
+   "lon": 1.4877777777777776
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%A8%D0%B0%D1%80%D1%82%D1%80%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80",
+  "extract_ru": "Кафедральный собор Шартрской Богоматери — католический кафедральный собор, расположенный в городе Шартр префектуры департамента Эр и Луар региона Центр — Долина Луары. Находится в 90 км к юго-западу от Парижа и является одним из шедевров готической архитектуры. Здание знаменито своей скульптурой, «шартрским лабиринтом» и раннесредневековыми витражами XII—XIII веков. Собор является центром паломничества к реликвии, хранящейся в храме, традиционно отождествляемой с «Покрывалом Девы Марии» .\nВ 1862 году здание было внесено в список исторических памятников. Более того, оно было одним из первых французских памятников, включенных в 1979 году в Список объектов Всемирного наследия ЮНЕСКО.",
+  "architects": [
+   "Мастер Шартра"
+  ],
+  "styles": [
+   "классическая готика"
+  ],
+  "materials": [],
+  "heritage": [
+   "исторический памятник классифицированный",
+   "всемирное наследие"
+  ],
+  "instance_of": [
+   "католический собор",
+   "малая базилика",
+   "коллекция"
+  ],
+  "year": 1145,
+  "height_m": 113.0,
+  "floors": null,
+  "structural_system": "masonry_unreinforced",
+  "structural_note": "Каменная кладка, готические своды",
+  "building_type": "religious",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Westfassade Chartres.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Westfassade_Chartres.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Westfassade_Chartres.jpg",
+    "author": "BT",
+    "license": "Public domain",
+    "license_url": null,
+    "w": 1920,
+    "h": 2960
+   }
+  ],
+  "plan": {
+   "file": "Plan.cathedrale.Chartres.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Plan.cathedrale.Chartres.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Plan.cathedrale.Chartres.png",
+   "author": "",
+   "license": "Public domain",
+   "license_url": null,
+   "w": 556,
+   "h": 932
+  }
+ },
+ {
+  "slug": "neuschwanstein-castle",
+  "qid": "Q4152",
+  "status": "published",
+  "name_ru": "Нойшванштайн",
+  "name_full_ru": "Нойшванштайн",
+  "name_en": "Neuschwanstein Castle",
+  "city": "Швангау",
+  "country": "Германия",
+  "coords": {
+   "lat": 47.5574885428434,
+   "lon": 10.74944180794
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%9D%D0%BE%D0%B9%D1%88%D0%B2%D0%B0%D0%BD%D1%88%D1%82%D0%B0%D0%B9%D0%BD",
+  "extract_ru": "За́мок Нойшваншта́йн — романтический замок баварского короля Людвига II около городка Фюссен и замка Хоэншвангау в юго-западной Баварии, недалеко от австрийской границы. Одно из самых популярных среди туристов мест на юге Германии. Он послужил прообразом замка спящей красавицы в мультфильмах Disney.",
+  "architects": [
+   "Кристиан Янк",
+   "Эдуард фон Ридель",
+   "Георг фон Дольман",
+   "Julius Hofmann"
+  ],
+  "styles": [
+   "неоготика",
+   "неороманский стиль"
+  ],
+  "materials": [
+   "кирпич",
+   "известняк",
+   "песчаник"
+  ],
+  "heritage": [
+   "памятник архитектуры в Баварии",
+   "часть объекта всемирного наследия"
+  ],
+  "instance_of": [
+   "дворец",
+   "замок",
+   "шато",
+   "музей"
+  ],
+  "year": 1869,
+  "height_m": 65.0,
+  "floors": null,
+  "structural_system": "masonry_unreinforced",
+  "structural_note": "Кирпичная кладка с облицовкой известняком",
+  "building_type": "public",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Neuschwanstein Castle 2024-02.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Neuschwanstein_Castle_2024-02.jpg/1920px-Neuschwanstein_Castle_2024-02.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Neuschwanstein_Castle_2024-02.jpg",
+    "author": "Wilfredo Rodríguez (Wilfredor)",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "w": 15083,
+    "h": 10270
+   }
+  ],
+  "plan": {
+   "file": "Floorplan Neuschwanstein Palas.svg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Floorplan_Neuschwanstein_Palas.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Floorplan_Neuschwanstein_Palas.svg",
+   "author": "Original: PodracerHH Vector:  Sandstorm de",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "w": 616,
+   "h": 358
+  }
+ },
+ {
+  "slug": "leaning-tower-of-pisa",
+  "qid": "Q39054",
+  "status": "published",
+  "name_ru": "Пизанская башня",
+  "name_full_ru": "Пизанская башня",
+  "name_en": "Leaning Tower of Pisa",
+  "city": "Пиза",
+  "country": "Италия",
+  "coords": {
+   "lat": 43.72301,
+   "lon": 10.396624
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%9F%D0%B8%D0%B7%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%B1%D0%B0%D1%88%D0%BD%D1%8F",
+  "extract_ru": "Пиза́нская башня — колокольная башня, часть ансамбля городского собора Санта-Мария-Ассунта в городе Пиза, получившая всемирную известность благодаря непреднамеренному наклону.",
+  "architects": [
+   "Бонанно Пизано",
+   "Guglielmo",
+   "Diotisalvi"
+  ],
+  "styles": [
+   "романская архитектура"
+  ],
+  "materials": [
+   "мрамор",
+   "камень"
+  ],
+  "heritage": [
+   "культурное наследие Италии",
+   "часть объекта всемирного наследия"
+  ],
+  "instance_of": [
+   "достопримечательность",
+   "музей",
+   "церковная башня",
+   "Наклонные башни"
+  ],
+  "year": 1173,
+  "height_m": 58.36,
+  "floors": 9,
+  "structural_system": "masonry_unreinforced",
+  "structural_note": "Каменная кладка, облицовка мрамором",
+  "building_type": "religious",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Campanile Dôme - Pise (IT52) - 2022-08-31 - 20.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Campanile_D%C3%B4me_-_Pise_%28IT52%29_-_2022-08-31_-_20.jpg/1920px-Campanile_D%C3%B4me_-_Pise_%28IT52%29_-_2022-08-31_-_20.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Campanile_D%C3%B4me_-_Pise_(IT52)_-_2022-08-31_-_20.jpg",
+    "author": "Chabe01",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "w": 2601,
+    "h": 5767
+   }
+  ],
+  "plan": {
+   "file": "S03 06 01 008 image 1069.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/S03_06_01_008_image_1069.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:S03_06_01_008_image_1069.jpg",
+   "author": "William Henry Goodyear",
+   "license": "No restrictions",
+   "license_url": null,
+   "w": 965,
+   "h": 1200
+  }
+ },
+ {
+  "slug": "big-ben",
+  "qid": "Q41225",
+  "status": "published",
+  "name_ru": "Биг-Бен",
+  "name_full_ru": "Биг-Бен",
+  "name_en": "Big Ben",
+  "city": "Вестминстер",
+  "country": "Великобритания",
+  "coords": {
+   "lat": 51.50067,
+   "lon": -0.12457
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B3-%D0%91%D0%B5%D0%BD",
+  "extract_ru": "Биг-Бен — обиходное туристическое название часовой башни Вестминстерского дворца; один из самых узнаваемых символов Великобритании, часто используемый в массовой культуре. Официальное название объекта с 2012 года — Елизаве́тинская башня или Башня Елизаве́ты.",
+  "architects": [
+   "Огастес Пьюджин",
+   "Чарльз Бэрри"
+  ],
+  "styles": [
+   "неоготика"
+  ],
+  "materials": [
+   "кайенский камень",
+   "известняк"
+  ],
+  "heritage": [],
+  "instance_of": [
+   "культурная икона",
+   "национальный символ",
+   "куранты",
+   "строительный блок"
+  ],
+  "year": 1843,
+  "height_m": 96.0,
+  "floors": null,
+  "structural_system": "masonry_unreinforced",
+  "structural_note": "Кирпичная кладка с каменной облицовкой",
+  "building_type": "public",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Elizabeth Tower and the north front of the Palace of Westminster, London.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster%2C_London.jpg/1920px-Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster%2C_London.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster,_London.jpg",
+    "author": "Christian David",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "w": 4347,
+    "h": 7728
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "bibi-khanym-mosque",
+  "qid": "Q679218",
+  "status": "published",
+  "name_ru": "Биби Ханум",
+  "name_full_ru": "Биби Ханум",
+  "name_en": "Bibi-Khanym Mosque",
+  "city": "Самарканд",
+  "country": "Узбекистан",
+  "coords": {
+   "lat": 39.660555555556,
+   "lon": 66.979722222222
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%87%D0%B5%D1%82%D1%8C_%D0%91%D0%B8%D0%B1%D0%B8-%D0%A5%D0%B0%D0%BD%D1%8B%D0%BC",
+  "extract_ru": "Мечеть Биби-Ханым — архитектурный памятник 1399—1404 годов в Самарканде, грандиозная соборная мечеть Тамерлана, богато украшенная изразцами, резным мрамором и росписями. Восстановлена из руин в конце XX века. Памятник находится на улице Ислама Каримова.",
+  "architects": [],
+  "styles": [
+   "Azeri style"
+  ],
+  "materials": [],
+  "heritage": [
+   "объект материального культурного наследия Узбекистана республиканского значения"
+  ],
+  "instance_of": [
+   "мечеть"
+  ],
+  "year": 1404,
+  "height_m": null,
+  "floors": null,
+  "structural_system": "masonry_unreinforced",
+  "structural_note": "Кладка из обожжённого кирпича",
+  "building_type": "religious",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Bibi-Khanym Mosque (8145400614).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Bibi-Khanym_Mosque_%288145400614%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bibi-Khanym_Mosque_(8145400614).jpg",
+    "author": "David Stanley from Nanaimo, Canada",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "w": 1024,
+    "h": 768
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "great-mosque-of-djenn",
+  "qid": "Q683632",
+  "status": "published",
+  "name_ru": "Великая мечеть Дженне",
+  "name_full_ru": "Великая мечеть Дженне",
+  "name_en": "Great Mosque of Djenné",
+  "city": "Дженне",
+  "country": "Мали",
+  "coords": {
+   "lat": 13.905277777778,
+   "lon": -4.5555555555556
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B0%D1%8F_%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D1%8C_%D0%94%D0%B6%D0%B5%D0%BD%D0%BD%D0%B5",
+  "extract_ru": "Дженне́нская собо́рная мече́ть — самое большое глинисто-наносное здание в мире. Мечеть расположена в городе Дженне (Мали) в пойме реки Бани. Помимо того, что мечеть является центром общины Дженны, она также является одной из самых известных достопримечательностей Африки. В составе объекта «Старый город Дженне» мечеть в 1988 году включена в список Всемирного наследия ЮНЕСКО.",
+  "architects": [],
+  "styles": [
+   "Судано-сахельская архитектура"
+  ],
+  "materials": [
+   "адоба"
+  ],
+  "heritage": [
+   "часть объекта всемирного наследия"
+  ],
+  "instance_of": [
+   "мечеть"
+  ],
+  "year": 1906,
+  "height_m": 16.0,
+  "floors": null,
+  "structural_system": "adobe",
+  "structural_note": "Сырцовый кирпич и глиняная штукатурка",
+  "building_type": "religious",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Great Mosque of Djenné 1.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Great_Mosque_of_Djenn%C3%A9_1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Great_Mosque_of_Djenn%C3%A9_1.jpg",
+    "author": "Andy Gilham",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "w": 1024,
+    "h": 768
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "bam-citadel",
+  "qid": "Q43277",
+  "status": "published",
+  "name_ru": "Арг-е Бам",
+  "name_full_ru": "Арг-е Бам",
+  "name_en": "Bam Citadel",
+  "city": "Керман",
+  "country": "Иран",
+  "coords": {
+   "lat": 29.116855555556,
+   "lon": 58.368475
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%90%D1%80%D0%B3-%D0%B5_%D0%91%D0%B0%D0%BC",
+  "extract_ru": "Арг-е Бам — наиболее крупный и древний образец персидской глинобитной крепости из самана. Эта крупнейшая в мире глинобитная постройка расположена на Великом шёлковом пути в иранском городе Бам. Одна из главных достопримечательностей Ирана.",
+  "architects": [],
+  "styles": [],
+  "materials": [
+   "адоба"
+  ],
+  "heritage": [
+   "всемирное наследие",
+   "Иранское национальное наследие"
+  ],
+  "instance_of": [
+   "цитадель"
+  ],
+  "year": -500,
+  "height_m": null,
+  "floors": null,
+  "structural_system": "adobe",
+  "structural_note": "Сырцовый кирпич и глина; сильно разрушена землетрясением 2003 г.",
+  "building_type": "public",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Arge Bam Arad edit.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Arge_Bam_Arad_edit.jpg/1920px-Arge_Bam_Arad_edit.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Arge_Bam_Arad_edit.jpg",
+    "author": "Arad Mojtahedi",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "w": 2000,
+    "h": 1763
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "empire-state-building",
+  "qid": "Q9188",
+  "status": "published",
+  "name_ru": "Эмпайр-стейт-билдинг",
+  "name_full_ru": "Эмпайр-стейт-билдинг",
+  "name_en": "Empire State Building",
+  "city": "Манхэттен",
+  "country": "США",
+  "coords": {
+   "lat": 40.748333333333335,
+   "lon": -73.98555555555555
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D0%BF%D0%B0%D0%B9%D1%80-%D1%81%D1%82%D0%B5%D0%B9%D1%82-%D0%B1%D0%B8%D0%BB%D0%B4%D0%B8%D0%BD%D0%B3",
+  "extract_ru": "Эмпайр-стейт-билдинг — 102-этажный офисный небоскрёб, расположенный в Нью-Йорке на острове Манхэттен, на Пятой авеню между Западными 33-й и 34-й улицами. Здание, выполненное в стиле ар-деко, было построено на месте старого здания гостиницы «Уолдорф-Астория» с 17 марта 1930 по 11 апреля 1931 года по проекту архитектурного бюро Shreve, Lamb & Harmon, а его открытие состоялось 1 мая 1931 года. Название небоскрёба переводится как «здание Имперского Штата», в честь прозвища штата Нью-Йорк. С 1931 по 1970 год, до открытия Северной башни Всемирного торгового центра, Эмпайр-стейт-билдинг был высочайшим зданием мира. В 2001 году, когда рухнули башни ВТЦ, небоскрёб снова стал самым высоким зданием Нью-Йорка, удерживая этот статус 11 лет, до 2012 года, когда строившийся Всемирный торговый центр 1 стал выше. В настоящее время[когда?] является девятым по высоте небоскрёбом в Соединённых Штатах, а также 54-м по высоте в мире.",
+  "architects": [
+   "Shreve, Lamb & Harmon"
+  ],
+  "styles": [
+   "архитектура ар-деко"
+  ],
+  "materials": [
+   "сталь",
+   "известняк",
+   "кирпич",
+   "цемент"
+  ],
+  "heritage": [
+   "национальный исторический памятник США",
+   "место из Национального реестра исторических мест США",
+   "достопримечательность Нью-Йорка",
+   "New York State Register of Historic Places listed place"
+  ],
+  "instance_of": [
+   "офисное здание",
+   "небоскрёб"
+  ],
+  "year": 1931,
+  "height_m": 453.0,
+  "floors": null,
+  "structural_system": "steel_frame",
+  "structural_note": "Стальной каркас с каменной облицовкой",
+  "building_type": "office",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Empire State Building (aerial view).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Empire_State_Building_%28aerial_view%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Empire_State_Building_(aerial_view).jpg",
+    "author": "Sam Valadi",
+    "license": "Public domain",
+    "license_url": null,
+    "w": 846,
+    "h": 1270
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "eiffel-tower",
+  "qid": "Q243",
+  "status": "published",
+  "name_ru": "Эйфелева башня",
+  "name_full_ru": "Эйфелева башня",
+  "name_en": "Eiffel Tower",
+  "city": "VII округ Парижа",
+  "country": "Франция",
+  "coords": {
+   "lat": 48.858296,
+   "lon": 2.294479
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%AD%D0%B9%D1%84%D0%B5%D0%BB%D0%B5%D0%B2%D0%B0_%D0%B1%D0%B0%D1%88%D0%BD%D1%8F",
+  "extract_ru": "Э́йфелева ба́шня — металлическая башня в центре Парижа, самая узнаваемая архитектурная достопримечательность города и Франции в целом. Названа в честь главного конструктора Гюстава Эйфеля; сам Эйфель называл её просто «300-метровая башня».",
+  "architects": [
+   "Стефан Совестр"
+  ],
+  "styles": [],
+  "materials": [
+   "кованое железо",
+   "сталь",
+   "пудлинговое железо"
+  ],
+  "heritage": [
+   "исторический памятник зарегистрированный",
+   "Historic Civil Engineering Landmark"
+  ],
+  "instance_of": [
+   "каркасная башня",
+   "смотровая башня",
+   "памятник архитектуры"
+  ],
+  "year": 1887,
+  "height_m": 324.0,
+  "floors": 3,
+  "structural_system": "steel_frame",
+  "structural_note": "Клёпаная решётчатая конструкция из пудлингового железа",
+  "building_type": "public",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Tour Eiffel Wikimedia Commons.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Tour_Eiffel_Wikimedia_Commons.jpg/1920px-Tour_Eiffel_Wikimedia_Commons.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons.jpg",
+    "author": "Benh LIEU SONG",
+    "license": "Public domain",
+    "license_url": null,
+    "w": 2900,
+    "h": 5367
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "chrysler-building",
+  "qid": "Q11274",
+  "status": "published",
+  "name_ru": "Крайслер-билдинг",
+  "name_full_ru": "Крайслер-билдинг",
+  "name_en": "Chrysler Building",
+  "city": "Манхэттен",
+  "country": "США",
+  "coords": {
+   "lat": 40.751430555556,
+   "lon": -73.975719444444
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B0%D0%B9%D1%81%D0%BB%D0%B5%D1%80-%D0%B1%D0%B8%D0%BB%D0%B4%D0%B8%D0%BD%D0%B3",
+  "extract_ru": "Кра́йслер-би́лдинг — небоскрёб корпорации Chrysler, построенный в 1930 году, один из символов Нью-Йорка. Здание высотой 319 м (1046 футов) расположено в восточной части Манхэттена на пересечении 42-й улицы и Лексингтон-авеню. В течение 11 месяцев в 1930—1931 годах здание являлось высочайшим в мире.",
+  "architects": [
+   "William Van Alen"
+  ],
+  "styles": [
+   "ар-деко"
+  ],
+  "materials": [
+   "кирпич",
+   "стекло",
+   "гранит",
+   "известняк",
+   "сталь"
+  ],
+  "heritage": [
+   "достопримечательность Нью-Йорка",
+   "национальный исторический памятник США",
+   "место из Национального реестра исторических мест США",
+   "New York State Register of Historic Places listed place"
+  ],
+  "instance_of": [
+   "небоскрёб"
+  ],
+  "year": 1930,
+  "height_m": 318.9,
+  "floors": 77,
+  "structural_system": "steel_frame",
+  "structural_note": "Стальной каркас, кирпичное заполнение",
+  "building_type": "office",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Chrysler Building by David Shankbone Retouched.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Chrysler_Building_by_David_Shankbone_Retouched.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Chrysler_Building_by_David_Shankbone_Retouched.jpg",
+    "author": "w:User:Overand\nderivative work: Overand (talk)",
+    "license": "Public domain",
+    "license_url": null,
+    "w": 1036,
+    "h": 3055
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "willis-tower",
+  "qid": "Q29294",
+  "status": "published",
+  "name_ru": "Уиллис-тауэр",
+  "name_full_ru": "Уиллис-тауэр",
+  "name_en": "Willis Tower",
+  "city": "Чикаго",
+  "country": "США",
+  "coords": {
+   "lat": 41.878611,
+   "lon": -87.635833
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%A3%D0%B8%D0%BB%D0%BB%D0%B8%D1%81-%D1%82%D0%B0%D1%83%D1%8D%D1%80",
+  "extract_ru": "Уи́ллис-та́уэр, до 2009 года — Сирс-та́уэр — небоскрёб в Чикаго, США, имеющий высоту 442,1 м и насчитывающий 108 этажей. Небоскрёб был построен в период с августа 1970 года по 4 мая 1973 года. Главный архитектор — Брюс Грэм, инженер проекта — Фазлур Хан.",
+  "architects": [
+   "Брюс Грэм",
+   "Фазлур Хан"
+  ],
+  "styles": [
+   "интернациональный стиль"
+  ],
+  "materials": [
+   "стекло",
+   "алюминий",
+   "сталь"
+  ],
+  "heritage": [],
+  "instance_of": [
+   "небоскрёб",
+   "офисное здание"
+  ],
+  "year": 1971,
+  "height_m": 442.1,
+  "floors": 108,
+  "structural_system": "steel_frame",
+  "structural_note": "Стальная система «пучок труб»",
+  "building_type": "office",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Chicago Sears Tower.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Chicago_Sears_Tower.jpg/1920px-Chicago_Sears_Tower.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Chicago_Sears_Tower.jpg",
+    "author": "Daniel Schwen",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "w": 2000,
+    "h": 3075
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "centre-georges-pompidou",
+  "qid": "Q178065",
+  "status": "published",
+  "name_ru": "Центр Помпиду",
+  "name_full_ru": "Центр Помпиду",
+  "name_en": "Centre Georges Pompidou",
+  "city": "Сен-Мери",
+  "country": "Франция",
+  "coords": {
+   "lat": 48.860642,
+   "lon": 2.352245
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%A6%D0%B5%D0%BD%D1%82%D1%80_%D0%9F%D0%BE%D0%BC%D0%BF%D0%B8%D0%B4%D1%83",
+  "extract_ru": "Национальный центр искусства и культуры Жоржа Помпиду, в просторечии Центр Жоржа Помпиду, Центр Помпиду или Бобур — культурный центр в квартале Сен-Мерри 4-го округа Парижа между кварталами Ле-Аль и Маре. Деятельность центра посвящена изучению и поддержке современного искусства и искусства XX века в различных его проявлениях.",
+  "architects": [
+   "Ричард Джордж Роджерс",
+   "Ренцо Пиано"
+  ],
+  "styles": [
+   "хай-тек"
+  ],
+  "materials": [],
+  "heritage": [
+   "Remarkable Contemporary Architecture"
+  ],
+  "instance_of": [
+   "культурный центр"
+  ],
+  "year": 1977,
+  "height_m": 42.0,
+  "floors": null,
+  "structural_system": "steel_frame",
+  "structural_note": "Стальной каркас с вынесенными наружу коммуникациями",
+  "building_type": "public",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Paris Montmartre Blick aufs Centre Georges-Pompidou.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Paris_Montmartre_Blick_aufs_Centre_Georges-Pompidou.jpg/1920px-Paris_Montmartre_Blick_aufs_Centre_Georges-Pompidou.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Paris_Montmartre_Blick_aufs_Centre_Georges-Pompidou.jpg",
+    "author": "Zairon",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "w": 4584,
+    "h": 2509
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "seagram-building",
+  "qid": "Q737484",
+  "status": "published",
+  "name_ru": "Сигрем-билдинг",
+  "name_full_ru": "Сигрем-билдинг",
+  "name_en": "Seagram Building",
+  "city": "Манхэттен",
+  "country": "США",
+  "coords": {
+   "lat": 40.75844444444444,
+   "lon": -73.97213888888889
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%B3%D1%80%D1%8D%D0%BC-%D0%B1%D0%B8%D0%BB%D0%B4%D0%B8%D0%BD%D0%B3",
+  "extract_ru": "Сигрэм-билдинг — небоскрёб, расположенный на Парк-авеню 375 между 52-й и 53-й улицами в манхэттенском Мидтауне, Нью-Йорк. Считается одним из классических образцов интернационального стиля. Спроектирован знаменитыми архитекторами — Людвигом Мис ван дер Роэ и Филиппом Джонсоном. Строительство здания было завершено в 1958 году. Оно имеет высоту 157 метров и состоит из 38 этажей. Здание предназначалось под офисы канадской фирмы Joseph E. Seagram’s & Sons, занимавшейся производством спиртных напитков.",
+  "architects": [
+   "Людвиг Мис ван дер Рое",
+   "Филип Джонсон"
+  ],
+  "styles": [
+   "интернациональный стиль"
+  ],
+  "materials": [],
+  "heritage": [
+   "достопримечательность Нью-Йорка",
+   "место из Национального реестра исторических мест США",
+   "New York State Register of Historic Places listed place"
+  ],
+  "instance_of": [
+   "небоскрёб",
+   "офисное здание"
+  ],
+  "year": 1958,
+  "height_m": 157.0,
+  "floors": 38,
+  "structural_system": "steel_frame",
+  "structural_note": "Стальной каркас",
+  "building_type": "office",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Seagrambuilding.JPG",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Seagrambuilding.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Seagrambuilding.JPG",
+    "author": "Max Hermus at Dutch Wikipedia",
+    "license": "Public domain",
+    "license_url": null,
+    "w": 1536,
+    "h": 2048
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "atomium",
+  "qid": "Q180901",
+  "status": "published",
+  "name_ru": "Атомиум",
+  "name_full_ru": "Атомиум",
+  "name_en": null,
+  "city": "Брюссель",
+  "country": "Бельгия",
+  "coords": {
+   "lat": 50.895,
+   "lon": 4.3413888888889
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%90%D1%82%D0%BE%D0%BC%D0%B8%D1%83%D0%BC",
+  "extract_ru": "Ато́миум — одна из главных достопримечательностей Брюсселя; был спроектирован к открытию Всемирной выставки 1958 года бельгийским инженером Андре Ватеркейном как символ атомного века и мирного использования атомной энергии. Возведением сооружения руководили архитекторы братья Андре и Жан Полак.",
+  "architects": [
+   "André and Jean Polak"
+  ],
+  "styles": [
+   "сюрреализм"
+  ],
+  "materials": [],
+  "heritage": [],
+  "instance_of": [
+   "памятник архитектуры"
+  ],
+  "year": 1955,
+  "height_m": 102.0,
+  "floors": null,
+  "structural_system": "steel_frame",
+  "structural_note": "Стальная пространственная конструкция",
+  "building_type": "public",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Laeken Atomium 06.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Laeken_Atomium_06.jpg/1920px-Laeken_Atomium_06.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Laeken_Atomium_06.jpg",
+    "author": "Zairon",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "w": 3350,
+    "h": 3235
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "khan-shatyr-entertainment-center",
+  "qid": "Q671484",
+  "status": "published",
+  "name_ru": "Хан Шатыр",
+  "name_full_ru": "Хан Шатыр",
+  "name_en": "Khan Shatyr Entertainment Center",
+  "city": "Астана",
+  "country": "Казахстан",
+  "coords": {
+   "lat": 51.132222222222,
+   "lon": 71.403888888889
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%A5%D0%B0%D0%BD_%D0%A8%D0%B0%D1%82%D1%8B%D1%80",
+  "extract_ru": "«Хан Шатыр» — крупный торгово-развлекательный центр в столице Казахстана Астане.",
+  "architects": [
+   "Foster and Partners"
+  ],
+  "styles": [
+   "архитектурный модернизм"
+  ],
+  "materials": [],
+  "heritage": [],
+  "instance_of": [
+   "здание"
+  ],
+  "year": 2010,
+  "height_m": 150.0,
+  "floors": null,
+  "structural_system": "steel_frame",
+  "structural_note": "Стальная мачта-тренога с вантами и оболочкой ETFE",
+  "building_type": "commercial",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Khan Shatyr.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Khan_Shatyr.jpg/1920px-Khan_Shatyr.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Khan_Shatyr.jpg",
+    "author": "Quarot",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "w": 6000,
+    "h": 4000
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "palace-of-peace-and-reconciliation",
+  "qid": "Q2119741",
+  "status": "published",
+  "name_ru": "Дворец мира и согласия",
+  "name_full_ru": "Дворец мира и согласия",
+  "name_en": "Palace of Peace and Reconciliation",
+  "city": "Астана",
+  "country": "Казахстан",
+  "coords": {
+   "lat": 51.123055555556,
+   "lon": 71.463611111111
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%94%D0%B2%D0%BE%D1%80%D0%B5%D1%86_%D0%BC%D0%B8%D1%80%D0%B0_%D0%B8_%D1%81%D0%BE%D0%B3%D0%BB%D0%B0%D1%81%D0%B8%D1%8F",
+  "extract_ru": "Дворец мира и согласия — здание пирамидальной формы, созданное архитектором Норманом Фостером в столице Казахстана — Астане для проведения Съезда лидеров мировых и традиционных религий.",
+  "architects": [
+   "Foster and Partners"
+  ],
+  "styles": [
+   "архитектура постмодернизма"
+  ],
+  "materials": [
+   "гранит",
+   "Термополированное стекло"
+  ],
+  "heritage": [],
+  "instance_of": [
+   "творческая работа",
+   "национальный символ",
+   "памятник архитектуры"
+  ],
+  "year": 2006,
+  "height_m": null,
+  "floors": null,
+  "structural_system": "steel_frame",
+  "structural_note": "Стальная пирамида",
+  "building_type": "public",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Astana DSC04116 (7709631558).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Astana_DSC04116_%287709631558%29.jpg/1920px-Astana_DSC04116_%287709631558%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Astana_DSC04116_(7709631558).jpg",
+    "author": "jtstewart",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "w": 4912,
+    "h": 3264
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "flatiron-building",
+  "qid": "Q220728",
+  "status": "published",
+  "name_ru": "Флэтайрон-билдинг",
+  "name_full_ru": "Флэтайрон-билдинг",
+  "name_en": "Flatiron Building",
+  "city": "Манхэттен",
+  "country": "США",
+  "coords": {
+   "lat": 40.741111,
+   "lon": -73.989722
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%A4%D0%BB%D1%8D%D1%82%D0%B0%D0%B9%D1%80%D0%BE%D0%BD-%D0%B1%D0%B8%D0%BB%D0%B4%D0%B8%D0%BD%D0%B3",
+  "extract_ru": "Флэ́та́йрон-би́лдинг — 22-этажный небоскрёб на Манхэттене, в Нью-Йорке, расположенный на месте соединения Бродвея, Пятой авеню и восточной 23-й улицы. Своё название здание получило из-за формы, напоминающей утюг. В свою очередь, в честь небоскрёба был назван квартал, в котором он расположен.",
+  "architects": [
+   "Дэниел Хадсон Бернем"
+  ],
+  "styles": [
+   "неоренессанс"
+  ],
+  "materials": [],
+  "heritage": [
+   "достопримечательность Нью-Йорка",
+   "место из Национального реестра исторических мест США",
+   "национальный исторический памятник США",
+   "New York State Register of Historic Places listed place"
+  ],
+  "instance_of": [
+   "офисное здание"
+  ],
+  "year": 1902,
+  "height_m": 94.0,
+  "floors": 22,
+  "structural_system": "steel_frame",
+  "structural_note": "Стальной каркас, облицовка известняком и терракотой",
+  "building_type": "office",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Edificio Fuller (Flatiron) en 2010 desde el Empire State crop boxin.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Edificio_Fuller_%28Flatiron%29_en_2010_desde_el_Empire_State_crop_boxin.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Edificio_Fuller_(Flatiron)_en_2010_desde_el_Empire_State_crop_boxin.jpg",
+    "author": "Imelenchon (original work)",
+    "license": "Public domain",
+    "license_url": null,
+    "w": 1489,
+    "h": 2818
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "petronas-towers",
+  "qid": "Q83063",
+  "status": "published",
+  "name_ru": "Башни Петронас",
+  "name_full_ru": "Башни Петронас",
+  "name_en": "Petronas Towers",
+  "city": "Куала-Лумпур",
+  "country": "Малайзия",
+  "coords": {
+   "lat": 3.1577777777777776,
+   "lon": 101.71166666666667
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%91%D0%B0%D1%88%D0%BD%D0%B8_%D0%9F%D0%B5%D1%82%D1%80%D0%BE%D0%BD%D0%B0%D1%81",
+  "extract_ru": "Ба́шни Петрона́с — 88-этажный небоскрёб. Высота — 451,9 метра. Находится в столице Малайзии Куала-Лумпуре. Являлись самыми высокими зданиями Азии с 1998 по 2003 год. Являются самыми высокими башнями-близнецами в мире с 1998 года по настоящее время. В проектировании небоскрёба участвовал премьер-министр Малайзии Махатхир Мохамад, который предложил построить здания в «исламском» стиле. Поэтому в плане комплекс представляет собой две восьмиконечные звезды, а архитектор добавил полукруглые выступы для устойчивости.",
+  "architects": [
+   "Сезар Пелли",
+   "Adamson Associates"
+  ],
+  "styles": [
+   "архитектура постмодернизма"
+  ],
+  "materials": [],
+  "heritage": [],
+  "instance_of": [
+   "башни-близнецы",
+   "небоскрёб"
+  ],
+  "year": 1993,
+  "height_m": 1483.0,
+  "floors": 88,
+  "structural_system": "rc_frame",
+  "structural_note": "Высокопрочный железобетонный каркас и ядро",
+  "building_type": "office",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Kuala Lumpur - panoramio (18).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Kuala_Lumpur_-_panoramio_%2818%29.jpg/1920px-Kuala_Lumpur_-_panoramio_%2818%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_-_panoramio_(18).jpg",
+    "author": "AwOiSoAk KaOsIoWa",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "w": 2432,
+    "h": 3648
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "lotus-temple",
+  "qid": "Q940843",
+  "status": "published",
+  "name_ru": "Храм Лотоса",
+  "name_full_ru": "Храм Лотоса",
+  "name_en": "Lotus Temple",
+  "city": "Дели",
+  "country": "Индия",
+  "coords": {
+   "lat": 28.553325,
+   "lon": 77.2586
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%A5%D1%80%D0%B0%D0%BC_%D0%9B%D0%BE%D1%82%D0%BE%D1%81%D0%B0",
+  "extract_ru": "Храм Лотоса — главный храм религии Бахаи в Индии и сопредельных странах, построенный в 1986 году. Расположен в городе Дели, в районе Нью-Дели — столице Индии. Огромное здание из белоснежного пентелийского мрамора в форме распускающегося цветка лотоса — одна из наиболее популярных среди туристов достопримечательностей Дели. Известен как главный храм Индийского субконтинента и главная достопримечательность города. Храм Лотоса выигрывал несколько архитектурных наград и был упомянут во множестве газетных и журнальных статей.",
+  "architects": [
+   "Фариборз Сахба"
+  ],
+  "styles": [
+   "экспрессионизм"
+  ],
+  "materials": [],
+  "heritage": [
+   "Объект из предварительного списка Всемирного наследия"
+  ],
+  "instance_of": [
+   "храм"
+  ],
+  "year": 1986,
+  "height_m": null,
+  "floors": null,
+  "structural_system": "rc_shell",
+  "structural_note": "Железобетонные оболочки-лепестки",
+  "building_type": "religious",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Lotus temple daytime.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Lotus_temple_daytime.jpg/1920px-Lotus_temple_daytime.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Lotus_temple_daytime.jpg",
+    "author": "Muhammad Mahdi Karim",
+    "license": "GFDL 1.2",
+    "license_url": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
+    "w": 2978,
+    "h": 1822
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "cathedral-of-bras-lia",
+  "qid": "Q201720",
+  "status": "published",
+  "name_ru": "Кафедральный собор Бразилиа",
+  "name_full_ru": "Собор Пресвятой Девы Марии",
+  "name_en": "Cathedral of Brasília",
+  "city": "Бразилиа",
+  "country": "Бразилия",
+  "coords": {
+   "lat": -15.798333333333,
+   "lon": -47.875555555556
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%84%D0%B5%D0%B4%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_(%D0%91%D1%80%D0%B0%D0%B7%D0%B8%D0%BB%D0%B8%D0%B0)",
+  "extract_ru": "Кафедральный собор — католический собор архиепархии Бразилиа. Национальный памятник.",
+  "architects": [
+   "Оскар Нимейер"
+  ],
+  "styles": [
+   "архитектурный модернизм"
+  ],
+  "materials": [
+   "бетон"
+  ],
+  "heritage": [
+   "heritage asset listed by IPHAN"
+  ],
+  "instance_of": [
+   "католический собор"
+  ],
+  "year": 1970,
+  "height_m": null,
+  "floors": null,
+  "structural_system": "rc_shell",
+  "structural_note": "Железобетонные гиперболоидные колонны",
+  "building_type": "religious",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Brasilia Catedral 08 2005 03.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Brasilia_Catedral_08_2005_03.jpg/1920px-Brasilia_Catedral_08_2005_03.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Brasilia_Catedral_08_2005_03.jpg",
+    "author": "Mariordo (Mario Roberto Durán Ortiz)",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "w": 1993,
+    "h": 1329
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "hotel-kazakhstan",
+  "qid": "Q707379",
+  "status": "published",
+  "name_ru": "Гостиница «Казахстан»",
+  "name_full_ru": "Казахстан",
+  "name_en": "Hotel Kazakhstan",
+  "city": "Алма-Ата",
+  "country": "Казахстан",
+  "coords": {
+   "lat": 43.245,
+   "lon": 76.9575
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D0%B7%D0%B0%D1%85%D1%81%D1%82%D0%B0%D0%BD_(%D0%B3%D0%BE%D1%81%D1%82%D0%B8%D0%BD%D0%B8%D1%86%D0%B0)",
+  "extract_ru": "«Казахста́н» — высотная гостиница в городе Алма-Ата.",
+  "architects": [],
+  "styles": [
+   "советский архитектурный модернизм"
+  ],
+  "materials": [],
+  "heritage": [],
+  "instance_of": [
+   "небоскрёб",
+   "гостиница"
+  ],
+  "year": 1977,
+  "height_m": 129.8,
+  "floors": 26,
+  "structural_system": "rc_frame",
+  "structural_note": "Монолитный железобетонный каркас",
+  "building_type": "commercial",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Almaty Fountain 2007.JPG",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Almaty_Fountain_2007.JPG/1920px-Almaty_Fountain_2007.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Almaty_Fountain_2007.JPG",
+    "author": "Nikolay Yushnikov",
+    "license": "Public domain",
+    "license_url": null,
+    "w": 2592,
+    "h": 1944
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "ostankino-tower",
+  "qid": "Q181324",
+  "status": "published",
+  "name_ru": "Останкинская телебашня",
+  "name_full_ru": "Останкинская телебашня",
+  "name_en": "Ostankino Tower",
+  "city": "Останкинский район",
+  "country": "Россия",
+  "coords": {
+   "lat": 55.819722222222225,
+   "lon": 37.611666666666665
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%9E%D1%81%D1%82%D0%B0%D0%BD%D0%BA%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D1%82%D0%B5%D0%BB%D0%B5%D0%B1%D0%B0%D1%88%D0%BD%D1%8F",
+  "extract_ru": "Оста́нкинская телеба́шня — телевизионная и радиовещательная башня, расположенная в Останкинском районе Москвы. Высота здания — 540,1 м. По состоянию на весну 2022 года телебашня — 15-е по высоте сооружение из когда-либо существовавших, а также высочайшее сооружение в Европе и в России. Является членом — учредителем Международной федерации великих башен.",
+  "architects": [
+   "Николай Никитин",
+   "Леонид Баталов",
+   "Бурдин, Дмитрий Иванович",
+   "Шкуд, Моисей Абрамович",
+   "Щипакин, Лев Николаевич"
+  ],
+  "styles": [],
+  "materials": [
+   "предварительно напряжённый железобетон",
+   "железобетон"
+  ],
+  "heritage": [
+   "объект, обладающий признаками объекта культурного наследия"
+  ],
+  "instance_of": [
+   "телебашня",
+   "памятник архитектуры",
+   "смотровая башня"
+  ],
+  "year": 1960,
+  "height_m": 540.1,
+  "floors": null,
+  "structural_system": "rc_wall",
+  "structural_note": "Предварительно напряжённый железобетонный ствол",
+  "building_type": "public",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Останкинская башня вечером.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/%D0%9E%D1%81%D1%82%D0%B0%D0%BD%D0%BA%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%B1%D0%B0%D1%88%D0%BD%D1%8F_%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D0%BE%D0%BC.jpg/1920px-%D0%9E%D1%81%D1%82%D0%B0%D0%BD%D0%BA%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%B1%D0%B0%D1%88%D0%BD%D1%8F_%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D0%BE%D0%BC.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%9E%D1%81%D1%82%D0%B0%D0%BD%D0%BA%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%B1%D0%B0%D1%88%D0%BD%D1%8F_%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D0%BE%D0%BC.jpg",
+    "author": "Klodklodklod77",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "w": 6443,
+    "h": 13187
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "cn-tower",
+  "qid": "Q134883",
+  "status": "published",
+  "name_ru": "Си-Эн Тауэр",
+  "name_full_ru": "Си-Эн Тауэр",
+  "name_en": "CN Tower",
+  "city": "Торонто",
+  "country": "Канада",
+  "coords": {
+   "lat": 43.642752777778,
+   "lon": -79.387147222222
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%A1%D0%B8-%D0%AD%D0%BD_%D0%A2%D0%B0%D1%83%D1%8D%D1%80",
+  "extract_ru": "Си-Эн Та́уэр — 553,3-метровая телевизионная башня, расположенная в Торонто. Была самым высоким свободно стоящим сооружением в мире с 1976 по 2007 год, а также до сих пор остаётся таковым в Западном полушарии. Является символом Торонто.",
+  "architects": [
+   "Джон Эндрюс"
+  ],
+  "styles": [],
+  "materials": [
+   "бетон",
+   "сталь"
+  ],
+  "heritage": [],
+  "instance_of": [
+   "телебашня",
+   "смотровая башня",
+   "памятник архитектуры"
+  ],
+  "year": 1976,
+  "height_m": 553.3,
+  "floors": 8,
+  "structural_system": "rc_wall",
+  "structural_note": "Монолитный железобетонный ствол",
+  "building_type": "public",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "CN Tower from Puente de Luz, Toronto, Ontario, 2025-08-25 01.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/CN_Tower_from_Puente_de_Luz%2C_Toronto%2C_Ontario%2C_2025-08-25_01.jpg/1920px-CN_Tower_from_Puente_de_Luz%2C_Toronto%2C_Ontario%2C_2025-08-25_01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:CN_Tower_from_Puente_de_Luz,_Toronto,_Ontario,_2025-08-25_01.jpg",
+    "author": "Chris Woodrich",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "w": 9871,
+    "h": 25148
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "solomon-r-guggenheim-museum",
+  "qid": "Q201469",
+  "status": "published",
+  "name_ru": "Музей Соломона Гуггенхайма",
+  "name_full_ru": "Музей Соломона Гуггенхайма",
+  "name_en": "Solomon R. Guggenheim Museum",
+  "city": "Манхэттен",
+  "country": "США",
+  "coords": {
+   "lat": 40.783055555555556,
+   "lon": -73.9588888888889
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%9C%D1%83%D0%B7%D0%B5%D0%B9_%D0%A1%D0%BE%D0%BB%D0%BE%D0%BC%D0%BE%D0%BD%D0%B0_%D0%93%D1%83%D0%B3%D0%B3%D0%B5%D0%BD%D1%85%D0%B0%D0%B9%D0%BC%D0%B0",
+  "extract_ru": "Музей Соломона Гуггенхайма, иногда Музей Соломона Гуггенхейма — музей искусства в США, созданный меценатом и коллекционером Соломоном Гуггенхаймом. Расположен в Нью-Йорке в пределах так называемой музейной мили. Одно из старейших и самых посещаемых собраний современного искусства в мире. В нем хранится постоянная коллекция импрессионистского, постимпрессионистского, раннего модернистского и современного искусства, а также в течение года проводятся специальные выставки. Свое нынешнее название музей получил в 1952 году, через три года после смерти своего основателя Соломона Гуггенхайма. Он по-прежнему находится в ведении и управлении Фонда Соломона Гуггенхайма.",
+  "architects": [
+   "Фрэнк Ллойд Райт"
+  ],
+  "styles": [
+   "архитектурный модернизм"
+  ],
+  "materials": [],
+  "heritage": [
+   "место из Национального реестра исторических мест США",
+   "национальный исторический памятник США",
+   "достопримечательность Нью-Йорка",
+   "часть объекта всемирного наследия"
+  ],
+  "instance_of": [
+   "художественный музей",
+   "здание музея"
+  ],
+  "year": 1937,
+  "height_m": null,
+  "floors": null,
+  "structural_system": "rc_wall",
+  "structural_note": "Монолитный железобетон, спиральный пандус",
+  "building_type": "public",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "NYC - Guggenheim Museum.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/NYC_-_Guggenheim_Museum.jpg/1920px-NYC_-_Guggenheim_Museum.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:NYC_-_Guggenheim_Museum.jpg",
+    "author": "Jean-Christophe BENOIST",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "w": 6000,
+    "h": 4000
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "twa-flight-center",
+  "qid": "Q29257",
+  "status": "published",
+  "name_ru": "Терминал TWA",
+  "name_full_ru": "Терминал TWA",
+  "name_en": "TWA Flight Center",
+  "city": "Куинс",
+  "country": "США",
+  "coords": {
+   "lat": 40.645828,
+   "lon": -73.777539
+  },
+  "wiki_ru": null,
+  "extract_ru": null,
+  "architects": [
+   "Ээро Сааринен"
+  ],
+  "styles": [
+   "Гуги"
+  ],
+  "materials": [],
+  "heritage": [
+   "место из Национального реестра исторических мест США"
+  ],
+  "instance_of": [
+   "аэровокзал"
+  ],
+  "year": 1962,
+  "height_m": null,
+  "floors": null,
+  "structural_system": "rc_shell",
+  "structural_note": "Тонкие железобетонные оболочки",
+  "building_type": "public",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Jfkairport.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Jfkairport.jpg/1920px-Jfkairport.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Jfkairport.jpg",
+    "author": "pheezy",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "w": 2048,
+    "h": 1536
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "habitat-67",
+  "qid": "Q1032248",
+  "status": "published",
+  "name_ru": "Хабитат 67",
+  "name_full_ru": "Хабитат 67",
+  "name_en": "Habitat 67",
+  "city": "Виль-Мари",
+  "country": "Канада",
+  "coords": {
+   "lat": 45.5,
+   "lon": -73.54388888888889
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%A5%D0%B0%D0%B1%D0%B8%D1%82%D0%B0%D1%82_67",
+  "extract_ru": "«Хабитат 67» — жилой комплекс в Монреале, который был спроектирован архитектором Моше Сафди в 1966—1967 годах. Комплекс был построен к началу выставки «Экспо-67», одной из самых крупных мировых выставок того времени, темой которой были дома и жилое строительство.",
+  "architects": [
+   "Моше Сафди"
+  ],
+  "styles": [
+   "брутализм"
+  ],
+  "materials": [],
+  "heritage": [
+   "признанное недвижимое культурное наследие",
+   "классифицированное недвижимое культурное наследие"
+  ],
+  "instance_of": [
+   "многоквартирное жилое здание"
+  ],
+  "year": 1967,
+  "height_m": null,
+  "floors": null,
+  "structural_system": "precast_panel",
+  "structural_note": "Сборные железобетонные блоки-модули",
+  "building_type": "residential_multi",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Habitat 67, 2600, avenue Pierre-Dupuy (Ville-Marie) (35399872943).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Habitat_67%2C_2600%2C_avenue_Pierre-Dupuy_%28Ville-Marie%29_%2835399872943%29.jpg/1920px-Habitat_67%2C_2600%2C_avenue_Pierre-Dupuy_%28Ville-Marie%29_%2835399872943%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Habitat_67,_2600,_avenue_Pierre-Dupuy_(Ville-Marie)_(35399872943).jpg",
+    "author": "Parcours riverain - Ville de Montréal from Canada",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "w": 5356,
+    "h": 3598
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "kizhi-pogost",
+  "qid": "Q477462",
+  "status": "published",
+  "name_ru": "Кижский погост",
+  "name_full_ru": "Кижский погост",
+  "name_en": "Kizhi Pogost",
+  "city": "Кижи",
+  "country": "Россия",
+  "coords": {
+   "lat": 62.06767,
+   "lon": 35.22345
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%9A%D0%B8%D0%B6%D0%B8",
+  "extract_ru": "Ки́жский пого́ст, Ки́жи — архитектурный ансамбль в составе Государственного историко-архитектурного музея «Кижи», расположенный на острове Кижи Онежского озера, состоящий из двух церквей и колокольни XVIII—XIX веков, окружённых единой оградой — реконструкцией традиционных оград погостов. Объект всемирного наследия ЮНЕСКО в России. Наиболее известный памятник русского деревянного зодчества.",
+  "architects": [],
+  "styles": [],
+  "materials": [
+   "древесина"
+  ],
+  "heritage": [
+   "всемирное наследие",
+   "объект культурного наследия России федерального значения"
+  ],
+  "instance_of": [
+   "погост",
+   "архитектурный ансамбль",
+   "памятник архитектуры",
+   "музейный комплекс"
+  ],
+  "year": 1714,
+  "height_m": null,
+  "floors": null,
+  "structural_system": "timber",
+  "structural_note": "Срубы из сосны",
+  "building_type": "religious",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Kishi church 0.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Kishi_church_0.jpg/1920px-Kishi_church_0.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kishi_church_0.jpg",
+    "author": "Laban66",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "w": 2400,
+    "h": 1548
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "h-ry-ji-temple",
+  "qid": "Q261932",
+  "status": "published",
+  "name_ru": "Хорю-дзи",
+  "name_full_ru": "Хорю-дзи",
+  "name_en": "Hōryū-ji Temple",
+  "city": "Икаруга",
+  "country": "Япония",
+  "coords": {
+   "lat": 34.614444444444445,
+   "lon": 135.73416666666665
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%A5%D0%BE%D1%80%D1%8E-%D0%B4%D0%B7%D0%B8",
+  "extract_ru": "Хорю-дзи (яп. 法隆寺 хо:рю:-дзи, «Храм процветающей дхармы») — буддийский храм в городе Икаруга, префектура Нара, Япония.",
+  "architects": [],
+  "styles": [],
+  "materials": [
+   "древесина"
+  ],
+  "heritage": [
+   "Национальные сокровища Японии",
+   "часть объекта всемирного наследия",
+   "историческое место Японии"
+  ],
+  "instance_of": [
+   "буддийский храм"
+  ],
+  "year": 607,
+  "height_m": null,
+  "floors": null,
+  "structural_system": "timber",
+  "structural_note": "Деревянная каркасная конструкция",
+  "building_type": "religious",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Horyu-ji45s2s4500.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Horyu-ji45s2s4500.jpg/1920px-Horyu-ji45s2s4500.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Horyu-ji45s2s4500.jpg",
+    "author": "663highland",
+    "license": "CC BY 2.5",
+    "license_url": "https://creativecommons.org/licenses/by/2.5",
+    "w": 4500,
+    "h": 3000
+   }
+  ],
+  "plan": {
+   "file": "法隆寺西院伽藍配置時代一覧図.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/%E6%B3%95%E9%9A%86%E5%AF%BA%E8%A5%BF%E9%99%A2%E4%BC%BD%E8%97%8D%E9%85%8D%E7%BD%AE%E6%99%82%E4%BB%A3%E4%B8%80%E8%A6%A7%E5%9B%B3.jpg/1920px-%E6%B3%95%E9%9A%86%E5%AF%BA%E8%A5%BF%E9%99%A2%E4%BC%BD%E8%97%8D%E9%85%8D%E7%BD%AE%E6%99%82%E4%BB%A3%E4%B8%80%E8%A6%A7%E5%9B%B3.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%B3%95%E9%9A%86%E5%AF%BA%E8%A5%BF%E9%99%A2%E4%BC%BD%E8%97%8D%E9%85%8D%E7%BD%AE%E6%99%82%E4%BB%A3%E4%B8%80%E8%A6%A7%E5%9B%B3.jpg",
+   "author": "夢殿論誌編纂所",
+   "license": "Public domain",
+   "license_url": null,
+   "w": 2675,
+   "h": 1865
+  }
+ },
+ {
+  "slug": "borgund-stave-church",
+  "qid": "Q755010",
+  "status": "published",
+  "name_ru": "Ставкирка в Боргунне",
+  "name_full_ru": "Ставкирка в Боргунне",
+  "name_en": "Borgund Stave Church",
+  "city": "Лердал",
+  "country": "Норвегия",
+  "coords": {
+   "lat": 61.04724,
+   "lon": 7.81224
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%B2%D0%BA%D0%B8%D1%80%D0%BA%D0%B0_%D0%B2_%D0%91%D0%BE%D1%80%D0%B3%D1%83%D0%BD%D0%BD%D0%B5",
+  "extract_ru": "Ставкирка в Боргунне, или Ставкирка в Боргунде — одна из самых древних сохранившихся каркасных церквей. Расположена в деревне Боргунд провинции Согн-ог-Фьюране, Норвегия. Всего в Норвегии было построено более 1500 ставкирок, до сегодняшнего дня в разной степени сохранности дожили только 28.",
+  "architects": [],
+  "styles": [
+   "каркасная церковь"
+  ],
+  "materials": [
+   "сосна",
+   "ore-pine"
+  ],
+  "heritage": [
+   "cultural heritage preservation in Norway"
+  ],
+  "instance_of": [
+   "культурная ценность",
+   "каркасная церковь"
+  ],
+  "year": 1101,
+  "height_m": null,
+  "floors": null,
+  "structural_system": "timber",
+  "structural_note": "Каркасная ставкирка из сосны",
+  "building_type": "religious",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "2018 Borgund Stave Church.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/2018_Borgund_Stave_Church.jpg/1920px-2018_Borgund_Stave_Church.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2018_Borgund_Stave_Church.jpg",
+    "author": "mendhak",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "w": 3994,
+    "h": 5992
+   }
+  ],
+  "plan": {
+   "file": "Stabkirche-Borgund-Grundriss.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Stabkirche-Borgund-Grundriss.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Stabkirche-Borgund-Grundriss.jpg",
+   "author": "",
+   "license": "Public domain",
+   "license_url": null,
+   "w": 1320,
+   "h": 1871
+  }
+ },
+ {
+  "slug": "t-dai-ji-temple",
+  "qid": "Q460367",
+  "status": "published",
+  "name_ru": "Тодай-дзи",
+  "name_full_ru": "Тодай-дзи",
+  "name_en": "Tōdai-ji Temple",
+  "city": "Нара",
+  "country": "Япония",
+  "coords": {
+   "lat": 34.689166666667,
+   "lon": 135.83972222222
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%A2%D0%BE%D0%B4%D0%B0%D0%B9-%D0%B4%D0%B7%D0%B8",
+  "extract_ru": "Тодай-дзи (яп. 東大寺 то:дай дзи) — древний буддийский храм в японском городе Нара. Храм охраняется как объект Всемирного наследия ЮНЕСКО.",
+  "architects": [],
+  "styles": [
+   "японская буддийская архитектура"
+  ],
+  "materials": [],
+  "heritage": [
+   "Национальные сокровища Японии",
+   "часть объекта всемирного наследия",
+   "историческое место Японии"
+  ],
+  "instance_of": [
+   "буддийский храм",
+   "Кокубун-дзи",
+   "тёкугандзи"
+  ],
+  "year": 800,
+  "height_m": null,
+  "floors": null,
+  "structural_system": "timber",
+  "structural_note": "Деревянный каркас Зала Большого Будды",
+  "building_type": "religious",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Daibutsu-den in Todaiji Nara02bs3200.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Daibutsu-den_in_Todaiji_Nara02bs3200.jpg/1920px-Daibutsu-den_in_Todaiji_Nara02bs3200.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Daibutsu-den_in_Todaiji_Nara02bs3200.jpg",
+    "author": "663highland",
+    "license": "CC BY 2.5",
+    "license_url": "https://creativecommons.org/licenses/by/2.5",
+    "w": 3200,
+    "h": 2130
+   }
+  ],
+  "plan": {
+   "file": "Plan of Todaiji.svg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Plan_of_Todaiji.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Plan_of_Todaiji.svg",
+   "author": "Binabik155",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "w": 1300,
+   "h": 1200
+  }
+ },
+ {
+  "slug": "salk-institute-for-biological-studies",
+  "qid": "Q1351061",
+  "status": "published",
+  "name_ru": "Институт биологических исследований Солка",
+  "name_full_ru": "Институт биологических исследований Солка",
+  "name_en": "Salk Institute for Biological Studies",
+  "city": "Сан-Диего",
+  "country": "США",
+  "coords": {
+   "lat": 32.8875,
+   "lon": -117.24638888889
+  },
+  "wiki_ru": null,
+  "extract_ru": null,
+  "architects": [],
+  "styles": [],
+  "materials": [],
+  "heritage": [],
+  "instance_of": [
+   "биологический научный институт",
+   "институт",
+   "некоммерческая организация"
+  ],
+  "year": 1960,
+  "height_m": null,
+  "floors": null,
+  "structural_system": "rc_wall",
+  "structural_note": "Монолитный железобетон",
+  "building_type": "public",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "Salk Institute (4).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Salk_Institute_%284%29.jpg/1920px-Salk_Institute_%284%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Salk_Institute_(4).jpg",
+    "author": "Jason Taellious from Olympia, USA",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "w": 2304,
+    "h": 3072
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "30-st-mary-axe",
+  "qid": "Q191161",
+  "status": "published",
+  "name_ru": "Небоскрёб Мэри-Экс",
+  "name_full_ru": "Небоскрёб Мэри-Экс",
+  "name_en": "30 St Mary Axe",
+  "city": "Лондонский Сити",
+  "country": "Великобритания",
+  "coords": {
+   "lat": 51.514444444444,
+   "lon": -0.080277777777778
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B1%D0%BE%D1%81%D0%BA%D1%80%D1%91%D0%B1_%D0%9C%D1%8D%D1%80%D0%B8-%D0%AD%D0%BA%D1%81",
+  "extract_ru": "Башня Мэри-Экс, 30 или Сент-Мэри Экс 30 — 40-этажный небоскрёб в Лондоне, конструкция которого выполнена в виде сетчатой оболочки с центральным опорным основанием. Примечателен открывающейся с него панорамой на город и необычным для центрального Лондона видом. Жители за зеленоватый оттенок стекла и характерную форму называют его «огурец», «корнишон».",
+  "architects": [
+   "Норман Фостер",
+   "Foster and Partners",
+   "Кен Шаттлворт"
+  ],
+  "styles": [
+   "постмодернизм"
+  ],
+  "materials": [
+   "сталь",
+   "стекло",
+   "бетон"
+  ],
+  "heritage": [],
+  "instance_of": [
+   "небоскрёб"
+  ],
+  "year": 2004,
+  "height_m": 180.0,
+  "floors": 41,
+  "structural_system": "steel_frame",
+  "structural_note": "Стальная диагональная сетка (диагрид)",
+  "building_type": "office",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "building_type": "editor",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "structural_system": "editor",
+   "styles": "wikidata"
+  },
+  "photos": [
+   {
+    "file": "30 St Mary Axe from Leadenhall Street.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/30_St_Mary_Axe_from_Leadenhall_Street.jpg/1920px-30_St_Mary_Axe_from_Leadenhall_Street.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:30_St_Mary_Axe_from_Leadenhall_Street.jpg",
+    "author": "Aurelien Guichard from London, United Kingdom",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "w": 2631,
+    "h": 3607
+   }
+  ],
+  "plan": null
+ }
 ]
