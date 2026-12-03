@@ -22,7 +22,29 @@ from ..storage import media_bytes
 from . import m0_ingest, m1_classify, m2_geo, m3_knowledge, m5_seismic
 from .base import ModuleOutput, OfflineError, http_client, input_hash
 
-PIPELINE_VERSION = "0.1.0"
+PIPELINE_VERSION = "0.2.0"
+FACADE_TO_MATERIAL = {"brick": "кирпич", "concrete": "бетон", "glass": "стекло", "stone": "камень", "wood": "дерево",
+                      "metal": "сталь"}
+
+
+def ml_structure_evidence(db: Session, fused: dict, lat: float | None):
+    from .. import ml
+    from ..ml_service import predict_features
+    val = lambda k: fused[k].value if k in fused and fused[k].status != "conflict" else None  # noqa: E731
+    known = [k for k in ("year_built", "floors", "facade_material", "building_type") if val(k) is not None]
+    if not known:
+        return None
+    feats = ml.featurize(year=val("year_built"), floors=val("floors"), building_type=val("building_type"), lat=lat,
+                         materials=[FACADE_TO_MATERIAL.get(val("facade_material"), "")] if val("facade_material") else [])
+    pred = predict_features(db, feats)
+    if not pred:
+        return None
+    # признаков меньше, чем у объектов каталога, — снижаем уверенность пропорционально
+    p = round(pred["probability"] * (0.5 + 0.125 * len(known)), 3)
+    ev = EvidenceIn(attribute="structural_system", value=pred["structural_system"], source_kind="ml_model", module="ML",
+                    module_confidence=p, excerpt=f"Модель v{pred['version']}: «{pred['label']}», p={pred['probability']:.2f}; "
+                                                 f"признаки: {', '.join(known)}")
+    return ev, {k: pred[k] for k in ("group", "label", "probability", "probabilities", "version", "contributions")}
 
 
 def _cached(db: Session, building_id: int, module: str, h: str) -> ModuleResult | None:
@@ -114,6 +136,15 @@ def execute_run(run_id: int, session_factory: Callable[[], Session]) -> None:
                             module_confidence=e["module_confidence"], excerpt=e.get("excerpt", ""),
                             snapshot_id=e.get("snapshot_id")) for e in evidence]
         fused = fuse_all(items, rel)
+        # Обученная модель ArchVision: прогноз группы несущей системы по уже собранным признакам
+        ml_ev = ml_structure_evidence(db, fused, lat)
+        if ml_ev:
+            items.append(ml_ev[0])
+            fused = fuse_all(items, rel)
+        db.add(ModuleResult(run_id=run.id, module="ML", status="done" if ml_ev else "skipped",
+                            input_hash=input_hash(sorted((k, str(v.value)) for k, v in fused.items())),
+                            output={"data": ml_ev[1] if ml_ev else {}},
+                            note=None if ml_ev else "Модель не обучена или нет признаков для прогноза"))
         screening = m5_seismic.assess(fused, hazard)
         db.add(ModuleResult(run_id=run.id, module="M5", status="done", input_hash=input_hash(hazard, PIPELINE_VERSION),
                             output={"data": {"tier": screening.tier, "class": screening.vulnerability_class}},

@@ -49,10 +49,27 @@ def current_user(cred: HTTPAuthorizationCredentials | None = Depends(bearer), db
     return user
 
 
+_BASE = {"analyze", "favorite", "export_summary", "suggest", "collections"}
 PERMISSIONS = {
-    "student": {"analyze", "favorite", "export_summary"},
-    "architect": {"analyze", "favorite", "export_summary", "assert"},
+    "student": _BASE,
+    "architect": _BASE | {"assert"},
+    "editor": _BASE | {"assert", "catalog_edit", "moderate", "ml_train", "zones_edit"},
+    "admin": _BASE | {"assert", "catalog_edit", "moderate", "ml_train", "zones_edit", "users_manage"},
 }
+
+
+def can(user: User | None, perm: str) -> bool:
+    return bool(user) and perm in PERMISSIONS.get(user.global_role, set())
+
+
+def optional_user(cred: HTTPAuthorizationCredentials | None = Depends(bearer), db: Session = Depends(get_db)) -> User | None:
+    if not cred:
+        return None
+    try:
+        payload = jwt.decode(cred.credentials, jwt_secret(), algorithms=["HS256"])
+    except jwt.PyJWTError:
+        return None
+    return db.get(User, int(payload["sub"]))
 
 
 def require(user: User, perm: str) -> None:

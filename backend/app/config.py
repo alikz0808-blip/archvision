@@ -17,6 +17,8 @@ class Settings(BaseSettings):
     storage_dir: Path = BACKEND_DIR / "data" / "media"
     jwt_secret: str = ""
     jwt_ttl_hours: int = 72
+    # email через запятую: такие пользователи при регистрации сразу получают роль «Администратор»
+    admin_emails: str = ""
 
     # M1: Claude Vision. Ключ читается SDK из ANTHROPIC_API_KEY (без префикса ARCHVISION_).
     vision_model: str = "claude-opus-5-5"

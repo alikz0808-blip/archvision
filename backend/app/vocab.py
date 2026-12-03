@@ -67,6 +67,7 @@ SOURCE_DEFAULTS = {
     "user_asserted": ("Утверждение пользователя", 0.6),
     "engineer_verified": ("Подтверждено инженером", 0.95),
     "curated": ("Редакционная справка GASA Vision", 0.7),
+    "ml_model": ("Обученная модель ArchVision", 0.55),
 }
 
-ROLE_LABELS = {"student": "Студент", "architect": "Архитектор"}
+ROLE_LABELS = {"student": "Студент", "architect": "Архитектор", "editor": "Редактор", "admin": "Администратор"}

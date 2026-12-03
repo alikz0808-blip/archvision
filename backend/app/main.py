@@ -15,14 +15,19 @@ from pydantic import AfterValidator, BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from . import showcase
+from . import catalog_models  # noqa: F401 — регистрирует таблицы каталога до create_all
+from .catalog_service import seed_catalog
 from .config import settings
 from .db import SessionLocal, get_db
+from .ml_service import MIN_SAMPLES, active_params, train_and_save, training_samples
 from .models import AnalysisRun, Building, ClaimAssertion, Favorite, Media, User
 from .pipeline import PIPELINE_VERSION, execute_run
 from .report import photo_bytes_for, summary_pdf
+from .routers import admin as admin_router
+from .routers import catalog as catalog_router
+from .routers import ml_api as ml_router
 from .storage import media_bytes, prepare_upload
-from .security import current_user, hash_password, make_token, require, verify_password
+from .security import PERMISSIONS, current_user, hash_password, make_token, require, verify_password
 from .seed import init_db
 from .serialize import building_out, run_full, value_label
 from .vocab import ATTRIBUTES, ROLE_LABELS, SOURCE_DEFAULTS
@@ -37,11 +42,18 @@ async def lifespan(app: FastAPI):
     settings.storage_dir.mkdir(parents=True, exist_ok=True)
     with SessionLocal() as db:
         init_db(db)
+        seed_catalog(db)  # пустая база заполняется каталогом из backend/app/showcase
+        if not active_params(db) and len(training_samples(db)) >= MIN_SAMPLES:
+            train_and_save(db, None)  # первая версия модели, чтобы прогнозы работали сразу
     yield
 
 
-app = FastAPI(title="ArchVision AI API", version=PIPELINE_VERSION, lifespan=lifespan)
+app = FastAPI(title="ArchVision AI API", version=PIPELINE_VERSION, lifespan=lifespan,
+              description="API платформы ArchVision AI (GASA Vision): каталог, анализ зданий, ML, админка.")
 app.state.session_factory = SessionLocal
+app.include_router(catalog_router.router, tags=["Каталог"])
+app.include_router(admin_router.router, tags=["Админка"])
+app.include_router(ml_router.router, tags=["ML"])
 
 DB = Annotated[Session, Depends(get_db)]
 CurrentUser = Annotated[User, Depends(current_user)]
@@ -71,15 +83,21 @@ class LoginIn(BaseModel):
 
 
 def _user_out(u: User) -> dict:
-    return {"id": u.id, "email": u.email, "name": u.name, "role": u.global_role, "role_label": ROLE_LABELS[u.global_role]}
+    return {"id": u.id, "email": u.email, "name": u.name, "role": u.global_role, "role_label": ROLE_LABELS[u.global_role],
+            "permissions": sorted(PERMISSIONS.get(u.global_role, set()))}
+
+
+def _admin_emails() -> set[str]:
+    return {e.strip().lower() for e in settings.admin_emails.split(",") if e.strip()}
 
 
 @app.post("/api/auth/register")
 def register(body: RegisterIn, db: DB):
     if db.scalar(select(User).where(User.email == body.email.lower())):
         raise HTTPException(409, "Такой email уже зарегистрирован")
+    role = "admin" if body.email.lower() in _admin_emails() else body.role
     u = User(email=body.email.lower(), name=body.name.strip(), password_hash=hash_password(body.password),
-             global_role=body.role)
+             global_role=role)
     db.add(u)
     db.commit()
     return {"token": make_token(u), "user": _user_out(u)}
@@ -303,28 +321,6 @@ def report(run_id: int, user: CurrentUser, db: DB):
     pdf = summary_pdf(run.building, run, photo_bytes_for(run.building))
     return Response(pdf, media_type="application/pdf",
                     headers={"Content-Disposition": f'inline; filename="archvision-{run.building_id}-v{run.version}.pdf"'})
-
-
-# ---------------- Каталог примеров (публично, без входа) ----------------
-@app.get("/api/showcase")
-def showcase_list():
-    return showcase.list_objects()
-
-
-@app.get("/api/showcase/{slug}")
-def showcase_item(slug: str):
-    a = showcase.analyze(slug)
-    if not a:
-        raise HTTPException(404, "Пример не найден")
-    return a
-
-
-@app.get("/api/showcase/{slug}/site")
-def showcase_site(slug: str):
-    s = showcase.engine.site_plan(slug)
-    if not s:
-        raise HTTPException(404, "Генплан не найден")
-    return s
 
 
 # ---------------- Собранный фронтенд (если есть frontend/dist) ----------------
