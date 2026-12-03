@@ -10,6 +10,9 @@ services:
         generateValue: true
       - key: ARCHVISION_HTTP_USER_AGENT
         value: "archvision-ai/0.1 (GASA Vision educational prototype)"
+      # Строка подключения к PostgreSQL (Neon). Пусто — SQLite на диске сервера (сбрасывается при перезапуске).
+      - key: ARCHVISION_DATABASE_URL
+        sync: false
       # Ключ Claude для распознавания фото (M1). Без него M1 пропускается, сайт работает.
       - key: ANTHROPIC_API_KEY
         sync: false

@@ -8,9 +8,9 @@ from fpdf import FPDF
 from fpdf.enums import XPos, YPos
 from PIL import Image, ImageOps
 
-from .config import settings
 from .models import AnalysisRun, Building
 from .serialize import run_full
+from .storage import media_bytes
 
 FONT_CANDIDATES = [
     (Path("C:/Windows/Fonts/arial.ttf"), Path("C:/Windows/Fonts/arialbd.ttf")),
@@ -39,7 +39,7 @@ class _PDF(FPDF):
         self.multi_cell(0, 3.6, self.footer_text, align="C")
 
 
-def summary_pdf(building: Building, run: AnalysisRun, photo_path: Path | None) -> bytes:
+def summary_pdf(building: Building, run: AnalysisRun, photo: bytes | None) -> bytes:
     data = run_full(run)
     regular, bold = _font_paths()
     pdf = _PDF(format="A4")
@@ -64,8 +64,8 @@ def summary_pdf(building: Building, run: AnalysisRun, photo_path: Path | None) -
     pdf.ln(3)
 
     y0 = pdf.get_y()
-    if photo_path and photo_path.exists():
-        with Image.open(photo_path) as im:
+    if photo:
+        with Image.open(io.BytesIO(photo)) as im:
             im = ImageOps.exif_transpose(im).convert("RGB")
             im.thumbnail((900, 900))
             buf = io.BytesIO()
@@ -136,6 +136,11 @@ def summary_pdf(building: Building, run: AnalysisRun, photo_path: Path | None) -
     return bytes(pdf.output())
 
 
-def photo_path_for(building: Building) -> Path | None:
+def photo_bytes_for(building: Building) -> bytes | None:
     photo = next((m for m in reversed(building.media) if m.kind == "photo"), None)
-    return settings.storage_dir / photo.storage_key if photo else None
+    if not photo:
+        return None
+    try:
+        return media_bytes(photo)
+    except FileNotFoundError:
+        return None

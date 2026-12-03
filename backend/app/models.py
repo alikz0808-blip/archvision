@@ -7,9 +7,9 @@
 """
 from datetime import datetime, timezone
 
-from sqlalchemy import (JSON, CheckConstraint, DateTime, Float, ForeignKey, Integer, String, Text,
+from sqlalchemy import (JSON, CheckConstraint, DateTime, Float, ForeignKey, Integer, LargeBinary, String, Text,
                         UniqueConstraint)
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.orm import Mapped, deferred, mapped_column, relationship
 
 from .db import Base
 
@@ -48,8 +48,11 @@ class Media(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     building_id: Mapped[int] = mapped_column(ForeignKey("buildings.id", ondelete="CASCADE"), index=True)
     kind: Mapped[str] = mapped_column(String(16), default="photo")  # photo | drawing (v1.5)
-    storage_key: Mapped[str] = mapped_column(String(512))
+    storage_key: Mapped[str] = mapped_column(String(512))  # для старых записей — файл на диске
     content_type: Mapped[str] = mapped_column(String(64))
+    # Байты файла в самой БД: на облачном хостинге диск сервера очищается при перезапуске.
+    # deferred — чтобы списки объектов не тянули из базы мегабайты фото.
+    data: Mapped[bytes | None] = deferred(mapped_column(LargeBinary, nullable=True))
     sha256: Mapped[str] = mapped_column(String(64), index=True)
     exif: Mapped[dict] = mapped_column(JSON, default=dict)
     uploaded_by: Mapped[int] = mapped_column(ForeignKey("users.id"))

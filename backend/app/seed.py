@@ -1,7 +1,7 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from .db import Base, engine
+from .db import Base, engine, upgrade_schema
 from .models import SeismicZone, Source
 from .vocab import SOURCE_DEFAULTS
 
@@ -19,6 +19,7 @@ DEMO_ZONES = [
 
 def init_db(db: Session) -> None:
     Base.metadata.create_all(engine)
+    upgrade_schema()
     # Пока нет админки, веса синхронизируются со справочником в коде при каждом запуске
     existing = {s.kind: s for s in db.scalars(select(Source))}
     for kind, (title, r) in SOURCE_DEFAULTS.items():

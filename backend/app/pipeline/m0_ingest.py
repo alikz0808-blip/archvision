@@ -1,6 +1,7 @@
 """M0 Ingest: EXIF (GPS, дата, направление съёмки), размер и качество снимка."""
 from __future__ import annotations
 
+import io
 from pathlib import Path
 
 from PIL import Image, ImageOps
@@ -8,6 +9,11 @@ from PIL import Image, ImageOps
 from .base import ModuleOutput, ev
 
 GPS_IFD = 0x8825
+ImageSource = bytes | Path
+
+
+def _open(src: ImageSource) -> Image.Image:
+    return Image.open(io.BytesIO(src) if isinstance(src, (bytes, bytearray)) else src)
 EXIF_IFD = 0x8769
 
 
@@ -20,9 +26,9 @@ def _to_deg(dms, ref) -> float | None:
     return -val if str(ref).upper() in ("S", "W") else val
 
 
-def read_exif(path: Path) -> dict:
+def read_exif(src: ImageSource) -> dict:
     out: dict = {}
-    with Image.open(path) as img:
+    with _open(src) as img:
         out["width"], out["height"] = img.size
         exif = img.getexif()
         gps = exif.get_ifd(GPS_IFD) if exif else {}
@@ -42,10 +48,9 @@ def read_exif(path: Path) -> dict:
     return out
 
 
-def normalized_jpeg(path: Path, max_side: int = 1568) -> bytes:
+def normalized_jpeg(src: ImageSource, max_side: int = 1568) -> bytes:
     """Копия для Vision: учтена ориентация EXIF, длинная сторона ≤ 1568 px, JPEG."""
-    import io
-    with Image.open(path) as img:
+    with _open(src) as img:
         img = ImageOps.exif_transpose(img).convert("RGB")
         img.thumbnail((max_side, max_side))
         buf = io.BytesIO()
@@ -53,8 +58,8 @@ def normalized_jpeg(path: Path, max_side: int = 1568) -> bytes:
         return buf.getvalue()
 
 
-def run(path: Path, manual_location: dict | None) -> ModuleOutput:
-    data = read_exif(path)
+def run(src: ImageSource, manual_location: dict | None) -> ModuleOutput:
+    data = read_exif(src)
     evidence = []
     quality = "ok"
     if min(data.get("width", 0), data.get("height", 0)) < 600:

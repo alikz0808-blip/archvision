@@ -9,7 +9,6 @@ from __future__ import annotations
 import time
 import traceback
 from collections.abc import Callable
-from pathlib import Path
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -19,6 +18,7 @@ from ..fusion import EvidenceIn, fuse_all, overall_confidence, weakest_attribute
 from ..models import (AnalysisRun, Claim, ClaimAssertion, Evidence, Media, ModuleResult, RiskAssessment, RiskFactor,
                       SeismicZone, SourceSnapshot, now)
 from ..seed import reliability_map
+from ..storage import media_bytes
 from . import m0_ingest, m1_classify, m2_geo, m3_knowledge, m5_seismic
 from .base import ModuleOutput, OfflineError, http_client, input_hash
 
@@ -73,11 +73,11 @@ def execute_run(run_id: int, session_factory: Callable[[], Session]) -> None:
         building = run.building
         photo = db.scalar(select(Media).where(Media.building_id == building.id, Media.kind == "photo")
                           .order_by(Media.id.desc()).limit(1))
-        path = settings.storage_dir / photo.storage_key
+        image = media_bytes(photo)
         manual = ({"lat": building.lat, "lon": building.lon} if building.location_source == "manual" else None)
 
         evidence: list[dict] = []
-        out0 = _run_module(db, run, "M0", input_hash(photo.sha256, manual), lambda: m0_ingest.run(Path(path), manual))
+        out0 = _run_module(db, run, "M0", input_hash(photo.sha256, manual), lambda: m0_ingest.run(image, manual))
         evidence += out0["evidence"]
         gps = out0["data"].get("gps")
         if building.lat is None and gps:
@@ -95,7 +95,7 @@ def execute_run(run_id: int, session_factory: Callable[[], Session]) -> None:
                 evidence += out3["evidence"]
 
         out1 = _run_module(db, run, "M1", input_hash(photo.sha256, settings.vision_model),
-                           lambda: m1_classify.run(Path(path)))
+                           lambda: m1_classify.run(image))
         evidence += out1["evidence"]
         run.model_versions = {"M1": settings.vision_model, "pipeline": PIPELINE_VERSION}
 

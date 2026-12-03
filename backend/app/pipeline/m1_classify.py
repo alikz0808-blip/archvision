@@ -86,13 +86,13 @@ def _model_versions() -> dict:
     return {"M1": settings.vision_model}
 
 
-def run(image_path: Path) -> ModuleOutput:
+def run(image: bytes | Path) -> ModuleOutput:
     if settings.offline:
         return ModuleOutput(status="skipped", note="Внешние API отключены (ARCHVISION_OFFLINE=1)")
     if not (os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN")):
         return ModuleOutput(status="skipped", note="Нет ANTHROPIC_API_KEY — классификация по фото пропущена. "
                                                    "Признаки можно указать вручную (роль «Архитектор»).")
-    image_b64 = base64.standard_b64encode(normalized_jpeg(image_path)).decode()
+    image_b64 = base64.standard_b64encode(normalized_jpeg(image)).decode()
     client = anthropic.Anthropic()
     try:
         response = client.beta.messages.parse(

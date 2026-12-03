@@ -10,6 +10,7 @@ from typing import Annotated, Literal
 from fastapi import BackgroundTasks, Depends, FastAPI, File, Form, HTTPException, Response, UploadFile
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from PIL import UnidentifiedImageError
 from pydantic import AfterValidator, BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -19,7 +20,8 @@ from .config import settings
 from .db import SessionLocal, get_db
 from .models import AnalysisRun, Building, ClaimAssertion, Favorite, Media, User
 from .pipeline import PIPELINE_VERSION, execute_run
-from .report import photo_path_for, summary_pdf
+from .report import photo_bytes_for, summary_pdf
+from .storage import media_bytes, prepare_upload
 from .security import current_user, hash_password, make_token, require, verify_password
 from .seed import init_db
 from .serialize import building_out, run_full, value_label
@@ -139,15 +141,17 @@ async def create_building(user: CurrentUser, db: DB, background: BackgroundTasks
         raise HTTPException(422, "Координаты указаны неверно")
 
     sha = hashlib.sha256(data).hexdigest()
-    key = f"{uuid.uuid4().hex}{IMAGE_TYPES[photo.content_type]}"
-    (settings.storage_dir / key).write_bytes(data)
+    try:
+        stored, ctype = prepare_upload(data, photo.content_type)
+    except (UnidentifiedImageError, OSError):
+        raise HTTPException(415, "Файл не похож на изображение")
 
     b = Building(owner_id=user.id, title=title.strip() or "Объект без названия", lat=lat, lon=lon,
                  location_source="manual" if lat is not None else None)
     db.add(b)
     db.flush()
-    db.add(Media(building_id=b.id, kind="photo", storage_key=key, content_type=photo.content_type, sha256=sha,
-                 uploaded_by=user.id))
+    db.add(Media(building_id=b.id, kind="photo", storage_key=f"db:{uuid.uuid4().hex}", content_type=ctype,
+                 sha256=sha, uploaded_by=user.id, data=stored))
     db.commit()
     run = _new_run(db, b, user, mode, "initial")
     background.add_task(execute_run, run.id, app.state.session_factory)
@@ -179,8 +183,9 @@ def delete_building(building_id: int, user: CurrentUser, db: DB):
     keys = [m.storage_key for m in b.media]
     db.delete(b)
     db.commit()
-    for k in keys:
-        (settings.storage_dir / k).unlink(missing_ok=True)
+    for k in keys:  # старые записи хранили файл на диске
+        if not k.startswith("db:"):
+            (settings.storage_dir / k).unlink(missing_ok=True)
     return Response(status_code=204)
 
 
@@ -280,7 +285,11 @@ def get_media(media_id: int, user: CurrentUser, db: DB):
     m = db.get(Media, media_id)
     if not m or m.building.owner_id != user.id:
         raise HTTPException(404, "Файл не найден")
-    return FileResponse(settings.storage_dir / m.storage_key, media_type=m.content_type)
+    try:
+        data = media_bytes(m)
+    except FileNotFoundError:
+        raise HTTPException(404, "Файл утерян")
+    return Response(data, media_type=m.content_type, headers={"Cache-Control": "private, max-age=86400"})
 
 
 @app.get("/api/runs/{run_id}/report.pdf")
@@ -291,7 +300,7 @@ def report(run_id: int, user: CurrentUser, db: DB):
         raise HTTPException(404, "Прогон не найден")
     if run.status != "done":
         raise HTTPException(409, "Прогон ещё не завершён")
-    pdf = summary_pdf(run.building, run, photo_path_for(run.building))
+    pdf = summary_pdf(run.building, run, photo_bytes_for(run.building))
     return Response(pdf, media_type="application/pdf",
                     headers={"Content-Disposition": f'inline; filename="archvision-{run.building_id}-v{run.version}.pdf"'})
 
