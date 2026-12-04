@@ -19,6 +19,8 @@ class Settings(BaseSettings):
     jwt_ttl_hours: int = 72
     # email через запятую: такие пользователи при регистрации сразу получают роль «Администратор»
     admin_emails: str = ""
+    # ключ Google Maps JavaScript API (ограничьте его по адресу сайта в Google Cloud Console); пусто — спутник Esri
+    google_maps_key: str = ""
 
     # M1: Claude Vision. Ключ читается SDK из ANTHROPIC_API_KEY (без префикса ARCHVISION_).
     vision_model: str = "claude-opus-5-5"

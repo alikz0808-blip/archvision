@@ -122,6 +122,16 @@ export interface ActiveLearningT {
     agree: number; structural_system: string | null; note: string | null }[]
   history: { version: number; n: number; accuracy: number; trained_at: string }[]
 }
+export interface Criterion { key: string; title: string; value: string; impact: 'raises' | 'lowers' | 'neutral' | 'unknown'; confidence: number; source: string; explanation: string }
+export interface Assessment {
+  id: number; osm_id: string; name: string | null; address: string | null; center: { lat: number; lon: number }
+  footprint: [number, number][]; tags: Record<string, string>; area_m2: number; dims: number[]; levels: number | null
+  height_m: number | null; year: number | null; criteria: Criterion[]
+  risk: { tier: string; tier_label: string; index: number | null; vulnerability_class: string | null; confidence: number; factors: { code: string; note: string }[]; missing: string[] }
+  ml: { group: string; label: string; probability: number; probabilities: Record<string, number>; knn_group?: string; tree_group?: string; mlp_group?: string } | null
+  similar: { slug: string; similarity: number; group: string }[]; claims: ShowcaseClaim[]; overrides?: Record<string, unknown>
+}
+export interface RecentAssessment { id: number; osm_id: string; name: string | null; address: string | null; lat: number; lon: number; tier: string; risk_index: number | null }
 export interface AlgoRow { key: string; name: string; accuracy: number; macro_f1: number; train_accuracy: number | null; cv_seconds: number; interpretable: string }
 export interface TreeNode {
   n: number; gini: number; counts: Record<string, number>; majority: string
@@ -232,6 +242,9 @@ export const api = {
   clusters: (k?: number) => request<ClusterResult>(`/ml/clusters${k ? `?k=${k}` : ''}`),
   activeLearning: () => request<ActiveLearningT>('/ml/active-learning'),
   learningCurve: () => request<{ points: CurvePoint[]; total: number }>('/ml/learning-curve'),
+  assess: (lat: number, lon: number, overrides?: Record<string, unknown>) => request<Assessment>('/assess', { method: 'POST', body: JSON.stringify({ lat, lon, overrides }) }),
+  recentAssessments: () => request<RecentAssessment[]>('/assess/recent'),
+  mapsConfig: () => request<{ google_maps_key: string | null }>('/config/maps'),
   mlStatus: () => request<MLStatus>('/ml/status'),
   mlTrain: () => request<MLVersion>('/ml/train', { method: 'POST' }),
   mlActivate: (id: number) => request<void>(`/ml/models/${id}/activate`, { method: 'POST' }),

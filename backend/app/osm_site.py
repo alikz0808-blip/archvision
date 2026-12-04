@@ -27,11 +27,16 @@ def kind(t: dict | None) -> str | None:
     return None
 
 
-def fetch(lat: float, lon: float) -> dict:
+BUILDING_TAGS = ("building", "building:levels", "height", "start_date", "building:material", "building:structure",
+                 "roof:shape", "addr:street", "addr:housenumber", "name", "levels", "building:min_level", "amenity")
+
+
+def fetch(lat: float, lon: float, half_deg: float = HALF_DEG, keep_tags: bool = False) -> dict:
+    """keep_tags=True — сохранить у зданий теги, нужные для оценки (этажность, высота, год, материал)."""
     if settings.offline:
         raise RuntimeError("внешние источники отключены (ARCHVISION_OFFLINE=1)")
-    dlon = HALF_DEG / math.cos(math.radians(lat))
-    box = [lon - dlon, lat - HALF_DEG, lon + dlon, lat + HALF_DEG]
+    dlon = half_deg / math.cos(math.radians(lat))
+    box = [lon - dlon, lat - half_deg, lon + dlon, lat + half_deg]
     url = "https://api.openstreetmap.org/api/0.6/map.json"
     r = httpx.get(url, params={"bbox": ",".join(f"{v:.6f}" for v in box)}, headers={"User-Agent": UA}, timeout=60)
     r.raise_for_status()
@@ -77,7 +82,8 @@ def fetch(lat: float, lon: float) -> dict:
         g = geom(w)
         if k and len(g) >= 2 and any(in_box(p) for p in g):
             t = w["tags"]
-            feats.append({"id": f"w{w['id']}", "k": k, "name": t.get("name"), "levels": t.get("building:levels"), "geom": g})
+            feats.append({"id": f"w{w['id']}", "k": k, "name": t.get("name"), "levels": t.get("building:levels"), "geom": g,
+                          **({"tags": {x: t[x] for x in BUILDING_TAGS if x in t}} if keep_tags and k == "building" else {})})
     for rel in (e for e in els if e["type"] == "relation"):
         k = kind(rel.get("tags"))
         if not k or k.startswith("road"):
@@ -88,6 +94,7 @@ def fetch(lat: float, lon: float) -> dict:
             continue
         t = rel["tags"]
         for i, g in enumerate(outers):
-            feats.append({"id": f"r{rel['id']}_{i}", "k": k, "name": t.get("name"), "levels": t.get("building:levels"), "geom": g})
+            feats.append({"id": f"r{rel['id']}_{i}", "k": k, "name": t.get("name"), "levels": t.get("building:levels"), "geom": g,
+                          **({"tags": {x: t[x] for x in BUILDING_TAGS if x in t}} if keep_tags and k == "building" else {})})
     return {"bbox": [round(v, 6) for v in box], "center": [lat, lon], "features": feats,
             "retrieved": date.today().isoformat(), "license": "ODbL, © участники OpenStreetMap"}

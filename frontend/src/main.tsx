@@ -7,6 +7,7 @@ import Shell from './components/Shell'
 import SiteHeader from './components/SiteHeader'
 import { AdminAudit, AdminEdit, AdminImport, AdminLayout, AdminModeration, AdminObjects, AdminOverview, AdminUsers, AdminZones } from './pages/Admin'
 import AiPage from './pages/AiPage'
+import AssessPage from './pages/AssessPage'
 import Catalog from './pages/Catalog'
 import MyCollections, { CollectionView, MySuggestions } from './pages/Collections'
 import Compare from './pages/Compare'
@@ -43,6 +44,7 @@ createRoot(document.getElementById('root')!).render(
                 <Route path="/examples" element={<Catalog />} />
                 <Route path="/examples/:slug" element={<Example />} />
                 <Route path="/map" element={<MapPage />} />
+                <Route path="/assess" element={<AssessPage />} />
                 <Route path="/timeline" element={<Timeline />} />
                 <Route path="/compare" element={<Compare />} />
                 <Route path="/stats" element={<Stats />} />

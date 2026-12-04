@@ -57,7 +57,7 @@ def hazard_evidence(zones: list, lat: float | None, lon: float | None) -> tuple[
         "status": "ok", "intensity": z.intensity, "place": z.place, "source": z.source_code, "distance_km": round(d, 1)}
 
 
-def assess(claims: dict[str, FusedClaim], hazard: dict) -> Screening:
+def assess(claims: dict[str, FusedClaim], hazard: dict, min_vuln_conf: float = MIN_VULN_CONF) -> Screening:
     missing: list[str] = []
     factors: list[dict] = []
     intensity_claim = claims.get("seismic_intensity")
@@ -65,8 +65,8 @@ def assess(claims: dict[str, FusedClaim], hazard: dict) -> Screening:
     if no_hazard:
         missing.append("Сейсмичность площадки: точка не покрыта справочником сейсмичности")
     ss = claims.get("structural_system")
-    if not ss or ss.confidence < MIN_VULN_CONF or ss.value not in EMS98_BASE:
-        missing.append(f"{ATTRIBUTES['structural_system'][0]}: достоверность ниже {MIN_VULN_CONF} "
+    if not ss or ss.confidence < min_vuln_conf or ss.value not in EMS98_BASE:
+        missing.append(f"{ATTRIBUTES['structural_system'][0]}: достоверность ниже {min_vuln_conf} "
                        "— загрузите ещё ракурсы или укажите вручную")
         return Screening(hazard=hazard, vulnerability_class=None, tier="insufficient_data",
                          confidence=0.0, missing=missing)

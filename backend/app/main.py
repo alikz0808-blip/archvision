@@ -24,6 +24,7 @@ from .models import AnalysisRun, Building, ClaimAssertion, Favorite, Media, User
 from .pipeline import PIPELINE_VERSION, execute_run
 from .report import photo_bytes_for, summary_pdf
 from .routers import admin as admin_router
+from .routers import assess_api as assess_router
 from .routers import catalog as catalog_router
 from .routers import ml_api as ml_router
 from .storage import media_bytes, prepare_upload
@@ -54,6 +55,7 @@ app.state.session_factory = SessionLocal
 app.include_router(catalog_router.router, tags=["Каталог"])
 app.include_router(admin_router.router, tags=["Админка"])
 app.include_router(ml_router.router, tags=["ML"])
+app.include_router(assess_router.router, tags=["Оценка зданий"])
 
 DB = Annotated[Session, Depends(get_db)]
 CurrentUser = Annotated[User, Depends(current_user)]

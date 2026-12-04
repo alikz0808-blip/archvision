@@ -66,9 +66,10 @@ def _shape_hint(xy):
     a = _area(xy)
     L, W = _min_rect(xy)
     fill = a / (L * W) if L * W else 0
-    if fill > 0.9 and len(xy) <= 6:
+    # «заполненность» описанного прямоугольника: у прямоугольника ≈1, у Г-образного ≈0.6–0.8, у сложных форм меньше
+    if fill >= 0.88:
         return "rectangular", 0.7
-    if fill > 0.55 and len(xy) <= 10:
+    if fill >= 0.6:
         return "L", 0.45
     return "irregular", 0.55
 

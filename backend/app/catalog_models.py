@@ -170,3 +170,28 @@ class MLModel(Base):
     active: Mapped[bool] = mapped_column(Boolean, default=False)
     trained_by: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
     trained_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class BuildingAssessment(Base):
+    """Оценка конкретного здания города: по клику на карте (source=click) или массово для атласа (source=atlas)."""
+    __tablename__ = "building_assessments"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    osm_id: Mapped[str] = mapped_column(String(40), unique=True, index=True)
+    lat: Mapped[float] = mapped_column(Float, index=True)
+    lon: Mapped[float] = mapped_column(Float, index=True)
+    name: Mapped[str | None] = mapped_column(String(300))
+    address: Mapped[str | None] = mapped_column(String(400))
+    district: Mapped[str | None] = mapped_column(String(120), index=True)
+    levels: Mapped[float | None] = mapped_column(Float)
+    height_m: Mapped[float | None] = mapped_column(Float)
+    year: Mapped[int | None] = mapped_column(Integer)
+    area_m2: Mapped[float | None] = mapped_column(Float)
+    group: Mapped[str | None] = mapped_column(String(16))
+    vulnerability_class: Mapped[str | None] = mapped_column(String(4))
+    tier: Mapped[str] = mapped_column(String(24), index=True)
+    risk_index: Mapped[int | None] = mapped_column(Integer)
+    confidence: Mapped[float] = mapped_column(Float, default=0)
+    source: Mapped[str] = mapped_column(String(16), default="click")
+    result: Mapped[dict] = deferred(mapped_column(JSON, default=dict))
+    created_by: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now, onupdate=now)
