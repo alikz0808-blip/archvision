@@ -105,6 +105,14 @@ export interface MLMetrics {
   tree?: ModelScore; mlp?: ModelScore; comparison?: AlgoRow[]; tree_structure?: TreeNode; tree_depth?: number; tree_leaves?: number
   mlp_loss_history?: { epoch: number; loss: number }[]; mlp_hidden?: number
 }
+export interface ClusterResult {
+  k: number; best_k: number; default_k: number; explained: number[]; silhouette: number; purity: number
+  curve: { k: number; inertia: number; silhouette: number; purity: number }[]
+  loadings: { label: string; weight: number }[][]
+  clusters: { id: number; size: number; dominant: string | null; composition: Record<string, number>; median_year: number | null
+    traits: { feature: string; label: string; z: number }[]; members: string[] }[]
+  points: { slug: string; name: string; city: string | null; year: number | null; photo: string | null; group: string | null; cluster: number; x: number; y: number }[]
+}
 export interface AlgoRow { key: string; name: string; accuracy: number; macro_f1: number; train_accuracy: number | null; cv_seconds: number; interpretable: string }
 export interface TreeNode {
   n: number; gini: number; counts: Record<string, number>; majority: string
@@ -212,6 +220,7 @@ export const api = {
   addToCollection: (id: number, slug: string) => request<CollectionT>(`/collections/${id}/items/${slug}`, { method: 'PUT' }),
   removeFromCollection: (id: number, slug: string) => request<CollectionT>(`/collections/${id}/items/${slug}`, { method: 'DELETE' }),
   // ML
+  clusters: (k?: number) => request<ClusterResult>(`/ml/clusters${k ? `?k=${k}` : ''}`),
   mlStatus: () => request<MLStatus>('/ml/status'),
   mlTrain: () => request<MLVersion>('/ml/train', { method: 'POST' }),
   mlActivate: (id: number) => request<void>(`/ml/models/${id}/activate`, { method: 'POST' }),

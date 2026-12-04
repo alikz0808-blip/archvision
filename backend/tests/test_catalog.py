@@ -173,3 +173,12 @@ def test_ml_train_predict_and_object_integration(client, admin):
     assert m2["version"] == m["version"] + 1
     assert client.post(f"/api/ml/models/{v1}/activate", headers=admin).status_code == 200
     assert client.get("/api/ml/status").json()["active"]["id"] == v1
+
+
+def test_unsupervised_clusters(client):
+    r = client.get("/api/ml/clusters").json()
+    assert r["k"] == r["default_k"] and len(r["clusters"]) == r["k"]
+    assert sum(c["size"] for c in r["clusters"]) == len(r["points"]) >= 8
+    assert -1 <= r["silhouette"] <= 1 and 0 <= r["purity"] <= 1 and len(r["explained"]) == 2
+    r3 = client.get("/api/ml/clusters", params={"k": 3}).json()
+    assert r3["k"] == 3 and {p["cluster"] for p in r3["points"]} <= {0, 1, 2}

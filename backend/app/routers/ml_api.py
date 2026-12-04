@@ -5,10 +5,10 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 
-from .. import ml
+from .. import ml, ml_unsupervised
 from ..catalog_models import CatalogObject, MLModel
 from ..deps import DB, CurrentUser, audit, need
-from ..ml_service import MIN_SAMPLES, activate_model, predict_features, train_and_save, training_samples
+from ..ml_service import MIN_SAMPLES, activate_model, object_features, predict_features, train_and_save, training_samples
 
 router = APIRouter(prefix="/api/ml")
 
@@ -85,3 +85,15 @@ def predict(body: PredictIn, db: DB):
                        "city": names.get(s["slug"], (None, None))[1], "photo": names.get(s["slug"], (None, None, None))[2]}
                       for s in res["similar"]]
     return res
+
+
+@router.get("/clusters")
+def clusters(db: DB, k: int | None = None):
+    """Обучение без учителя по всем опубликованным объектам (метки не используются при кластеризации)."""
+    rows = list(db.scalars(select(CatalogObject).where(CatalogObject.status == "published").order_by(CatalogObject.slug)))
+    if len(rows) < 6:
+        raise HTTPException(409, "Нужно минимум 6 опубликованных объектов")
+    items = [{"slug": o.slug, "name": o.name_ru, "city": o.city, "year": o.year, "features": object_features(db, o),
+              "group": ml.SYSTEM_TO_GROUP.get(o.structural_system or ""),
+              "photo": next((p.url for p in o.photos if p.kind == "photo"), None)} for o in rows]
+    return ml_unsupervised.analyze(items, k)
