@@ -13,7 +13,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=BACKEND_DIR / ".env", env_prefix="ARCHVISION_", extra="ignore")
 
     # SQLite для локальной разработки; для PostgreSQL: postgresql+psycopg://user:pass@host/db
-    database_url: str = f"sqlite:///{(BACKEND_DIR / 'data' / 'strata.db').as_posix()}"
+    database_url: str = f"sqlite:///{(BACKEND_DIR / 'data' / 'archvision.db').as_posix()}"
     storage_dir: Path = BACKEND_DIR / "data" / "media"
     jwt_secret: str = ""
     jwt_ttl_hours: int = 72

@@ -4,7 +4,7 @@ import tempfile
 from pathlib import Path
 
 # Окружение тестов задаётся до импорта приложения: движок БД создаётся при импорте.
-_tmp = Path(tempfile.mkdtemp(prefix="strata-test-"))
+_tmp = Path(tempfile.mkdtemp(prefix="archvision-test-"))
 os.environ["ARCHVISION_DATABASE_URL"] = f"sqlite:///{(_tmp / 'test.db').as_posix()}"
 os.environ["ARCHVISION_STORAGE_DIR"] = str(_tmp / "media")
 os.environ["ARCHVISION_JWT_SECRET"] = "test-secret-test-secret-test-secret"

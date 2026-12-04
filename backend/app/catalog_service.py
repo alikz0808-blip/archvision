@@ -334,7 +334,8 @@ def object_from_seed(db: Session, d: dict) -> CatalogObject:
         extract_ru=d.get("extract_ru"), wiki_ru=d.get("wiki_ru"), notes=d.get("notes") or [],
         field_sources=d.get("field_sources") or fs,
     )
-    with db.no_autoflush:  # объект ещё не в сессии — не даём SQLAlchemy сбрасывать его раньше времени
+    db.add(o)  # сначала в сессию: тогда связи с новыми архитекторами и стилями сохраняются без предупреждений
+    with db.no_autoflush:
         o.architects = [get_or_create(db, Architect, n) for n in dict.fromkeys(architects)]
         o.styles = [get_or_create(db, Style, n) for n in dict.fromkeys(styles)]
     for i, p in enumerate(d.get("photos") or []):

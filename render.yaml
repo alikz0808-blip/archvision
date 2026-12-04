@@ -10,6 +10,9 @@ services:
         generateValue: true
       - key: ARCHVISION_HTTP_USER_AGENT
         value: "archvision-ai/0.1 (GASA Vision educational prototype)"
+      # Email администраторов через запятую: при регистрации они сразу получают роль «Администратор».
+      - key: ARCHVISION_ADMIN_EMAILS
+        sync: false
       # Строка подключения к PostgreSQL (Neon). Пусто — SQLite на диске сервера (сбрасывается при перезапуске).
       - key: ARCHVISION_DATABASE_URL
         sync: false
