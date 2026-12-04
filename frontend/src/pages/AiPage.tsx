@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { api, can, type MLPrediction, type MLStatus, type Similar } from '../api'
 import { useAuth } from '../auth'
 import { GROUP_COLOR, GROUP_LABEL, HBars, useToast } from '../components/kit'
+import { ALGO_SHORT, AlgoComparison, DecisionTree } from '../components/ModelCompare'
 import { fmtDate } from '../components/ui'
 
 function LossCurve({ data }: { data: { epoch: number; loss: number }[] }) {
@@ -71,7 +72,15 @@ function Playground() {
           <div className="tier-big" style={{ color: GROUP_COLOR[res.group], margin: '8px 0 14px' }}>{res.label}</div>
           {Object.entries(res.probabilities).sort((a, b) => b[1] - a[1]).map(([g, p]) =>
             <div key={g} className="prob"><span>{GROUP_LABEL[g]}</span><span className="track"><i style={{ width: `${p * 100}%`, background: GROUP_COLOR[g] }} /></span><span className="mono">{(p * 100).toFixed(0)}%</span></div>)}
-          <p className="sub">kNN (5 соседей) голосует за: <b>{GROUP_LABEL[res.knn_group]}</b>.</p>
+          <span className="eyebrow" style={{ marginTop: 14 }}>Как голосуют все четыре алгоритма</span>
+          <div className="algo-votes" style={{ marginTop: 8 }}>
+            {([['logreg', res.group, res.probabilities], ['knn', res.knn_group, res.knn_probabilities],
+              ['tree', res.tree_group, res.tree_probabilities], ['mlp', res.mlp_group, res.mlp_probabilities]] as [string, string | undefined, Record<string, number> | undefined][])
+              .filter(([, g]) => g).map(([k, g, ps]) => (
+                <div key={k}><span className="mono">{ALGO_SHORT[k]}</span><b style={{ color: GROUP_COLOR[g!] }}>{GROUP_LABEL[g!]}</b>
+                  <span className="sub">{ps ? `${Math.round((ps[g!] ?? 0) * 100)}%` : ''}</span></div>))}
+          </div>
+          {res.tree_path && res.tree_path.length > 0 && <p className="sub" style={{ marginTop: 10 }}>Путь по дереву: {res.tree_path.join(' → ')} → <b>{GROUP_LABEL[res.tree_group!]}</b></p>}
           <span className="eyebrow" style={{ marginTop: 18 }}>Главные причины</span>
           {res.contributions.map(c => <div key={c.feature} className="prob"><span>{c.label}</span>
             <span className="track"><i style={{ width: `${Math.min(100, Math.abs(c.value) * 25)}%`, background: c.value >= 0 ? 'var(--ok)' : 'var(--bad)' }} /></span>
@@ -112,7 +121,7 @@ export default function AiPage() {
           <div className="steps" style={{ gridTemplateColumns: 'repeat(5, 1fr)' }}>
             <div className="step"><span className="label">1 · данные</span><h4>{st?.available_samples ?? '…'} объектов</h4><p>Объекты каталога с указанной несущей системой — это «учитель» (метки).</p></div>
             <div className="step"><span className="label">2 · признаки</span><h4>{st?.features.length ?? 19} чисел</h4><p>Год, высота и площадь (логарифм), флаги материалов, тип, широта, признаки «значение неизвестно».</p></div>
-            <div className="step"><span className="label">3 · модель</span><h4>Softmax-регрессия</h4><p>Для каждого класса — взвешенная сумма признаков → вероятности через softmax.</p></div>
+            <div className="step"><span className="label">3 · модели</span><h4>4 алгоритма</h4><p>Логистическая регрессия, k ближайших соседей, дерево решений и нейросеть — все написаны с нуля.</p></div>
             <div className="step"><span className="label">4 · обучение</span><h4>Градиентный спуск</h4><p>500 эпох, минимизация кросс-энтропии с L2-регуляризацией против переобучения.</p></div>
             <div className="step"><span className="label">5 · проверка</span><h4>{met?.k_folds ?? 5}-блочная CV</h4><p>Каждый объект предсказывается моделью, которая его не видела.</p></div>
           </div>
@@ -151,30 +160,52 @@ w ← w − η · ∂L/∂w                       — шаг градиентн�
         </div>
       </section>}
 
+      {met?.comparison && <section className="section">
+        <div className="wrap">
+          <div className="sec-head"><span className="num">ИИ / 03</span><h2>Сравнение алгоритмов</h2>
+            <p>Четыре алгоритма обучены на одних и тех же данных и проверены одной и той же кросс-валидацией. Основным в каталоге остаётся логистическая регрессия: она почти так же точна и при этом объясняет свой ответ.</p></div>
+          <AlgoComparison met={met} />
+          {met.tree_structure && <div className="panel" style={{ marginTop: 24 }}>
+            <h3>Дерево решений: как оно рассуждает (глубина {met.tree_depth}, листьев {met.tree_leaves})</h3>
+            <p className="sub" style={{ marginTop: -8 }}>В каждом узле дерево задаёт вопрос, лучше всего разделяющий здания по типу конструкции (минимум неоднородности Джини). Полоска в листе — состав объектов.</p>
+            <div className="tree-wrap"><DecisionTree node={met.tree_structure} /></div>
+          </div>}
+          {met.mlp_loss_history && <div className="grid-2" style={{ marginTop: 24 }}>
+            <div className="panel"><h3>Нейросеть: {st?.features.length ?? 19} → {met.mlp_hidden} → {met.classes.length}</h3>
+              <p className="sub">Вход — {st?.features.length ?? 19} признаков, скрытый слой из {met.mlp_hidden} нейронов с активацией tanh, выход — softmax по {met.classes.length} классам. Обучение — обратное распространение ошибки, 1500 эпох.</p>
+              <LossCurve data={met.mlp_loss_history} /></div>
+            <div className="panel"><h3>Что из этого следует</h3>
+              <p className="sub">Нейросеть и kNN достигают 100% на обучающих данных, но на новых зданиях их точность ниже — это и есть переобучение. На 52 объектах сложная модель почти не выигрывает у простой: для маленьких данных важнее качество признаков, чем сложность алгоритма.</p></div>
+          </div>}
+        </div>
+      </section>}
+
       {a && <section className="section">
         <div className="wrap">
-          <div className="sec-head"><span className="num">ИИ / 03</span><h2>Прогнозы по объектам</h2><p>Каждый прогноз сделан моделью, не видевшей этот объект при обучении (кросс-валидация).</p></div>
+          <div className="sec-head"><span className="num">ИИ / 04</span><h2>Прогнозы по объектам</h2><p>Каждый прогноз сделан моделью, не видевшей этот объект при обучении (кросс-валидация).</p></div>
           <div className="toolbar"><span className="mono">Ошибок: {a.predictions.filter(p => p.logreg !== p.label).length} из {a.predictions.length}</span>
             <button className={`chip-btn ${onlyErrors ? 'on' : ''}`} onClick={() => setOnlyErrors(!onlyErrors)}>Только ошибки</button></div>
-          <table className="data"><thead><tr><th>Объект</th><th>Эталон</th><th>Регрессия</th><th>p</th><th>kNN</th></tr></thead>
+          <table className="data"><thead><tr><th>Объект</th><th>Эталон</th><th>Регрессия</th><th>p</th><th>kNN</th><th>Дерево</th><th>Нейросеть</th></tr></thead>
             <tbody>{a.predictions.filter(p => !onlyErrors || p.logreg !== p.label).map(p => <tr key={p.slug}>
               <td><Link to={`/examples/${p.slug}`}>{p.name}</Link></td><td>{GROUP_LABEL[p.label]}</td>
               <td className={p.logreg === p.label ? 'ok-mark' : 'bad-mark'}>{GROUP_LABEL[p.logreg]} {p.logreg === p.label ? '✓' : '✕'}</td>
               <td className="mono">{p.logreg_p.toFixed(2)}</td>
-              <td className={p.knn === p.label ? 'ok-mark' : 'bad-mark'}>{GROUP_LABEL[p.knn]}</td></tr>)}</tbody></table>
+              <td className={p.knn === p.label ? 'ok-mark' : 'bad-mark'}>{GROUP_LABEL[p.knn]}</td>
+              <td className={p.tree === p.label ? 'ok-mark' : 'bad-mark'}>{p.tree ? GROUP_LABEL[p.tree] : '—'}</td>
+              <td className={p.mlp === p.label ? 'ok-mark' : 'bad-mark'}>{p.mlp ? GROUP_LABEL[p.mlp] : '—'}</td></tr>)}</tbody></table>
         </div>
       </section>}
 
       <section className="section">
         <div className="wrap">
-          <div className="sec-head"><span className="num">ИИ / 04</span><h2>Песочница</h2><p>Задайте признаки вымышленного или реального здания — модель объяснит прогноз и покажет похожие объекты базы.</p></div>
+          <div className="sec-head"><span className="num">ИИ / 05</span><h2>Песочница</h2><p>Задайте признаки вымышленного или реального здания — модель объяснит прогноз и покажет похожие объекты базы.</p></div>
           {a ? <Playground /> : <p className="sub">Модель ещё не обучена: нужно минимум {st?.min_samples} объектов с указанной несущей системой (сейчас {st?.available_samples}).</p>}
         </div>
       </section>
 
       <section className="section" style={{ borderBottom: 0 }}>
         <div className="wrap">
-          <div className="sec-head"><span className="num">ИИ / 05</span><h2>Версии модели</h2>
+          <div className="sec-head"><span className="num">ИИ / 06</span><h2>Версии модели</h2>
             <p>Каждое обучение сохраняется отдельной версией. Активная версия используется в каталоге и при анализе загруженных фото.</p></div>
           {can(user, 'ml_train') && <button className="btn" disabled={busy} onClick={train} style={{ marginBottom: 16 }}>{busy ? 'Обучение…' : 'Обучить на текущей базе'}</button>}
           <table className="data"><thead><tr><th>Версия</th><th>Обучена</th><th>Объектов</th><th>Регрессия</th><th>kNN</th><th>База</th><th /></tr></thead>

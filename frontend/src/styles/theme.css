@@ -378,3 +378,17 @@ table.data img { width: 56px; height: 40px; object-fit: cover; }
   .cards, .steps, .stat-row { grid-template-columns: 1fr; }
   .main { padding: 20px 18px 48px; }
 }
+
+/* ---------- Дерево решений ---------- */
+.tree-wrap { overflow-x: auto; padding-bottom: 8px; }
+.tree-node { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: max-content; }
+.tree-q { border: 1px solid var(--ink); background: var(--white); padding: 8px 12px; display: grid; gap: 2px; text-align: center; font-size: 13px; }
+.tree-kids { display: flex; gap: 14px; align-items: flex-start; position: relative; padding-top: 14px; border-top: 1px solid var(--rule-2); }
+.tree-kids > div { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.tree-branch { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; color: var(--accent); }
+.tree-leaf { border: 2px solid; padding: 6px 10px; display: grid; gap: 4px; min-width: 110px; text-align: center; font-size: 13px; background: var(--white); }
+.tree-bar { display: flex; height: 6px; }
+.tree-bar i { display: block; height: 100%; }
+.algo-votes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.algo-votes div { border: 1px solid var(--rule-2); padding: 10px; display: grid; gap: 4px; font-size: 13px; }
+.algo-votes b { font-family: var(--head); font-size: 17px; }

@@ -155,11 +155,15 @@ def test_ml_train_predict_and_object_integration(client, admin):
     assert set(met["classes"]) == {"masonry", "concrete", "steel", "timber"}
     assert 0 <= met["logreg"]["accuracy"] <= 1 and len(met["logreg"]["confusion"]) == 4
     assert met["logreg"]["accuracy"] >= met["baseline"]["accuracy"]  # модель лучше «всегда самый частый класс»
+    assert [c["key"] for c in met["comparison"]] == ["logreg", "knn", "tree", "mlp", "baseline"]
+    assert all(0 <= c["accuracy"] <= 1 for c in met["comparison"])
+    assert "question" in met["tree_structure"] and met["tree_depth"] <= 4 and met["mlp_loss_history"]
     assert m["predictions"] and m["active"]
     p = client.post("/api/ml/predict", json={"year": 1300, "height_m": 45, "materials": ["камень"],
                                              "building_type": "religious", "lat": 48}).json()
     assert p["group"] == "masonry" and abs(sum(p["probabilities"].values()) - 1) < 0.01
     assert p["contributions"] and len(p["similar"]) == 5
+    assert p["tree_group"] in p["tree_probabilities"] and p["tree_path"] and p["mlp_group"] in p["mlp_probabilities"]
     a = client.get("/api/catalog/ascension-cathedral-almaty").json()
     assert a["ml"]["out_of_fold"] is True and a["ml"]["truth"] == "timber"
     assert len(a["similar"]) >= 1

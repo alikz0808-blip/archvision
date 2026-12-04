@@ -13,7 +13,10 @@
 from __future__ import annotations
 
 import math
+import time
 from collections import Counter
+
+from .ml_algos import predict_mlp, predict_tree, train_mlp, train_tree, tree_depth, tree_leaves, _leaf
 
 GROUPS = {
     "masonry": "Кладка (камень, кирпич, глина)",
@@ -174,49 +177,75 @@ def train(samples: list[dict], k_folds: int = 5, knn_k: int = 5) -> dict:
 
     oof = {}
     preds: dict[str, list] = {}
-    oof_lr = [None] * len(samples)
-    oof_knn = [None] * len(samples)
-    oof_base = [None] * len(samples)
+    n = len(samples)
+    oof_p: dict[str, list] = {a: [None] * n for a in ("logreg", "knn", "tree", "mlp")}
+    oof_base = [None] * n
+    timing = Counter()
     for f in range(k_folds):
-        tr = [i for i in range(len(samples)) if folds[i] != f]
-        te = [i for i in range(len(samples)) if folds[i] == f]
+        tr = [i for i in range(n) if folds[i] != f]
+        te = [i for i in range(n) if folds[i] == f]
         mean, std = standardize_fit([X[i] for i in tr])
         Xtr = [standardize(X[i], mean, std) for i in tr]
         ytr = [y[i] for i in tr]
-        lr = train_logreg(Xtr, ytr, classes)
+        t0 = time.perf_counter(); lr = train_logreg(Xtr, ytr, classes); timing["logreg"] += time.perf_counter() - t0  # noqa: E702
+        t0 = time.perf_counter(); tree = train_tree([X[i] for i in tr], ytr, classes); timing["tree"] += time.perf_counter() - t0  # noqa: E702
+        t0 = time.perf_counter(); mlp = train_mlp(Xtr, ytr, classes); timing["mlp"] += time.perf_counter() - t0  # noqa: E702
         majority = Counter(ytr).most_common(1)[0][0]
         for i in te:
             xs = standardize(X[i], mean, std)
-            oof_lr[i] = predict_logreg(lr, xs)
-            oof_knn[i] = predict_knn(Xtr, ytr, classes, xs, knn_k)
+            oof_p["logreg"][i] = predict_logreg(lr, xs)
+            t0 = time.perf_counter(); oof_p["knn"][i] = predict_knn(Xtr, ytr, classes, xs, knn_k); timing["knn"] += time.perf_counter() - t0  # noqa: E702
+            oof_p["tree"][i] = predict_tree(tree, classes, X[i])
+            oof_p["mlp"][i] = predict_mlp(mlp, xs)
             oof_base[i] = majority
     argmax = lambda p: classes[max(range(len(p)), key=p.__getitem__)]  # noqa: E731
-    preds["logreg"] = [argmax(p) for p in oof_lr]
-    preds["knn"] = [argmax(p) for p in oof_knn]
+    for a, ps in oof_p.items():
+        preds[a] = [argmax(p) for p in ps]
     preds["baseline"] = oof_base
     for i, s in enumerate(samples):
-        oof[s["slug"]] = {"label": y[i], "logreg": preds["logreg"][i], "logreg_p": round(max(oof_lr[i]), 3),
-                          "knn": preds["knn"][i], "knn_p": round(max(oof_knn[i]), 3)}
+        oof[s["slug"]] = {"label": y[i], **{a: preds[a][i] for a in oof_p},
+                          **{f"{a}_p": round(max(oof_p[a][i]), 3) for a in oof_p}}
 
     # финальная модель — на всех данных
     mean, std = standardize_fit(X)
     Xs = [standardize(x, mean, std) for x in X]
     final = train_logreg(Xs, y, classes)
     train_acc = sum(1 for x, t in zip(Xs, y) if argmax(predict_logreg(final, x)) == t) / len(y)
+    final_tree = train_tree(X, y, classes)
+    final_mlp = train_mlp(Xs, y, classes)
+    train_acc_tree = sum(1 for x, t in zip(X, y) if argmax(predict_tree(final_tree, classes, x)) == t) / len(y)
+    train_acc_mlp = sum(1 for x, t in zip(Xs, y) if argmax(predict_mlp(final_mlp, x)) == t) / len(y)
+    train_acc_knn = 1.0  # kNN «помнит» все обучающие объекты: на них он почти всегда прав
+    scores = {a: metrics_of(y, preds[a], classes) for a in ("logreg", "knn", "tree", "mlp", "baseline")}
+    comparison = [
+        {"key": "logreg", "name": "Логистическая регрессия", "accuracy": scores["logreg"]["accuracy"], "macro_f1": scores["logreg"]["macro_f1"],
+         "train_accuracy": round(train_acc, 3), "cv_seconds": round(timing["logreg"], 2), "interpretable": "веса признаков"},
+        {"key": "knn", "name": f"k ближайших соседей (k={knn_k})", "accuracy": scores["knn"]["accuracy"], "macro_f1": scores["knn"]["macro_f1"],
+         "train_accuracy": train_acc_knn, "cv_seconds": round(timing["knn"], 2), "interpretable": "показывает соседей"},
+        {"key": "tree", "name": "Дерево решений (глубина ≤ 4)", "accuracy": scores["tree"]["accuracy"], "macro_f1": scores["tree"]["macro_f1"],
+         "train_accuracy": round(train_acc_tree, 3), "cv_seconds": round(timing["tree"], 2), "interpretable": "правила «если — то»"},
+        {"key": "mlp", "name": f"Нейросеть ({len(FEATURES)}→{final_mlp['hidden']}→{len(classes)})", "accuracy": scores["mlp"]["accuracy"],
+         "macro_f1": scores["mlp"]["macro_f1"], "train_accuracy": round(train_acc_mlp, 3), "cv_seconds": round(timing["mlp"], 2),
+         "interpretable": "почти нет («чёрный ящик»)"},
+        {"key": "baseline", "name": "Базовая линия (самый частый класс)", "accuracy": scores["baseline"]["accuracy"],
+         "macro_f1": scores["baseline"]["macro_f1"], "train_accuracy": None, "cv_seconds": 0.0, "interpretable": "—"},
+    ]
     importance = sorted(((FEATURES[j], round(sum(abs(final["W"][k][j]) for k in range(len(classes))) / len(classes), 3))
                          for j in range(len(FEATURES))), key=lambda t: -t[1])
     metrics = {
         "classes": classes, "class_labels": {c: GROUPS[c] for c in classes}, "k_folds": k_folds,
         "class_counts": dict(Counter(y)),
-        "logreg": metrics_of(y, preds["logreg"], classes), "knn": metrics_of(y, preds["knn"], classes),
-        "baseline": metrics_of(y, preds["baseline"], classes),
+        **scores, "comparison": comparison,
+        "tree_structure": describe_tree(final_tree, classes), "tree_depth": tree_depth(final_tree),
+        "tree_leaves": tree_leaves(final_tree), "mlp_loss_history": final_mlp["history"], "mlp_hidden": final_mlp["hidden"],
         "train_accuracy_logreg": round(train_acc, 3), "loss_history": final["history"],
         "importance": [{"feature": f, "label": FEATURE_LABELS[f], "weight": w} for f, w in importance],
         "weights": {c: {FEATURES[j]: round(final["W"][k][j], 3) for j in range(len(FEATURES))} for k, c in enumerate(classes)},
         "oof": oof,
     }
     params = {"mean": mean, "std": std, "W": final["W"], "b": final["b"], "classes": classes,
-              "train_X": Xs, "train_y": y, "train_slugs": [s["slug"] for s in samples], "knn_k": knn_k}
+              "train_X": Xs, "train_y": y, "train_slugs": [s["slug"] for s in samples], "knn_k": knn_k,
+              "tree": final_tree, "mlp": final_mlp}
     return {"params": params, "metrics": metrics}
 
 
@@ -234,7 +263,59 @@ def predict(params: dict, features: dict) -> dict:
         "knn_group": classes[max(range(len(classes)), key=p_knn.__getitem__)],
         "contributions": [{"feature": f, "label": FEATURE_LABELS[f], "value": round(v, 3)} for f, v in contrib[:6]],
         "structural_system": GROUP_TO_SYSTEM[classes[best]],
+        **_other_algos(params, vec(features), x),
     }
+
+
+def _other_algos(params: dict, raw: list[float], xs: list[float]) -> dict:
+    classes = params["classes"]
+    out = {}
+    if "tree" in params:
+        p = predict_tree(params["tree"], classes, raw)
+        _, path = _leaf(params["tree"], raw)
+        out["tree_probabilities"] = {c: round(v, 3) for c, v in zip(classes, p)}
+        out["tree_group"] = classes[max(range(len(classes)), key=p.__getitem__)]
+        out["tree_path"] = [rule_text(j, t, left) for j, t, left in path]
+    if "mlp" in params:
+        p = predict_mlp(params["mlp"], xs)
+        out["mlp_probabilities"] = {c: round(v, 3) for c, v in zip(classes, p)}
+        out["mlp_group"] = classes[max(range(len(classes)), key=p.__getitem__)]
+    return out
+
+
+def rule_text(j: int, t: float, left: bool) -> str:
+    """Порог дерева в человеческих единицах: метры вместо логарифмов, «есть/нет» вместо 0/1."""
+    f = FEATURES[j]
+    label = FEATURE_LABELS[f]
+    if f.startswith(("mat_", "type_")):
+        return f"{label} — {'нет' if left else 'да'}"
+    if f.endswith("_missing"):
+        return f"{label.replace(' неизвестен', '').replace(' неизвестна', '')} — {'известно' if left else 'неизвестно'}"
+    if f == "year":
+        return f"Год постройки {'≤' if left else '>'} {round(t)}"
+    if f == "abs_lat":
+        return f"Широта {'≤' if left else '>'} {t:.1f}°"
+    units = {"log_height": ("Высота", "м"), "log_floors": ("Этажность", "эт."), "log_area": ("Площадь пятна", "м²")}
+    name, unit = units.get(f, (label, ""))
+    return f"{name} {'≤' if left else '>'} {math.expm1(t):,.0f} {unit}".replace(",", " ")
+
+
+def describe_tree(tree: dict, classes: list[str]) -> dict:
+    """Дерево для отрисовки: условие в узле, распределение классов, итог листа."""
+    node = {"n": tree["n"], "gini": tree["gini"], "counts": tree["counts"],
+            "majority": max(classes, key=lambda c: tree["counts"][c])}
+    if "feature" in tree:
+        f = FEATURES[tree["feature"]]
+        if f.startswith(("mat_", "type_")):  # бинарный признак: левая ветка — «нет»
+            node["question"], node["left_label"], node["right_label"] = f"{FEATURE_LABELS[f]}?", "нет", "да"
+        elif f.endswith("_missing"):
+            name = FEATURE_LABELS[f].replace(" неизвестен", "").replace(" неизвестна", "")
+            node["question"], node["left_label"], node["right_label"] = f"{name} известна?", "да", "нет"
+        else:
+            node["question"], node["left_label"], node["right_label"] = rule_text(tree["feature"], tree["threshold"], True) + "?", "да", "нет"
+        node["left"] = describe_tree(tree["left"], classes)
+        node["right"] = describe_tree(tree["right"], classes)
+    return node
 
 
 def similar(params: dict, features: dict, exclude: str | None = None, k: int = 4) -> list[dict]:

@@ -59,6 +59,8 @@ export interface Footprint { id: string; name: string | null; area_m2: number; l
 export interface MLPrediction {
   group: string; label: string; probability: number; probabilities: Record<string, number>; knn_probabilities: Record<string, number>
   knn_group: string; contributions: { feature: string; label: string; value: number }[]; structural_system: string
+  tree_probabilities?: Record<string, number>; tree_group?: string; tree_path?: string[]
+  mlp_probabilities?: Record<string, number>; mlp_group?: string
   out_of_fold?: boolean; truth?: string | null; truth_label?: string; correct?: boolean | null; version: number; algorithm?: string
 }
 export interface Similar { slug: string; similarity: number; group: string; name_ru?: string; city?: string | null; year?: number | null; photo?: string | null }
@@ -100,11 +102,18 @@ export interface MLMetrics {
   logreg: ModelScore; knn: ModelScore; baseline: ModelScore; train_accuracy_logreg: number
   loss_history: { epoch: number; loss: number }[]; importance: { feature: string; label: string; weight: number }[]
   weights: Record<string, Record<string, number>>; train_seconds: number
+  tree?: ModelScore; mlp?: ModelScore; comparison?: AlgoRow[]; tree_structure?: TreeNode; tree_depth?: number; tree_leaves?: number
+  mlp_loss_history?: { epoch: number; loss: number }[]; mlp_hidden?: number
+}
+export interface AlgoRow { key: string; name: string; accuracy: number; macro_f1: number; train_accuracy: number | null; cv_seconds: number; interpretable: string }
+export interface TreeNode {
+  n: number; gini: number; counts: Record<string, number>; majority: string
+  question?: string; left_label?: string; right_label?: string; left?: TreeNode; right?: TreeNode
 }
 export interface ModelScore { accuracy: number; macro_f1: number; confusion: number[][]; per_class: Record<string, { precision: number; recall: number; f1: number; support: number }> }
 export interface MLVersion { id: number; version: number; algorithm: string; n_samples: number; active: boolean; trained_at: string; accuracy: number; macro_f1: number; knn_accuracy: number; baseline_accuracy: number }
 export interface MLStatus {
-  active: (MLVersion & { metrics: MLMetrics; predictions: { slug: string; name: string; label: string; logreg: string; logreg_p: number; knn: string; knn_p: number }[] }) | null
+  active: (MLVersion & { metrics: MLMetrics; predictions: { slug: string; name: string; label: string; logreg: string; logreg_p: number; knn: string; knn_p: number; tree?: string; mlp?: string }[] }) | null
   versions: MLVersion[]; groups: Record<string, string>; features: { key: string; label: string }[]; min_samples: number; available_samples: number
 }
 export interface AdminObjectRow {
