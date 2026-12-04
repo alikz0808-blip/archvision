@@ -113,6 +113,15 @@ export interface ClusterResult {
     traits: { feature: string; label: string; z: number }[]; members: string[] }[]
   points: { slug: string; name: string; city: string | null; year: number | null; photo: string | null; group: string | null; cluster: number; x: number; y: number }[]
 }
+export interface CurvePoint { n: number; logreg: number; knn: number; baseline: number; logreg_min: number; logreg_max: number }
+export interface ActiveLearningT {
+  version: number
+  unlabeled: { id: number; slug: string; name: string; city: string | null; year: number | null; photo: string | null; entropy: number; margin: number
+    top: { group: string; label: string; p: number }[]; votes: Record<string, string | null> }[]
+  disputes: { id: number; slug: string; name: string; label: string; label_ru: string; predicted: string; predicted_ru: string; p: number
+    agree: number; structural_system: string | null; note: string | null }[]
+  history: { version: number; n: number; accuracy: number; trained_at: string }[]
+}
 export interface AlgoRow { key: string; name: string; accuracy: number; macro_f1: number; train_accuracy: number | null; cv_seconds: number; interpretable: string }
 export interface TreeNode {
   n: number; gini: number; counts: Record<string, number>; majority: string
@@ -221,6 +230,8 @@ export const api = {
   removeFromCollection: (id: number, slug: string) => request<CollectionT>(`/collections/${id}/items/${slug}`, { method: 'DELETE' }),
   // ML
   clusters: (k?: number) => request<ClusterResult>(`/ml/clusters${k ? `?k=${k}` : ''}`),
+  activeLearning: () => request<ActiveLearningT>('/ml/active-learning'),
+  learningCurve: () => request<{ points: CurvePoint[]; total: number }>('/ml/learning-curve'),
   mlStatus: () => request<MLStatus>('/ml/status'),
   mlTrain: () => request<MLVersion>('/ml/train', { method: 'POST' }),
   mlActivate: (id: number) => request<void>(`/ml/models/${id}/activate`, { method: 'POST' }),

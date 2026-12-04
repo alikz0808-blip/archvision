@@ -330,3 +330,64 @@ def similar(params: dict, features: dict, exclude: str | None = None, k: int = 4
         out.append((sum(a * b for a, b in zip(x, xi)) / (nx * ni), slug, yi))
     out.sort(reverse=True)
     return [{"slug": s, "similarity": round(max(0.0, c), 3), "group": g} for c, s, g in out[:k]]
+
+
+# ---------------- активное обучение ----------------
+def entropy(probs: dict[str, float]) -> float:
+    """Нормированная энтропия: 0 — модель уверена, 1 — все классы равновероятны."""
+    ps = [p for p in probs.values() if p > 0]
+    return -sum(p * math.log(p) for p in ps) / math.log(len(probs)) if len(probs) > 1 else 0.0
+
+
+def learning_curve(samples: list[dict], sizes: list[int], k_folds: int = 4, repeats: int = 5) -> list[dict]:
+    """Кривая обучения, усреднённая по нескольким случайным подвыборкам (на маленьких данных одна выборка слишком шумная)."""
+    runs = [_learning_curve_once(samples, sizes, k_folds, seed) for seed in range(repeats)]
+    out = []
+    for i, pt in enumerate(runs[0]):
+        out.append({"n": pt["n"], **{k: round(sum(r[i][k] for r in runs) / len(runs), 3) for k in ("logreg", "knn", "baseline")},
+                    "logreg_min": min(r[i]["logreg"] for r in runs), "logreg_max": max(r[i]["logreg"] for r in runs)})
+    return out
+
+
+def _learning_curve_once(samples: list[dict], sizes: list[int], k_folds: int, seed: int) -> list[dict]:
+    """Точность регрессии и kNN на кросс-валидации при разном объёме обучающих данных.
+    Подвыборки вложенные: каждая следующая содержит предыдущую — так кривая честнее."""
+    import random
+    rnd = random.Random(seed)
+    by_class: dict[str, list[int]] = {}
+    for i, s in enumerate(samples):
+        by_class.setdefault(s["label"], []).append(i)
+    for idx in by_class.values():
+        rnd.shuffle(idx)
+    out = []
+    total = len(samples)
+    for m in sizes:
+        frac = m / total
+        # стратифицированная подвыборка: доли типов конструкций те же, что во всём каталоге (минимум 2 на класс)
+        sub = [samples[i] for idx in by_class.values() for i in idx[:max(2, math.ceil(len(idx) * frac))]]
+        m = len(sub)
+        y = [s["label"] for s in sub]
+        counts = Counter(y)
+        classes = [c for c in GROUPS if c in counts]
+        kf = max(2, min(k_folds, min(counts.values())))
+        if len(classes) < 2 or min(counts.values()) < 2:
+            continue
+        X = [vec(s["features"]) for s in sub]
+        folds = stratified_folds(y, kf)
+        hits_lr = hits_knn = 0
+        for f in range(kf):
+            tr = [i for i in range(m) if folds[i] != f]
+            te = [i for i in range(m) if folds[i] == f]
+            mean, std = standardize_fit([X[i] for i in tr])
+            Xtr = [standardize(X[i], mean, std) for i in tr]
+            ytr = [y[i] for i in tr]
+            lr = train_logreg(Xtr, ytr, classes, epochs=250)
+            for i in te:
+                xs = standardize(X[i], mean, std)
+                p = predict_logreg(lr, xs)
+                hits_lr += classes[max(range(len(p)), key=p.__getitem__)] == y[i]
+                q = predict_knn(Xtr, ytr, classes, xs)
+                hits_knn += classes[max(range(len(q)), key=q.__getitem__)] == y[i]
+        out.append({"n": m, "logreg": round(hits_lr / m, 3), "knn": round(hits_knn / m, 3),
+                    "baseline": round(counts.most_common(1)[0][1] / m, 3)})
+    return out

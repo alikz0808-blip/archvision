@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { api, can, type MLPrediction, type MLStatus, type Similar } from '../api'
 import { useAuth } from '../auth'
 import { GROUP_COLOR, GROUP_LABEL, HBars, useToast } from '../components/kit'
+import ActiveLearning from '../components/ActiveLearning'
 import ClusterMap from '../components/ClusterMap'
 import { ALGO_SHORT, AlgoComparison, DecisionTree } from '../components/ModelCompare'
 import { fmtDate } from '../components/ui'
@@ -191,7 +192,15 @@ w ← w − η · ∂L/∂w                       — шаг градиентн�
 
       {a && <section className="section">
         <div className="wrap">
-          <div className="sec-head"><span className="num">ИИ / 05</span><h2>Прогнозы по объектам</h2><p>Каждый прогноз сделан моделью, не видевшей этот объект при обучении (кросс-валидация).</p></div>
+          <div className="sec-head"><span className="num">ИИ / 05</span><h2>Активное обучение</h2>
+            <p>Модель сама показывает, где ей нужна помощь человека: на каких объектах она сомневается и где спорит с разметкой. Редактор уточняет метки, модель переобучается — цикл «человек + ИИ».</p></div>
+          <ActiveLearning onRetrained={load} />
+        </div>
+      </section>}
+
+      {a && <section className="section">
+        <div className="wrap">
+          <div className="sec-head"><span className="num">ИИ / 06</span><h2>Прогнозы по объектам</h2><p>Каждый прогноз сделан моделью, не видевшей этот объект при обучении (кросс-валидация).</p></div>
           <div className="toolbar"><span className="mono">Ошибок: {a.predictions.filter(p => p.logreg !== p.label).length} из {a.predictions.length}</span>
             <button className={`chip-btn ${onlyErrors ? 'on' : ''}`} onClick={() => setOnlyErrors(!onlyErrors)}>Только ошибки</button></div>
           <table className="data"><thead><tr><th>Объект</th><th>Эталон</th><th>Регрессия</th><th>p</th><th>kNN</th><th>Дерево</th><th>Нейросеть</th></tr></thead>
@@ -207,14 +216,14 @@ w ← w − η · ∂L/∂w                       — шаг градиентн�
 
       <section className="section">
         <div className="wrap">
-          <div className="sec-head"><span className="num">ИИ / 06</span><h2>Песочница</h2><p>Задайте признаки вымышленного или реального здания — модель объяснит прогноз и покажет похожие объекты базы.</p></div>
+          <div className="sec-head"><span className="num">ИИ / 07</span><h2>Песочница</h2><p>Задайте признаки вымышленного или реального здания — модель объяснит прогноз и покажет похожие объекты базы.</p></div>
           {a ? <Playground /> : <p className="sub">Модель ещё не обучена: нужно минимум {st?.min_samples} объектов с указанной несущей системой (сейчас {st?.available_samples}).</p>}
         </div>
       </section>
 
       <section className="section" style={{ borderBottom: 0 }}>
         <div className="wrap">
-          <div className="sec-head"><span className="num">ИИ / 07</span><h2>Версии модели</h2>
+          <div className="sec-head"><span className="num">ИИ / 08</span><h2>Версии модели</h2>
             <p>Каждое обучение сохраняется отдельной версией. Активная версия используется в каталоге и при анализе загруженных фото.</p></div>
           {can(user, 'ml_train') && <button className="btn" disabled={busy} onClick={train} style={{ marginBottom: 16 }}>{busy ? 'Обучение…' : 'Обучить на текущей базе'}</button>}
           <table className="data"><thead><tr><th>Версия</th><th>Обучена</th><th>Объектов</th><th>Регрессия</th><th>kNN</th><th>База</th><th /></tr></thead>

@@ -8,7 +8,8 @@ from sqlalchemy import select
 from .. import ml, ml_unsupervised
 from ..catalog_models import CatalogObject, MLModel
 from ..deps import DB, CurrentUser, audit, need
-from ..ml_service import MIN_SAMPLES, activate_model, object_features, predict_features, train_and_save, training_samples
+from ..ml_service import (MIN_SAMPLES, activate_model, active_params, object_features, predict_features, train_and_save,
+                          training_samples)
 
 router = APIRouter(prefix="/api/ml")
 
@@ -97,3 +98,57 @@ def clusters(db: DB, k: int | None = None):
               "group": ml.SYSTEM_TO_GROUP.get(o.structural_system or ""),
               "photo": next((p.url for p in o.photos if p.kind == "photo"), None)} for o in rows]
     return ml_unsupervised.analyze(items, k)
+
+
+@router.get("/active-learning")
+def active_learning(db: DB):
+    """Что разметить в первую очередь: объекты без метки — по неуверенности модели; размеченные — где модель спорит с меткой."""
+    ap = active_params(db)
+    if not ap:
+        raise HTTPException(409, "Модель ещё не обучена")
+    version, params, metrics = ap
+    rows = list(db.scalars(select(CatalogObject).where(CatalogObject.status == "published")))
+    by_slug = {o.slug: o for o in rows}
+    unlabeled = []
+    for o in rows:
+        if o.structural_system:
+            continue
+        p = ml.predict(params, object_features(db, o))
+        ranked = sorted(p["probabilities"].items(), key=lambda kv: -kv[1])
+        unlabeled.append({"id": o.id, "slug": o.slug, "name": o.name_ru, "city": o.city, "year": o.year,
+                          "photo": next((ph.url for ph in o.photos if ph.kind == "photo"), None),
+                          "entropy": round(ml.entropy(p["probabilities"]), 3),
+                          "margin": round(ranked[0][1] - (ranked[1][1] if len(ranked) > 1 else 0), 3),
+                          "top": [{"group": g, "label": ml.GROUPS[g], "p": v} for g, v in ranked[:2]],
+                          "votes": {"logreg": p["group"], "knn": p["knn_group"], "tree": p.get("tree_group"), "mlp": p.get("mlp_group")}})
+    unlabeled.sort(key=lambda r: -r["entropy"])
+    disputes = []
+    for slug, v in metrics.get("oof", {}).items():
+        o = by_slug.get(slug)
+        if not o or v["logreg"] == v["label"]:
+            continue
+        agree = sum(v.get(a) == v["logreg"] for a in ("knn", "tree", "mlp"))
+        disputes.append({"id": o.id, "slug": slug, "name": o.name_ru, "label": v["label"], "label_ru": ml.GROUPS[v["label"]],
+                         "predicted": v["logreg"], "predicted_ru": ml.GROUPS[v["logreg"]], "p": v["logreg_p"],
+                         "agree": agree, "structural_system": o.structural_system, "note": o.structural_note})
+    disputes.sort(key=lambda r: (-r["agree"], -r["p"]))
+    history = [{"version": m.version, "n": m.n_samples, "accuracy": m.metrics["logreg"]["accuracy"],
+                "trained_at": m.trained_at} for m in db.scalars(select(MLModel).order_by(MLModel.version))]
+    return {"version": version, "unlabeled": unlabeled, "disputes": disputes, "history": history}
+
+
+@router.get("/learning-curve")
+def learning_curve(db: DB):
+    samples = training_samples(db)
+    n = len(samples)
+    if n < MIN_SAMPLES:
+        raise HTTPException(409, f"Нужно минимум {MIN_SAMPLES} размеченных объектов")
+    key = tuple((s["slug"], s["label"]) for s in samples)
+    if key not in _curve_cache:  # расчёт ~8 с; пока разметка не менялась, отдаём сохранённый
+        _curve_cache.clear()
+        sizes = sorted({max(12, round(n * f)) for f in (0.3, 0.45, 0.6, 0.75, 0.9, 1.0)})
+        _curve_cache[key] = ml.learning_curve(samples, sizes)
+    return {"points": _curve_cache[key], "total": n}
+
+
+_curve_cache: dict = {}

@@ -182,3 +182,13 @@ def test_unsupervised_clusters(client):
     assert -1 <= r["silhouette"] <= 1 and 0 <= r["purity"] <= 1 and len(r["explained"]) == 2
     r3 = client.get("/api/ml/clusters", params={"k": 3}).json()
     assert r3["k"] == 3 and {p["cluster"] for p in r3["points"]} <= {0, 1, 2}
+
+
+def test_active_learning_and_learning_curve(client):
+    al = client.get("/api/ml/active-learning").json()
+    assert "unlabeled" in al and "disputes" in al and al["history"]
+    for d in al["disputes"]:
+        assert d["label"] != d["predicted"] and 0 <= d["agree"] <= 3
+    lc = client.get("/api/ml/learning-curve").json()
+    pts = lc["points"]
+    assert pts and pts[-1]["n"] == lc["total"] and all(0 <= p["logreg"] <= 1 for p in pts)
