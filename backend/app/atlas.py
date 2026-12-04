@@ -154,7 +154,9 @@ def build(params: dict, hazard_intensity: int = 9, log=print) -> dict:
     for i, el in enumerate(els):
         for p in el["geometry"]:
             node_owner.setdefault((round(p["lat"], 7), round(p["lon"], 7)), []).append(i)
-    levels_of = [_num(el.get("tags", {}).get("building:levels")) for el in els]
+    def sane(v, hi):  # в OSM встречаются отрицательные и абсурдные значения
+        return v if v and 0 < v <= hi else None
+    levels_of = [sane(_num(el.get("tags", {}).get("building:levels")), 60) for el in els]
 
     cols = {k: [] for k in ("lat", "lon", "lv", "yr", "ar", "g", "gp", "vc", "t", "ix", "d", "res", "pd")}
     d_names = list(districts)
@@ -177,7 +179,7 @@ def build(params: dict, hazard_intensity: int = 9, log=print) -> dict:
             continue
         tags = el.get("tags", {})
         lv = levels_of[i]
-        h = _num(tags.get("height")) or (lv * 3.2 if lv else None)
+        h = sane(_num(tags.get("height")), 300) or (lv * 3.2 if lv else None)
         yr = None
         sd = tags.get("start_date", "")
         if sd[:4].isdigit():

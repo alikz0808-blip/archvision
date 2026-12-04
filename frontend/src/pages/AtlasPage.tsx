@@ -41,8 +41,8 @@ export default function AtlasPage() {
   useEffect(() => {
     if (!el.current || map.current) return
     const m = L.map(el.current, { preferCanvas: true }).setView([43.25, 76.93], 12)
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-      maxZoom: 19, attribution: '© участники OpenStreetMap © CARTO',
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19, attribution: '© участники OpenStreetMap', className: 'atlas-tiles',
     }).addTo(m)
     gridLayer.current = L.layerGroup().addTo(m)
     dLayer.current = L.layerGroup().addTo(m)
@@ -62,10 +62,12 @@ export default function AtlasPage() {
     if (!g || !m) return
     g.clearLayers()
     if (zoom >= 15 || !cells.length) return
-    const maxRes = Math.max(...cells.map(c => c.res), 1)
+    const raw = cells.map(c => metric === 'ix' ? c.ix : metric === 'high' ? c.high : Math.sqrt(c.res))
+    const sorted = [...raw].sort((x, y) => x - y)
+    const lo = sorted[Math.floor(sorted.length * 0.05)], hi = sorted[Math.floor(sorted.length * 0.95)]
     const half = 300 / 110_540, halfLon = 300 / (111_320 * Math.cos(43.25 * Math.PI / 180))
-    cells.forEach(c => {
-      const v = metric === 'ix' ? (c.ix - 30) / 60 : metric === 'high' ? c.high : Math.sqrt(c.res / maxRes)
+    cells.forEach((c, k) => {
+      const v = (raw[k] - lo) / (hi - lo || 1)
       L.rectangle([[c.lat - half, c.lon - halfLon], [c.lat + half, c.lon + halfLon]],
         { stroke: false, fillColor: ramp(v), fillOpacity: 0.62 })
         .bindTooltip(`${c.n} зданий · индекс ${c.ix} · высокий риск ${Math.round(c.high * 100)}% · жителей ≈ ${c.res.toLocaleString('ru-RU')}`)
@@ -129,7 +131,7 @@ export default function AtlasPage() {
           <div style={{ position: 'relative' }}>
             <div ref={el} className="map-wrap" style={{ height: '68vh' }} />
             <div className="atlas-legend">
-              {zoom < 15 ? <><b>{METRIC_LABEL[metric]}</b><span className="atlas-ramp" /><span className="mono">ниже — выше · ячейка 600 м</span>
+              {zoom < 15 ? <><b>{METRIC_LABEL[metric]}</b><span className="atlas-ramp" /><span className="mono">ниже — выше по городу · ячейка 600 м</span>
                 <span className="sub">Приблизьте карту, чтобы увидеть отдельные здания</span></>
                 : <><b>Класс скрининга</b>{(['low', 'moderate', 'elevated', 'high'] as const).map(t =>
                   <span key={t} className="sub"><span className="status-dot" style={{ background: TIER_COLOR[t] }} />{TIER_LABEL[t]}</span>)}

@@ -452,3 +452,4 @@ table.data img { width: 56px; height: 40px; object-fit: cover; }
 .ask-dots i { width: 6px; height: 6px; background: #8a877f; border-radius: 50%; animation: askdot 1s infinite; }
 .ask-dots i:nth-child(2) { animation-delay: .15s } .ask-dots i:nth-child(3) { animation-delay: .3s }
 @keyframes askdot { 0%, 100% { opacity: .25 } 50% { opacity: 1 } }
+.atlas-tiles { filter: grayscale(1) contrast(.9) brightness(1.05); }
