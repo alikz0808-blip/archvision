@@ -412,3 +412,43 @@ table.data img { width: 56px; height: 40px; object-fit: cover; }
 .recent-btn { display: flex; align-items: center; gap: 4px; width: 100%; border: 0; border-bottom: 1px solid var(--rule); background: transparent; padding: 8px 0; text-align: left; font-size: 13.5px; }
 .recent-btn .mono { margin-left: auto; }
 @media (max-width: 1100px) { .assess-layout { grid-template-columns: 1fr; } .assess-panel { max-height: none; } }
+.atlas-legend { position: absolute; right: 12px; bottom: 24px; z-index: 500; background: rgba(251,250,248,.95); border: 1px solid var(--ink); padding: 10px 12px; display: grid; gap: 4px; font-size: 12.5px; max-width: 260px; }
+.atlas-ramp { display: block; height: 10px; background: linear-gradient(90deg, rgb(244,232,196), rgb(226,160,90), rgb(179,64,28), rgb(110,25,15)); }
+.quick-nav { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); border-left: 1px solid var(--line, #d8d4cc); }
+.quick-tile { display: grid; gap: 6px; align-content: start; padding: 18px 18px 22px; border-right: 1px solid var(--line, #d8d4cc); border-bottom: 1px solid var(--line, #d8d4cc); color: inherit; text-decoration: none; }
+.quick-tile b { font-family: 'Inter Tight', Inter, sans-serif; font-size: 18px; }
+.quick-tile:hover { background: var(--ink, #141414); color: #fbfaf8; }
+.quick-tile:hover .sub, .quick-tile:hover .mono { color: rgba(251,250,248,.75); }
+@media (max-width: 900px) { .quick-nav { grid-template-columns: repeat(2, 1fr); } }
+.quick-bar { position: fixed; right: 20px; bottom: 20px; z-index: 1200; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.quick-btn, .to-top { height: 44px; border: 1px solid var(--ink); background: #fbfaf8; font: 500 14px Inter, sans-serif; cursor: pointer; padding: 0 16px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+.to-top { width: 44px; padding: 0; font-size: 18px; }
+.quick-btn { background: var(--ink); color: #fbfaf8; }
+.quick-menu { display: grid; background: #fbfaf8; border: 1px solid var(--ink); min-width: 210px; box-shadow: 0 6px 24px rgba(0,0,0,.12); }
+.quick-menu a { padding: 10px 14px; color: inherit; text-decoration: none; border-bottom: 1px solid #e6e2da; font-size: 14px; }
+.quick-menu a:last-child { border-bottom: 0; }
+.quick-menu a:hover, .quick-menu a.on { background: var(--ink); color: #fbfaf8; }
+.to-top:hover { background: var(--ink, #141414); color: #fbfaf8; }
+.ask-open { height: 46px; width: 100%; justify-content: center; font-size: 15px; margin-bottom: 8px; }
+.ask-panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 100vw); z-index: 1300; background: #fbfaf8; border-left: 1px solid var(--ink); display: grid; grid-template-rows: auto 1fr auto auto; box-shadow: -12px 0 40px rgba(0,0,0,.12); }
+.ask-panel header { display: flex; justify-content: space-between; align-items: start; gap: 12px; padding: 18px 20px; border-bottom: 1px solid var(--ink); }
+.ask-panel header b { display: block; font-family: 'Inter Tight', Inter, sans-serif; font-size: 20px; margin-top: 4px; }
+.ask-x { border: 0; background: none; font-size: 28px; line-height: 1; cursor: pointer; }
+.ask-list { overflow-y: auto; padding: 16px 20px; display: grid; align-content: start; gap: 12px; }
+.ask-sugg { display: grid; gap: 6px; margin-top: 12px; }
+.ask-sugg button { text-align: left; border: 1px solid #d8d4cc; background: #fff; padding: 9px 12px; font: 14px Inter, sans-serif; cursor: pointer; }
+.ask-sugg button:hover { border-color: var(--ink); }
+.ask-msg { max-width: 92%; display: grid; gap: 4px; }
+.ask-msg p { margin: 0; padding: 10px 13px; font-size: 14.5px; line-height: 1.5; white-space: pre-wrap; }
+.ask-msg.user { justify-self: end; }
+.ask-msg.user p { background: var(--ink); color: #fbfaf8; }
+.ask-msg.assistant p { background: #fff; border: 1px solid #e0dcd3; }
+.ask-msg .mono { font-size: 10.5px; color: #8a877f; }
+.ask-form { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 12px 20px; border-top: 1px solid #e0dcd3; }
+.ask-form textarea { resize: none; border: 1px solid #cfcac0; padding: 9px 11px; font: 14px Inter, sans-serif; background: #fff; }
+.ask-form .btn { height: auto; }
+.ask-foot { padding: 0 20px 12px; font-size: 10.5px; color: #8a877f; }
+.ask-dots { display: flex; gap: 4px; }
+.ask-dots i { width: 6px; height: 6px; background: #8a877f; border-radius: 50%; animation: askdot 1s infinite; }
+.ask-dots i:nth-child(2) { animation-delay: .15s } .ask-dots i:nth-child(3) { animation-delay: .3s }
+@keyframes askdot { 0%, 100% { opacity: .25 } 50% { opacity: 1 } }

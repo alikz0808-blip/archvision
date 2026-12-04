@@ -132,6 +132,14 @@ export interface Assessment {
   similar: { slug: string; similarity: number; group: string }[]; claims: ShowcaseClaim[]; overrides?: Record<string, unknown>
 }
 export interface RecentAssessment { id: number; osm_id: string; name: string | null; address: string | null; lat: number; lon: number; tier: string; risk_index: number | null }
+export interface AtlasBlock { buildings: number; tiers: Record<string, number>; high_share: number; avg_index: number; groups: Record<string, number>
+  residents: number; residents_high: number; with_levels: number; avg_model_conf: number; pounding: number }
+export interface AtlasSummary {
+  meta: { city: string; built: string; hazard_intensity: number; districts: string[]; source: string; assumptions: { m2_per_person: number; living_share: number; persons_per_house: number } }
+  city: AtlasBlock; districts: (AtlasBlock & { name: string })[]
+}
+export interface AtlasCell { lat: number; lon: number; n: number; ix: number; high: number; res: number }
+export interface AtlasBuilding { lat: number; lon: number; t: number; ix: number; lv: number; g: string; gp: number; vc: string; pd: number }
 export interface AlgoRow { key: string; name: string; accuracy: number; macro_f1: number; train_accuracy: number | null; cv_seconds: number; interpretable: string }
 export interface TreeNode {
   n: number; gini: number; counts: Record<string, number>; majority: string
@@ -219,6 +227,9 @@ export const api = {
   showcase: () => request<CatalogResult>('/catalog').then(r => r.items),
   example: (slug: string) => request<ShowcaseDetail>(`/catalog/${slug}`),
   site: (slug: string) => request<SitePlan>(`/catalog/${slug}/site`),
+  askInfo: (slug: string) => request<{ mode: string; suggestions: string[] }>(`/catalog/${slug}/ask`),
+  ask: (slug: string, question: string, history: { role: string; text: string }[]) =>
+    request<{ answer: string; mode: string }>(`/catalog/${slug}/ask`, { method: 'POST', body: JSON.stringify({ question, history }) }),
   objectPdf: (slug: string) => request<Blob>(`/catalog/${slug}/report.pdf`),
   csv: (f: Filters) => request<Blob>(`/catalog/export.csv${qs(f)}`),
   map: () => request<MapPoint[]>('/catalog/map'),
@@ -245,6 +256,10 @@ export const api = {
   assess: (lat: number, lon: number, overrides?: Record<string, unknown>) => request<Assessment>('/assess', { method: 'POST', body: JSON.stringify({ lat, lon, overrides }) }),
   recentAssessments: () => request<RecentAssessment[]>('/assess/recent'),
   mapsConfig: () => request<{ google_maps_key: string | null }>('/config/maps'),
+  atlasSummary: () => request<AtlasSummary>('/atlas/summary'),
+  atlasGrid: () => request<AtlasCell[]>('/atlas/grid'),
+  atlasDistricts: () => request<Record<string, number[][][]>>('/atlas/districts'),
+  atlasBuildings: (s: number, w: number, n: number, e: number) => request<{ total: number; shown: number; items: AtlasBuilding[] }>(`/atlas/buildings?s=${s}&w=${w}&n=${n}&e=${e}`),
   mlStatus: () => request<MLStatus>('/ml/status'),
   mlTrain: () => request<MLVersion>('/ml/train', { method: 'POST' }),
   mlActivate: (id: number) => request<void>(`/ml/models/${id}/activate`, { method: 'POST' }),

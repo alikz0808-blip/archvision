@@ -6,10 +6,11 @@ import csv
 import io
 from collections import Counter
 
-from fastapi import APIRouter, HTTPException, Query, Response
+from fastapi import APIRouter, HTTPException, Query, Request, Response
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 
+from .. import ask as ask_ai
 from .. import ml
 from ..catalog_models import Architect, CatalogObject, Collection, CollectionItem, Style, Suggestion
 from ..catalog_service import EDITABLE_FIELDS, analyze, load_site, summary
@@ -189,6 +190,41 @@ def catalog_item(slug: str, db: DB, user: OptionalUser):
         a["similar"] = sims
     a["can_edit"] = can(user, "catalog_edit")
     return a
+
+
+class AskIn(BaseModel):
+    question: str = Field(min_length=2, max_length=600)
+    history: list[dict] = Field(default_factory=list, max_length=20)
+
+
+_ask_hits: dict[str, list[float]] = {}
+
+
+def _ask_limit(key: str, per_min: int = 12) -> None:
+    import time
+    now = time.time()
+    hits = [t for t in _ask_hits.get(key, []) if now - t < 60]
+    if len(hits) >= per_min:
+        raise HTTPException(429, "Слишком много вопросов подряд — подождите минуту")
+    hits.append(now)
+    _ask_hits[key] = hits
+    if len(_ask_hits) > 5000:
+        _ask_hits.clear()
+
+
+@router.get("/catalog/{slug}/ask")
+def ask_info(slug: str):
+    return {"mode": "claude" if ask_ai.claude_available() else "local", "suggestions": ask_ai.SUGGESTIONS}
+
+
+@router.post("/catalog/{slug}/ask")
+def ask(slug: str, body: AskIn, request: Request, db: DB, user: OptionalUser):
+    """Вопрос ИИ о здании: ответ опирается на разбор объекта (источники, модель, скрининг)."""
+    _ask_limit(f"u{user.id}" if user else (request.client.host if request.client else "anon"))
+    a = catalog_item(slug, db, user)
+    o = db.scalar(select(CatalogObject).where(CatalogObject.slug == slug))
+    a = {**a, "structural_note": o.structural_note, "heritage": o.heritage or []}
+    return ask_ai.answer(a, body.question, body.history)
 
 
 @router.get("/catalog/{slug}/site")

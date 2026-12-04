@@ -3,6 +3,7 @@ import { Fragment, useEffect, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api, download, type CollectionT, type ShowcaseDetail, type SitePlan, type Vocab } from '../api'
 import { useAuth } from '../auth'
+import AskAI from '../components/AskAI'
 import Credit from '../components/Credit'
 import { CompareButton, GROUP_COLOR, Modal, useToast } from '../components/kit'
 import { FootprintScheme, SitePlanDrawing } from '../components/SitePlan'
@@ -133,6 +134,7 @@ export default function Example() {
   const [site, setSite] = useState<SitePlan | null>(null)
   const [open, setOpen] = useState<string | null>(null)
   const [error, setError] = useState('')
+  const [ask, setAsk] = useState(false)
 
   useEffect(() => {
     setA(null); setSite(null); window.scrollTo(0, 0)
@@ -177,9 +179,11 @@ export default function Example() {
             <div><b>{facts}/{a.claims.length}</b><span className="label">фактов</span></div>
             <div><b>{r.vulnerability_class ?? '—'}</b><span className="label">класс EMS-98</span></div>
           </div>
+          <button className="btn ask-open" onClick={() => setAsk(true)}>✦ Спросить ИИ об этом здании</button>
           <ActionBar a={a} />
         </div>
       </section>
+      {ask && <AskAI slug={a.slug} name={a.name_ru} onClose={() => setAsk(false)} />}
 
       <nav className="obj-nav"><div className="wrap">
         {SECTIONS.map(([id, n], i) => <a key={id} href={`#${id}`}>{String(i + 1).padStart(2, '0')} {n}</a>)}

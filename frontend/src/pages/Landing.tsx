@@ -15,6 +15,29 @@ const STEPS = [
   ['06', 'Своя модель', 'Обученная на каталоге модель предсказывает тип конструкции и находит похожие здания. Метрики — на странице «ИИ».'],
 ]
 
+const QUICK: [string, string, string, string][] = [
+  ['/assess', '01', 'Оценить здание', 'Кликните по любому дому на карте — ИИ оценит его по 9 критериям'],
+  ['/atlas', '02', 'Атлас Алматы', 'Сейсмический риск всех зданий города, районы и тепловая карта'],
+  ['/examples', '03', 'Каталог', 'Всемирно известные объекты с фото, генпланом и архитектором'],
+  ['/map', '04', 'Карта объектов', 'Все объекты каталога на карте мира'],
+  ['/timeline', '05', 'Хронология', 'Объекты на шкале времени по годам постройки'],
+  ['/compare', '06', 'Сравнение', 'Два-три здания рядом по всем параметрам'],
+  ['/stats', '07', 'Статистика', 'Распределения по стилям, конструкциям и рискам'],
+  ['/ai', '08', 'ИИ-модель', 'Как обучена модель, точность, дерево решений, кластеры'],
+]
+
+export function QuickNav() {
+  return (
+    <nav className="quick-nav" aria-label="Быстрый переход">
+      {QUICK.map(([to, n, title, sub]) => (
+        <Link key={to} to={to} className="quick-tile">
+          <span className="mono">{n}</span><b>{title} →</b><span className="sub">{sub}</span>
+        </Link>
+      ))}
+    </nav>
+  )
+}
+
 export function ObjectCards({ items }: { items: ShowcaseItem[] }) {
   return (
     <div className="cards">
@@ -50,8 +73,9 @@ export default function Landing() {
             <h1>ArchVision <em>AI</em></h1>
             <p className="lead">Анализ архитектурного объекта по фотографии и открытым данным: конструктив, контекст, генплан и предварительный сейсмический скрининг. Каждый вывод — с источником и степенью достоверности.</p>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-              <Link className="btn" to="/examples">Смотреть разборы →</Link>
-              <Link className="btn ghost" to="/login?register=1">Загрузить своё здание</Link>
+              <Link className="btn" to="/assess">Оценить здание на карте →</Link>
+              <Link className="btn ghost" to="/atlas">Атлас Алматы</Link>
+              <Link className="btn ghost" to="/examples">Смотреть разборы</Link>
             </div>
           </div>
           <div className="hero-meta">
@@ -69,6 +93,13 @@ export default function Landing() {
             </figcaption>
           </>}
         </figure>
+      </section>
+
+      <section className="section" style={{ paddingTop: 40, paddingBottom: 0 }}>
+        <div className="wrap">
+          <div className="sec-head"><span className="num">Быстрый переход</span><h2>Что можно сделать на сайте</h2></div>
+          <QuickNav />
+        </div>
       </section>
 
       <section className="section" id="examples">

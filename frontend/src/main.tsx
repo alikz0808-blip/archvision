@@ -4,10 +4,12 @@ import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom
 import { AuthProvider, useAuth } from './auth'
 import { CompareProvider, ToastProvider } from './components/kit'
 import Shell from './components/Shell'
+import QuickBar from './components/QuickBar'
 import SiteHeader from './components/SiteHeader'
 import { AdminAudit, AdminEdit, AdminImport, AdminLayout, AdminModeration, AdminObjects, AdminOverview, AdminUsers, AdminZones } from './pages/Admin'
 import AiPage from './pages/AiPage'
 import AssessPage from './pages/AssessPage'
+import AtlasPage from './pages/AtlasPage'
 import Catalog from './pages/Catalog'
 import MyCollections, { CollectionView, MySuggestions } from './pages/Collections'
 import Compare from './pages/Compare'
@@ -29,7 +31,7 @@ function Private({ children }: { children: ReactNode }) {
 }
 
 function Site() {
-  return <><SiteHeader /><Outlet /></>
+  return <><SiteHeader /><Outlet /><QuickBar /></>
 }
 
 createRoot(document.getElementById('root')!).render(
@@ -45,6 +47,7 @@ createRoot(document.getElementById('root')!).render(
                 <Route path="/examples/:slug" element={<Example />} />
                 <Route path="/map" element={<MapPage />} />
                 <Route path="/assess" element={<AssessPage />} />
+                <Route path="/atlas" element={<AtlasPage />} />
                 <Route path="/timeline" element={<Timeline />} />
                 <Route path="/compare" element={<Compare />} />
                 <Route path="/stats" element={<Stats />} />

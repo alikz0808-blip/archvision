@@ -2,7 +2,7 @@ import { Link, NavLink } from 'react-router-dom'
 import { can } from '../api'
 import { useAuth } from '../auth'
 
-const NAV: [string, string][] = [['/assess', 'Оценить здание'], ['/examples', 'Каталог'], ['/map', 'Карта'], ['/timeline', 'Хронология'], ['/stats', 'Статистика'], ['/ai', 'ИИ-модель']]
+const NAV: [string, string][] = [['/assess', 'Оценить здание'], ['/atlas', 'Атлас Алматы'], ['/examples', 'Каталог'], ['/map', 'Карта'], ['/timeline', 'Хронология'], ['/ai', 'ИИ-модель']]
 
 export default function SiteHeader() {
   const { user } = useAuth()
