@@ -336,4 +336,5 @@ if FRONTEND_DIST.exists():
         f = FRONTEND_DIST / path
         if path and f.is_file() and FRONTEND_DIST in f.resolve().parents:
             return FileResponse(f)
-        return FileResponse(FRONTEND_DIST / "index.html")
+        # index.html не кешируем: после обновления сайта браузер сразу берёт новые скрипты
+        return FileResponse(FRONTEND_DIST / "index.html", headers={"Cache-Control": "no-cache"})

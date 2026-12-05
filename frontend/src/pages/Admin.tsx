@@ -89,7 +89,7 @@ export function AdminObjects() {
       <table className="data">
         <thead><tr><th /><th>Объект</th><th>Год</th><th>Конструкция</th><th>Данные</th><th>Статус</th><th>Изменён</th><th /></tr></thead>
         <tbody>{list.map(r => <tr key={r.id}>
-          <td>{r.photo ? <img src={thumb(r.photo, 330)} alt="" /> : <div style={{ width: 56, height: 40, background: 'var(--paper-2)' }} />}</td>
+          <td>{r.photo ? <img src={thumb(r.photo, 500)} alt="" /> : <div style={{ width: 56, height: 40, background: 'var(--paper-2)' }} />}</td>
           <td><Link to={`/admin/objects/${r.id}`}><b>{r.name_ru}</b></Link><div className="sub">{[r.city, r.country].filter(Boolean).join(', ')} {r.qid && <span className="mono">· {r.qid}</span>}</div></td>
           <td>{r.year ?? '—'}</td>
           <td>{r.structural_system ?? <span className="bad-mark">не указана</span>}</td>
@@ -187,7 +187,7 @@ export function AdminEdit() {
       <div style={{ display: 'grid', gap: 24, alignContent: 'start' }}>
         <div className="panel"><h3>Фото и план</h3>
           {o.photos.map(p => <div key={p.id} className="match" style={{ gridTemplateColumns: '72px 1fr auto' }}>
-            <img src={p.url} alt="" style={{ width: 72, height: 54, objectFit: 'cover' }} />
+            <img src={thumb(p.url, 500)} alt="" style={{ width: 72, height: 54, objectFit: 'cover' }} />
             <span className="sub">{p.kind === 'plan' ? 'ПЛАН · ' : p.position === 0 ? 'ГЛАВНОЕ · ' : ''}{p.author ?? '—'} · {p.license ?? '—'}</span>
             <span className="row-actions">
               {p.kind === 'photo' && p.position !== 0 && <button className="pill" onClick={async () => { await api.adminMainPhoto(p.id); load() }}>Главное</button>}
@@ -273,7 +273,7 @@ export function AdminImport() {
       <div>
         {d && <div className="panel form">
           <h3>{d.name_ru} <span className="mono">{d.qid}</span></h3>
-          {d.photos[0] && <img src={d.photos[0].url} alt="" style={{ width: '100%', maxHeight: 260, objectFit: 'cover' }} />}
+          {d.photos[0] && <img src={thumb(d.photos[0].url, 500)} alt="" style={{ width: '100%', maxHeight: 260, objectFit: 'cover' }} />}
           <table className="data"><tbody>
             {([['Город', d.city], ['Страна', d.country], ['Координаты', d.coords ? `${d.coords.lat.toFixed(5)}, ${d.coords.lon.toFixed(5)}` : 'нет'],
               ['Год', d.year], ['Высота', d.height_m], ['Этажей', d.floors], ['Архитекторы', d.architects.join(', ')], ['Стили', d.styles.join(', ')],

@@ -156,7 +156,7 @@ export default function Example() {
     <>
       <section className="obj-hero">
         <figure className="hero-photo">
-          {a.photos[0] ? <><img src={a.photos[0].url} alt={a.name_ru} />
+          {a.photos[0] ? <><img src={thumb(a.photos[0].url, 1280)} alt={a.name_ru} />
             <figcaption className="cap"><span /><Credit p={a.photos[0]} light /></figcaption></> : <div style={{ height: '100%', display: 'grid', placeItems: 'center' }} className="mono">фото не добавлено</div>}
         </figure>
         <div className="obj-title">
@@ -198,7 +198,7 @@ export default function Example() {
               {a.notes.map(n => <p key={n} className="note" style={{ margin: 0 }}>{n}</p>)}
               <span className="sub">Заметки — редакционная справка GASA Vision по открытым источникам.</span>
             </div>
-            {a.photos[1] && <figure className="photo-fig"><img src={a.photos[1].url} alt={a.name_ru} style={{ aspectRatio: '4/5', objectFit: 'cover' }} /><figcaption><Credit p={a.photos[1]} /></figcaption></figure>}
+            {a.photos[1] && <figure className="photo-fig"><img src={thumb(a.photos[1].url, 960)} alt={a.name_ru} style={{ aspectRatio: '4/5', objectFit: 'cover' }} /><figcaption><Credit p={a.photos[1]} /></figcaption></figure>}
           </div>
         </section>
 
@@ -219,7 +219,7 @@ export default function Example() {
           <div className="sec-head"><span className="num">03 / План</span><h2>{a.plan ? 'План здания' : 'Схема пятна застройки'}</h2>
             <p>{a.plan ? 'Исторический или обмерный план из открытого архива Wikimedia Commons.' : 'Опубликованного плана в открытом доступе нет — схема построена по контуру здания в OpenStreetMap.'}</p></div>
           <div className={a.plan && site && a.footprint ? 'two' : ''}>
-            {a.plan && <figure className="plan-img"><img src={a.plan.url} alt={`План: ${a.name_ru}`} /><figcaption><span className="credit">План: {a.plan.author} · {a.plan.license} · <a href={a.plan.page ?? undefined} target="_blank" rel="noreferrer">Wikimedia Commons</a></span></figcaption></figure>}
+            {a.plan && <figure className="plan-img"><img src={thumb(a.plan.url, 1280)} alt={`План: ${a.name_ru}`} /><figcaption><span className="credit">План: {a.plan.author} · {a.plan.license} · <a href={a.plan.page ?? undefined} target="_blank" rel="noreferrer">Wikimedia Commons</a></span></figcaption></figure>}
             {site && a.footprint && <FootprintScheme plan={site} targetId={a.footprint.id} area={a.footprint.area_m2} dims={[a.footprint.length_m, a.footprint.width_m]} />}
           </div>
         </section>

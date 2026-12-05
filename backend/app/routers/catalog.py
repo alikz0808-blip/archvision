@@ -7,11 +7,13 @@ import io
 from collections import Counter
 
 from fastapi import APIRouter, HTTPException, Query, Request, Response
+from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 
 from .. import ask as ask_ai
 from .. import ml
+from .. import photo_cache
 from ..catalog_models import Architect, CatalogObject, Collection, CollectionItem, Style, Suggestion
 from ..catalog_service import EDITABLE_FIELDS, analyze, load_site, summary
 from ..deps import DB, CurrentUser, OptionalUser, audit, need
@@ -225,6 +227,21 @@ def ask(slug: str, body: AskIn, request: Request, db: DB, user: OptionalUser):
     o = db.scalar(select(CatalogObject).where(CatalogObject.slug == slug))
     a = {**a, "structural_note": o.structural_note, "heritage": o.heritage or []}
     return ask_ai.answer(a, body.question, body.history)
+
+
+@router.get("/img/wm")
+def wikimedia_photo(db: DB, u: str = Query(..., max_length=800), w: int = 500):
+    """Фото Wikimedia Commons с нашего сервера (кеш в базе). Ширины: 330, 500, 960, 1280, 1920 или 0 — оригинал."""
+    try:
+        got = photo_cache.get(db, u, w, tries=1)  # в запросе страницы не ждём долго
+    except photo_cache.PhotoError as e:
+        if e.status in (429, 502):  # Wikimedia занята — пусть браузер попробует напрямую, копию докачает фон
+            return RedirectResponse(photo_cache.direct_url(u, w), status_code=302, headers={"Cache-Control": "no-store"})
+        raise HTTPException(e.status, str(e))
+    if got is None:  # офлайн-режим и копии нет
+        return RedirectResponse(photo_cache.direct_url(u, w), status_code=302, headers={"Cache-Control": "no-store"})
+    data, ctype = got
+    return Response(data, media_type=ctype, headers={"Cache-Control": "public, max-age=2592000, immutable"})
 
 
 @router.get("/catalog/{slug}/site")

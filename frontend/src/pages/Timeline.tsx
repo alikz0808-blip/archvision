@@ -40,7 +40,7 @@ export default function Timeline() {
               {(i === 0 || list[i - 1].era !== it.era) && <div className="tl-era">{ERA_LABEL[it.era] ?? it.era}</div>}
               <Link to={`/examples/${it.slug}`} className="tl-item">
                 <span className="tl-year">{it.year < 0 ? `${-it.year} до н. э.` : it.year}</span>
-                {it.photo ? <img src={thumb(it.photo, 330)} alt="" loading="lazy" /> : <div style={{ width: 120, height: 80, background: 'var(--paper-2)' }} />}
+                {it.photo ? <img src={thumb(it.photo, 500)} alt="" loading="lazy" /> : <div style={{ width: 120, height: 80, background: 'var(--paper-2)' }} />}
                 <div>
                   <h4 style={{ fontSize: 19 }}>{it.name_ru}</h4>
                   <div className="sub">{[it.city, it.country].filter(Boolean).join(', ')} · {it.architects.slice(0, 2).join(', ') || 'архитектор не указан'}</div>

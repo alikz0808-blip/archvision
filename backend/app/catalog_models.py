@@ -12,7 +12,7 @@
 """
 from datetime import datetime
 
-from sqlalchemy import JSON, Boolean, Column, DateTime, Float, ForeignKey, Integer, String, Table, Text, UniqueConstraint
+from sqlalchemy import JSON, Boolean, Column, DateTime, Float, ForeignKey, Integer, LargeBinary, String, Table, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, deferred, mapped_column, relationship
 
 from .db import Base
@@ -195,3 +195,13 @@ class BuildingAssessment(Base):
     result: Mapped[dict] = deferred(mapped_column(JSON, default=dict))
     created_by: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now, onupdate=now)
+
+
+class PhotoCache(Base):
+    """Копии фото Wikimedia Commons на своём сервере: Wikimedia ограничивает горячие ссылки (HTTP 429)."""
+    __tablename__ = "photo_cache"
+    key: Mapped[str] = mapped_column(String(400), primary_key=True)  # "<ширина>/<имя файла>"
+    content_type: Mapped[str] = mapped_column(String(60))
+    data: Mapped[bytes] = deferred(mapped_column(LargeBinary))
+    size: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)

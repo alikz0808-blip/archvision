@@ -1,3 +1,4 @@
+import { thumb } from '../thumb'
 import { useEffect, useState, type FormEvent } from 'react'
 import { Navigate, useSearchParams } from 'react-router-dom'
 import { api, type Role, type ShowcaseItem } from '../api'
@@ -28,7 +29,7 @@ export default function Login() {
   return (
     <div className="auth-page">
       <figure className="auth-photo hero-photo">
-        {photo?.photo && <><img src={photo.photo.url} alt={photo.name_ru} />
+        {photo?.photo && <><img src={thumb(photo.photo.url, 1280)} alt={photo.name_ru} />
           <figcaption className="cap"><div><b>{photo.name_ru}</b></div><Credit p={photo.photo} light /></figcaption></>}
       </figure>
       <form className="auth-card" onSubmit={submit}>
