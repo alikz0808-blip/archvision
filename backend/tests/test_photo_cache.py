@@ -29,3 +29,13 @@ def test_endpoint_serves_cached_copy_and_redirects_when_missing(client):
     assert r.status_code == 200 and r.content == b"\xff\xd8jpeg" and "max-age" in r.headers["cache-control"]
     r = client.get("/api/img/wm", params={"u": THUMB, "w": 960}, follow_redirects=False)  # офлайн и копии нет
     assert r.status_code == 302 and r.headers["location"] == THUMB.replace("1920px", "960px")
+
+
+def test_shrink_never_keeps_huge_original():
+    import io
+    from PIL import Image
+    buf = io.BytesIO()
+    Image.new("RGB", (3000, 2000), (120, 90, 60)).save(buf, "JPEG", quality=95)
+    data, ctype = photo_cache.shrink(buf.getvalue(), "image/jpeg", 500)
+    im = Image.open(io.BytesIO(data))
+    assert ctype == "image/jpeg" and im.width == 500 and len(data) < len(buf.getvalue())

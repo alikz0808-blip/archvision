@@ -7,12 +7,14 @@ Wikimedia отвечает 429 (слишком много запросов), к�
 """
 from __future__ import annotations
 
+import io
 import re
 import threading
 import time
 from urllib.parse import unquote
 
 import httpx
+from PIL import Image
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -60,6 +62,8 @@ def _download(urls: list[str], tries: int = 4) -> tuple[bytes, str]:
                     last = f"сеть: {e.__class__.__name__}"
                     time.sleep(1 + k)
                     continue
+                if r.status_code == 200 and len(r.content) > MAX_DOWNLOAD:
+                    raise PhotoError(502, "Файл на Wikimedia слишком большой")
                 if r.status_code == 200 and r.content:
                     return r.content, r.headers.get("content-type", "image/jpeg").split(";")[0]
                 last = f"HTTP {r.status_code}"
@@ -70,6 +74,31 @@ def _download(urls: list[str], tries: int = 4) -> tuple[bytes, str]:
                     continue
                 break  # 400/404 — пробуем следующий вариант (оригинал)
     raise PhotoError(429 if "429" in last else 502, f"Wikimedia: {last}")
+
+
+MAX_DOWNLOAD = 150 * 1024 * 1024
+Image.MAX_IMAGE_PIXELS = 400_000_000  # снимки Commons бывают по 100+ Мп; декодируем уменьшенными (draft)
+
+
+def shrink(data: bytes, ctype: str, width: int) -> tuple[bytes, str]:
+    """Уменьшить до нужной ширины и пережать: если Wikimedia не дала превью, в базу не должен попасть оригинал."""
+    if width == 0 or ctype in ("image/svg+xml", "image/gif"):
+        return data, ctype
+    try:
+        im = Image.open(io.BytesIO(data))
+        if im.format == "JPEG":
+            im.draft("RGB", (width, width * 4))  # быстрое декодирование сразу в уменьшенном виде
+        if im.width <= width and len(data) <= 600_000:
+            return data, ctype
+        im.thumbnail((width, width * 4), Image.Resampling.LANCZOS)
+        out = io.BytesIO()
+        if im.mode in ("RGBA", "LA", "P") and ctype == "image/png":
+            im.save(out, "PNG", optimize=True)
+            return out.getvalue(), "image/png"
+        im.convert("RGB").save(out, "JPEG", quality=82, optimize=True, progressive=True)
+        return out.getvalue(), "image/jpeg"
+    except (OSError, ValueError, Image.DecompressionBombError):
+        return data, ctype
 
 
 def get(db: Session, url: str, width: int, fetch: bool = True, tries: int = 4) -> tuple[bytes, str] | None:
@@ -87,6 +116,7 @@ def get(db: Session, url: str, width: int, fetch: bool = True, tries: int = 4) -
     data, ctype = _download(candidates(*p, width), tries)
     if not ctype.startswith("image/"):
         raise PhotoError(502, "Wikimedia вернула не изображение")
+    data, ctype = shrink(data, ctype, width)
     if not db.get(PhotoCache, key):
         db.add(PhotoCache(key=key, content_type=ctype, data=data, size=len(data)))
         db.commit()
