@@ -4,6 +4,8 @@ services:
     name: archvision-ai
     runtime: docker
     plan: free
+    # Рядом с базой Neon (aws-eu-central-1)
+    region: frankfurt
     healthCheckPath: /api/meta
     envVars:
       - key: ARCHVISION_JWT_SECRET
