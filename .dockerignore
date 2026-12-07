@@ -7,3 +7,7 @@ backend/.venv
 backend/data
 backend/.env
 *.tsbuildinfo
+.env
+.env.local
+.env.*.local
+.neon

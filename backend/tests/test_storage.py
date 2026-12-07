@@ -27,6 +27,14 @@ def test_normalize_url_for_cloud_postgres():
     assert normalize_url("sqlite:///x.db") == "sqlite:///x.db"
 
 
+def test_normalize_url_tolerates_copy_paste_noise():
+    clean = "postgresql+psycopg://u:p@ep-x.eu-central-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
+    raw = clean.replace("postgresql+psycopg", "postgresql")
+    for pasted in (f"  {raw}\n", f"'{raw}'", f"psql '{raw}'", f"DATABASE_URL={raw}", f'"{raw}"'):
+        assert normalize_url(pasted) == clean, pasted
+    assert normalize_url("   ").startswith("sqlite:///")
+
+
 def test_large_upload_is_shrunk_but_keeps_gps():
     raw = big_jpeg_with_gps()
     out, ctype = prepare_upload(raw, "image/jpeg")

@@ -1,3 +1,4 @@
+import re
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -11,9 +12,23 @@ class Base(DeclarativeBase):
     pass
 
 
+DEFAULT_SQLITE = type(settings).model_fields["database_url"].default
+_PG_IN_TEXT = re.compile(r"postgres(?:ql)?(?:\+\w+)?://[^\s'\"]+")
+
+
 def normalize_url(url: str) -> str:
     """Neon, Render и Supabase выдают строки вида postgres:// или postgresql://.
-    SQLAlchemy по умолчанию берёт для них драйвер psycopg2, а у нас установлен psycopg 3."""
+    SQLAlchemy по умолчанию берёт для них драйвер psycopg2, а у нас установлен psycopg 3.
+    Строку часто копируют с лишним: пробелами, кавычками, целой командой `psql '…'`
+    или `DATABASE_URL=…` — из такого текста достаём сам адрес."""
+    url = (url or "").strip()
+    found = _PG_IN_TEXT.search(url)
+    if found:
+        url = found.group(0)
+    else:
+        url = url.strip("'\"")
+    if not url:
+        return DEFAULT_SQLITE
     for prefix in ("postgres://", "postgresql://"):
         if url.startswith(prefix):
             return "postgresql+psycopg://" + url[len(prefix):]
