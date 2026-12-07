@@ -61,7 +61,9 @@ _active_cache: dict = {}
 
 def active_params(db: Session) -> tuple[int, dict, dict] | None:
     """(версия, параметры, метрики) активной модели. Параметры большие — держим в памяти по id."""
-    mid = db.scalar(select(MLModel.id).where(MLModel.active.is_(True)))
+    if "active_model_id" not in db.info:
+        db.info["active_model_id"] = db.scalar(select(MLModel.id).where(MLModel.active.is_(True)))
+    mid = db.info["active_model_id"]
     if not mid:
         return None
     if mid not in _active_cache:

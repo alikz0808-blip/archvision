@@ -12,8 +12,8 @@ import math
 import re
 from pathlib import Path
 
-from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy import event, select
+from sqlalchemy.orm import Session, undefer
 
 from .catalog_models import Architect, CatalogObject, CatalogPhoto, SitePlan, Style
 from .fusion import EvidenceIn, FusedClaim, fuse_all, overall_confidence, weakest_attribute
@@ -222,12 +222,33 @@ def photo_dict(p: CatalogPhoto) -> dict:
 
 
 def load_site(db: Session, o: CatalogObject) -> dict | None:
+    pre = db.info.get("site_plans")
+    if pre is not None and o.id in pre:
+        return pre[o.id]
     sp = db.get(SitePlan, o.id)
     return sp.data if sp else None
 
 
+def prefetch_for_list(db: Session, objects: list[CatalogObject]) -> None:
+    """Для списков: генпланы всех объектов одним запросом, вместо двух запросов на объект.
+    Живёт в db.info до конца запроса (или до первой записи, см. _forget_prefetch)."""
+    ids = [o.id for o in objects]
+    found = {sp.object_id: sp.data for sp in db.scalars(
+        select(SitePlan).where(SitePlan.object_id.in_(ids)).options(undefer(SitePlan.data)))} if ids else {}
+    db.info["site_plans"] = {i: found.get(i) for i in ids}
+
+
 def zones_of(db: Session) -> list:
-    return list(db.scalars(select(SeismicZone)))
+    if "zones" not in db.info:
+        db.info["zones"] = list(db.scalars(select(SeismicZone)))
+    return db.info["zones"]
+
+
+@event.listens_for(Session, "after_flush")
+def _forget_prefetch(session: Session, _ctx) -> None:
+    """После любой записи данные могли поменяться — заново читаем зоны, генпланы и активную модель."""
+    for k in ("zones", "site_plans", "active_model_id"):
+        session.info.pop(k, None)
 
 
 _cache: dict = {}

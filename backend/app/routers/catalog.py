@@ -10,12 +10,13 @@ from fastapi import APIRouter, HTTPException, Query, Request, Response
 from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import select
+from sqlalchemy.orm import selectinload
 
 from .. import ask as ask_ai
 from .. import ml
 from .. import photo_cache
 from ..catalog_models import Architect, CatalogObject, Collection, CollectionItem, Style, Suggestion
-from ..catalog_service import EDITABLE_FIELDS, analyze, load_site, summary
+from ..catalog_service import EDITABLE_FIELDS, analyze, load_site, prefetch_for_list, summary
 from ..deps import DB, CurrentUser, OptionalUser, audit, need
 from ..ml_service import prediction_for_object
 from ..models import SeismicZone
@@ -36,10 +37,13 @@ def era_of(year: int | None) -> str | None:
 
 
 def _visible(db, user) -> list[CatalogObject]:
-    q = select(CatalogObject).order_by(CatalogObject.name_ru)
+    q = select(CatalogObject).order_by(CatalogObject.name_ru).options(
+        selectinload(CatalogObject.photos), selectinload(CatalogObject.architects), selectinload(CatalogObject.styles))
     if not can(user, "catalog_edit"):
         q = q.where(CatalogObject.status == "published")
-    return list(db.scalars(q))
+    objects = list(db.scalars(q))
+    prefetch_for_list(db, objects)
+    return objects
 
 
 def _analyses(db, user) -> list[dict]:
