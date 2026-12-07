@@ -18,3 +18,10 @@ def test_m2_partial_when_one_source_fails_so_it_is_not_cached():
         settings.offline = prev
     assert out.status == "partial"
     assert "429" in out.note
+
+
+def test_head_requests_answer_like_get(client):
+    for path in ("/api/meta", "/", "/examples"):
+        got = client.head(path)
+        assert got.status_code == 200, path
+        assert got.content == b""

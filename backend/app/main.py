@@ -53,6 +53,30 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="ArchVision AI API", version=PIPELINE_VERSION, lifespan=lifespan,
               description="API платформы ArchVision AI (GASA Vision): каталог, анализ зданий, ML, админка.")
 app.state.session_factory = SessionLocal
+
+
+class HeadAsGet:
+    """HEAD отвечает так же, как GET, но без тела. Мониторы доступности (UptimeRobot)
+    проверяют сайт запросом HEAD, а маршруты FastAPI знают только GET и отдавали 405."""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http" or scope["method"] != "HEAD":
+            return await self.app(scope, receive, send)
+
+        async def send_headers_only(message):
+            if message["type"] == "http.response.body":
+                if message.get("more_body"):
+                    return
+                message = {"type": "http.response.body", "body": b"", "more_body": False}
+            await send(message)
+
+        await self.app({**scope, "method": "GET"}, receive, send_headers_only)
+
+
+app.add_middleware(HeadAsGet)
 app.include_router(catalog_router.router, tags=["Каталог"])
 app.include_router(admin_router.router, tags=["Админка"])
 app.include_router(ml_router.router, tags=["ML"])
