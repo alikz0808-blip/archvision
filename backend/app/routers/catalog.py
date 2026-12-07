@@ -4,18 +4,19 @@ from __future__ import annotations
 
 import csv
 import io
+import time
 from collections import Counter
 
 from fastapi import APIRouter, HTTPException, Query, Request, Response
 from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field
-from sqlalchemy import select
-from sqlalchemy.orm import selectinload
+from sqlalchemy import event, select
+from sqlalchemy.orm import Session, selectinload
 
 from .. import ask as ask_ai
 from .. import ml
 from .. import photo_cache
-from ..catalog_models import Architect, CatalogObject, Collection, CollectionItem, Style, Suggestion
+from ..catalog_models import Architect, CatalogObject, Collection, CollectionItem, MLModel, Style, Suggestion
 from ..catalog_service import EDITABLE_FIELDS, analyze, load_site, prefetch_for_list, summary
 from ..deps import DB, CurrentUser, OptionalUser, audit, need
 from ..ml_service import prediction_for_object
@@ -46,13 +47,33 @@ def _visible(db, user) -> list[CatalogObject]:
     return objects
 
 
+# Готовые разборы для списков (каталог, карта, лента, статистика). Пересчёт 52 разборов на бесплатном
+# сервере занимает секунды, поэтому держим результат в памяти и сбрасываем при любой записи в каталог,
+# сейсмозоны или модели (см. _forget_lists). Ключ — видит ли пользователь черновики.
+_LIST_TTL = 600.0
+_lists: dict[bool, tuple[float, list[dict]]] = {}
+_WATCHED = (CatalogObject, Architect, Style, SeismicZone, MLModel)
+
+
+@event.listens_for(Session, "before_flush")
+def _forget_lists(session, _ctx, _instances) -> None:
+    if any(isinstance(x, _WATCHED) or type(x).__module__.endswith("catalog_models")
+           for x in (*session.new, *session.dirty, *session.deleted)):
+        _lists.clear()
+
+
 def _analyses(db, user) -> list[dict]:
+    editor = can(user, "catalog_edit")
+    hit = _lists.get(editor)
+    if hit and time.monotonic() - hit[0] < _LIST_TTL:
+        return hit[1]
     out = []
     for o in _visible(db, user):
         a = analyze(db, o, prediction_for_object(db, o))
         a["era"] = era_of(a["year"])
         a["group"] = ml.SYSTEM_TO_GROUP.get(a["structural_system"] or "")
         out.append(a)
+    _lists[editor] = (time.monotonic(), out)
     return out
 
 
