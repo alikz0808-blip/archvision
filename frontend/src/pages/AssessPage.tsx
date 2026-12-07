@@ -51,7 +51,7 @@ function MapBox({ onPick, apiRef, googleKey }: { onPick: (lat: number, lon: numb
       let poly: L.Polygon | null = null
       map.on('click', e => onPick(e.latlng.lat, e.latlng.lng))
       apiRef.current = {
-        setTarget: fp => { poly?.remove(); poly = fp ? L.polygon(fp, { color: '#b3401c', weight: 3, fillOpacity: 0.25 }).addTo(map) : null },
+        setTarget: fp => { poly?.remove(); poly = fp ? L.polygon(fp, { color: '#1f2de6', weight: 3, fillOpacity: 0.25 }).addTo(map) : null },
         flyTo: (la, lo, z = 18) => map.flyTo([la, lo], z),
       }
       setProvider('esri')
@@ -63,7 +63,7 @@ function MapBox({ onPick, apiRef, googleKey }: { onPick: (lat: number, lon: numb
         let poly: { setMap: (m: unknown) => void } | null = null
         map.addListener('click', e => onPick(e.latLng.lat(), e.latLng.lng()))
         apiRef.current = {
-          setTarget: fp => { poly?.setMap(null); poly = fp ? new g.maps.Polygon({ paths: fp.map(([la, lo]) => ({ lat: la, lng: lo })), strokeColor: '#b3401c', strokeWeight: 3, fillColor: '#b3401c', fillOpacity: 0.25, map }) : null },
+          setTarget: fp => { poly?.setMap(null); poly = fp ? new g.maps.Polygon({ paths: fp.map(([la, lo]) => ({ lat: la, lng: lo })), strokeColor: '#1f2de6', strokeWeight: 3, fillColor: '#1f2de6', fillOpacity: 0.25, map }) : null },
           flyTo: (la, lo, z = 18) => { map.panTo({ lat: la, lng: lo }); map.setZoom(z) },
         }
         setProvider('google')

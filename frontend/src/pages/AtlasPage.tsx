@@ -82,7 +82,7 @@ export default function AtlasPage() {
     d.clearLayers()
     Object.entries(shapes).forEach(([name, rings]) => {
       const s = sum.districts.find(x => x.name === name)
-      rings.forEach(r => L.polygon(r as L.LatLngExpression[], { color: '#141414', weight: 1.4, fill: false, dashArray: '4 4' })
+      rings.forEach(r => L.polygon(r as L.LatLngExpression[], { color: '#0b0c0e', weight: 1.4, fill: false, dashArray: '4 4' })
         .bindTooltip(`${name}${s ? ` · индекс ${s.avg_index} · высокий риск ${Math.round(s.high_share * 100)}%` : ''}`, { sticky: true }).addTo(d))
     })
   }, [shapes, sum])
@@ -100,7 +100,7 @@ export default function AtlasPage() {
       setShown({ total: r.total, shown: r.shown })
       r.items.forEach(x => {
         const tier = ['low', 'moderate', 'elevated', 'high'][x.t]
-        L.circleMarker([x.lat, x.lon], { radius: zoom >= 17 ? 6 : 4, weight: 0.8, color: '#141414', fillColor: TIER_COLOR[tier], fillOpacity: 0.9 })
+        L.circleMarker([x.lat, x.lon], { radius: zoom >= 17 ? 6 : 4, weight: 0.8, color: '#0b0c0e', fillColor: TIER_COLOR[tier], fillOpacity: 0.9 })
           .bindPopup(`<div style="font-family:Inter,sans-serif;min-width:200px"><b>${TIER_LABEL[tier]} · индекс ${x.ix}</b><br/>
             <span style="color:#6e6c68;font-size:12px">${x.lv ? `${x.lv} эт.` : 'этажность не указана'} · ИИ: ${GROUP_LABEL[x.g]} (${x.gp}%) · EMS-98 ${x.vc}${x.pd ? ' · примыкает к соседу' : ''}</span><br/>
             <a href="/assess?lat=${x.lat}&lon=${x.lon}" data-go="/assess?lat=${x.lat}&lon=${x.lon}" style="display:inline-block;margin-top:6px">Подробная оценка по 9 критериям →</a></div>`)

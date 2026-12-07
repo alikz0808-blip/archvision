@@ -16,9 +16,9 @@ function LossCurve({ data }: { data: { epoch: number; loss: number }[] }) {
   const y = (l: number) => H - P - ((l - minL) / (maxL - minL || 1)) * (H - 2 * P)
   return (
     <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label="Кривая обучения">
-      <line x1={P} y1={H - P} x2={W - P} y2={H - P} stroke="#141414" /><line x1={P} y1={P} x2={P} y2={H - P} stroke="#141414" />
-      <polyline fill="none" stroke="#b3401c" strokeWidth="2" points={data.map(d => `${x(d.epoch)},${y(d.loss)}`).join(' ')} />
-      {data.map(d => <circle key={d.epoch} cx={x(d.epoch)} cy={y(d.loss)} r="3" fill="#b3401c" />)}
+      <line x1={P} y1={H - P} x2={W - P} y2={H - P} stroke="#0b0c0e" /><line x1={P} y1={P} x2={P} y2={H - P} stroke="#0b0c0e" />
+      <polyline fill="none" stroke="#1f2de6" strokeWidth="2" points={data.map(d => `${x(d.epoch)},${y(d.loss)}`).join(' ')} />
+      {data.map(d => <circle key={d.epoch} cx={x(d.epoch)} cy={y(d.loss)} r="3" fill="#1f2de6" />)}
       <text x={P} y={P - 10} fontSize="11" fontFamily="JetBrains Mono">loss {maxL.toFixed(2)}</text>
       <text x={W - P} y={H - 10} fontSize="11" fontFamily="JetBrains Mono" textAnchor="end">эпоха {maxE}</text>
       <text x={W - P} y={y(minL) - 8} fontSize="11" fontFamily="JetBrains Mono" textAnchor="end">{minL.toFixed(3)}</text>

@@ -87,6 +87,7 @@ export default function Landing() {
         <figure className="hero-photo">
           {hero && <>
             <img src={thumb(hero.photo!.url, 1280)} alt={hero.name_ru} />
+            <Link className="hero-link" to={`/examples/${hero.slug}`} aria-label={`Открыть разбор: ${hero.name_ru}`} />
             <figcaption className="cap">
               <div><span className="eyebrow" style={{ color: 'rgba(255,255,255,.75)' }}>Разбор · {hero.city}</span><b>{hero.name_ru}</b></div>
               <Credit p={hero.photo!} light />

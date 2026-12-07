@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { api, type ClusterResult } from '../api'
 import { GROUP_COLOR, GROUP_LABEL } from './kit'
 
-const CLUSTER_COLORS = ['#b3401c', '#2f5d7c', '#5f7a3f', '#8a6a4f', '#7a4a8c', '#c19a2e', '#3f8a85']
+const CLUSTER_COLORS = ['#1f2de6', '#2f5d7c', '#5f7a3f', '#8a6a4f', '#7a4a8c', '#c19a2e', '#3f8a85']
 
 function Curve({ data, k }: { data: ClusterResult['curve']; k: number }) {
   const W = 420, H = 170, P = 30
@@ -13,16 +13,16 @@ function Curve({ data, k }: { data: ClusterResult['curve']; k: number }) {
   const line = (vals: number[]) => data.map((d, i) => `${x(d.k)},${y(vals[i])}`).join(' ')
   return (
     <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label="Силуэт и чистота по числу кластеров">
-      <line x1={P} y1={H - P} x2={W - P} y2={H - P} stroke="#141414" /><line x1={P} y1={P} x2={P} y2={H - P} stroke="#141414" />
+      <line x1={P} y1={H - P} x2={W - P} y2={H - P} stroke="#0b0c0e" /><line x1={P} y1={P} x2={P} y2={H - P} stroke="#0b0c0e" />
       <polyline points={line(sil)} fill="none" stroke="#2f5d7c" strokeWidth="2" />
-      <polyline points={line(pur)} fill="none" stroke="#b3401c" strokeWidth="2" strokeDasharray="4 3" />
+      <polyline points={line(pur)} fill="none" stroke="#1f2de6" strokeWidth="2" strokeDasharray="4 3" />
       {data.map(d => <g key={d.k}>
         <text x={x(d.k)} y={H - P + 14} fontSize="11" textAnchor="middle" fontFamily="JetBrains Mono" fontWeight={d.k === k ? 700 : 400}>{d.k}</text>
         <circle cx={x(d.k)} cy={y(d.silhouette)} r={d.k === k ? 5 : 3} fill="#2f5d7c" />
-        <circle cx={x(d.k)} cy={y(d.purity)} r={d.k === k ? 5 : 3} fill="#b3401c" />
+        <circle cx={x(d.k)} cy={y(d.purity)} r={d.k === k ? 5 : 3} fill="#1f2de6" />
       </g>)}
       <text x={P} y={P - 10} fontSize="11" fontFamily="JetBrains Mono" fill="#2f5d7c">— силуэт</text>
-      <text x={P + 90} y={P - 10} fontSize="11" fontFamily="JetBrains Mono" fill="#b3401c">- - совпадение с типами</text>
+      <text x={P + 90} y={P - 10} fontSize="11" fontFamily="JetBrains Mono" fill="#1f2de6">- - совпадение с типами</text>
     </svg>
   )
 }
@@ -67,7 +67,7 @@ export default function ClusterMap() {
             <text x={12} y={P - 10} fontSize="11" fontFamily="JetBrains Mono" fill="#6e6c68">
               ↑ ГК-2 ({Math.round(r.explained[1] * 100)}%): {r.loadings[1].slice(0, 2).map(l => l.label).join(', ')}</text>
             {r.points.map(p => (
-              <circle key={p.slug} cx={sx(p.x)} cy={sy(p.y)} r={hover?.slug === p.slug ? 9 : 6.5} fill={color(p)} stroke="#141414" strokeWidth="1"
+              <circle key={p.slug} cx={sx(p.x)} cy={sy(p.y)} r={hover?.slug === p.slug ? 9 : 6.5} fill={color(p)} stroke="#0b0c0e" strokeWidth="1"
                 style={{ cursor: 'pointer' }} onMouseEnter={() => setHover(p)} onMouseLeave={() => setHover(null)} onClick={() => nav(`/examples/${p.slug}`)} />))}
           </svg>
           {hover && <div className="cluster-tip" style={{ left: `${(sx(hover.x) / W) * 100}%`, top: `${(sy(hover.y) / H) * 100}%` }}>

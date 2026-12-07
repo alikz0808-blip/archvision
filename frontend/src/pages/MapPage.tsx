@@ -43,8 +43,8 @@ export default function MapPage() {
     markers.current.clearLayers()
     const shown = points.filter(p => groups[p.group ?? 'none'])
     shown.forEach(p => {
-      const color = GROUP_COLOR[p.group ?? ''] ?? '#141414'
-      const m = L.circleMarker([p.lat, p.lon], { radius: 8, color: '#141414', weight: 1.5, fillColor: color, fillOpacity: 0.9 })
+      const color = GROUP_COLOR[p.group ?? ''] ?? '#0b0c0e'
+      const m = L.circleMarker([p.lat, p.lon], { radius: 8, color: '#0b0c0e', weight: 1.5, fillColor: color, fillOpacity: 0.9 })
       m.bindPopup(`<div style="width:220px;font-family:Inter,sans-serif">
         ${p.photo ? `<img src="${thumb(p.photo, 500)}" style="width:100%;height:120px;object-fit:cover;display:block;margin-bottom:8px" />` : ''}
         <b style="font-size:15px">${p.name_ru}</b><br/><span style="color:#6e6c68;font-size:12px">${p.city ?? ''} · ${p.year ?? '—'} · ${GROUP_LABEL[p.group ?? ''] ?? '—'}</span><br/>
@@ -63,7 +63,7 @@ export default function MapPage() {
     zonesLayer.current.clearLayers()
     if (!showZones) return
     zones.forEach(z => zonesLayer.current!.addLayer(
-      L.circle([z.lat, z.lon], { radius: z.radius_km * 1000, color: '#b3401c', weight: 1, fillOpacity: 0.12 })
+      L.circle([z.lat, z.lon], { radius: z.radius_km * 1000, color: '#1f2de6', weight: 1, fillOpacity: 0.12 })
         .bindTooltip(`${z.place}: ${z.intensity} баллов (${z.source_code === 'demo' ? 'демо' : z.source_code})`)))
   }, [zones, showZones])
 
@@ -76,7 +76,7 @@ export default function MapPage() {
           <div className="chips">
             {[...Object.keys(GROUP_LABEL), 'none'].map(g => count(g) > 0 && (
               <button key={g} className={`chip-btn ${groups[g] ? 'on' : ''}`} onClick={() => setGroups({ ...groups, [g]: !groups[g] })}>
-                <span className="status-dot" style={{ background: GROUP_COLOR[g] ?? '#141414' }} />{GROUP_LABEL[g] ?? 'Не указано'} · {count(g)}
+                <span className="status-dot" style={{ background: GROUP_COLOR[g] ?? '#0b0c0e' }} />{GROUP_LABEL[g] ?? 'Не указано'} · {count(g)}
               </button>))}
             <button className={`chip-btn ${showZones ? 'on' : ''}`} onClick={() => setShowZones(!showZones)}>Сейсмозоны · {zones.length}</button>
           </div>
