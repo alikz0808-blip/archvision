@@ -70,10 +70,23 @@ V_BASE = {
 }
 CODE_SENSITIVE = PRE_CODE_SENSITIVE | {"rc_wall"}
 # Эпоха норм сейсмостойкого строительства в СССР и Казахстане: СН-8-57, СНиП II-А.12-69, СНиП II-7-81,
-# СНиП РК 2.03-04-2001, СП РК 2.03-30-2017.
-ERA = [(1957, 0.08, "до первых сейсмических норм (СН-8-57)"), (1970, 0.04, "нормы 1957–1969 гг. — слабые требования"),
-       (1982, 0.02, "нормы СНиП II-А.12-69"), (2001, 0.0, "нормы СНиП II-7-81"),
-       (2018, -0.04, "нормы СНиП РК 2.03-04-2001"), (9999, -0.06, "современные нормы СП РК 2.03-30-2017")]
+# СНиП РК 2.03-04-2001, СП РК 2.03-30-2017. Поправка меняется плавно (линейно между вехами):
+# каждый более поздний год строительства немного снижает уязвимость, а не только переход через веху.
+ERA_POINTS = [(1900, 0.14), (1957, 0.10), (1970, 0.06), (1982, 0.02), (2001, -0.02), (2018, -0.06), (2025, -0.08)]
+ERA_LABELS = [(1957, "до первых сейсмических норм (СН-8-57)"), (1970, "нормы 1957–1969 гг. — слабые требования"),
+              (1982, "нормы СНиП II-А.12-69"), (2001, "нормы СНиП II-7-81"), (2018, "нормы СНиП РК 2.03-04-2001"),
+              (9999, "современные нормы СП РК 2.03-30-2017")]
+# Насколько тип конструкции зависит от эпохи норм: кладка и бетон — полностью, сталь и дерево — меньше
+ERA_WEIGHT = {"steel_frame": 0.8, "timber": 0.5}
+# Высота: ΔV = s · ln(этажей / типичная этажность), с ограничением. Каждый этаж сверху повышает уязвимость,
+# для кладки — сильнее всего (тяжёлые хрупкие стены), для стали — слабее (лёгкий пластичный каркас).
+HEIGHT = {  # система: (s, типичная этажность, мин. ΔV, макс. ΔV, название)
+    "masonry": (0.07, 3, -0.06, 0.14, "кладка"),
+    "timber": (0.06, 2, -0.04, 0.10, "деревянное здание"),
+    "steel_frame": (0.05, 10, -0.12, 0.14, "стальной каркас"),
+    "other": (0.04, 5, -0.05, 0.12, "железобетон"),
+}
+MASONRY = {"adobe", "masonry_unreinforced", "masonry_confined", "hybrid_masonry_rc"}
 MU_TIERS = [(1.0, "low"), (2.0, "moderate"), (3.0, "elevated"), (9.0, "high")]
 
 
@@ -85,16 +98,26 @@ def class_of_v(v: float) -> str:
     return "F"
 
 
+def era_delta(system: str, year: float) -> tuple[float, str]:
+    pts = ERA_POINTS
+    if year <= pts[0][0]:
+        dv = pts[0][1]
+    elif year >= pts[-1][0]:
+        dv = pts[-1][1]
+    else:
+        (y0, d0), (y1, d1) = next((pts[i], pts[i + 1]) for i in range(len(pts) - 1) if pts[i][0] <= year <= pts[i + 1][0])
+        dv = d0 + (d1 - d0) * (year - y0) / (y1 - y0)
+    dv *= ERA_WEIGHT.get(system, 1.0)
+    return dv, next(t for lim, t in ERA_LABELS if year < lim)
+
+
 def floor_delta(system: str, floors: float) -> tuple[float, str]:
-    f = floors
-    if system in ("adobe", "masonry_unreinforced", "masonry_confined", "hybrid_masonry_rc"):
-        return (-0.04, "низкая кладка (1–2 эт.)") if f <= 2 else (0.0, "") if f <= 5 else (0.08, f"кладка {f:.0f} эт. — выше обычного")
-    if system == "timber":
-        return (-0.04, "низкое деревянное здание") if f <= 2 else (0.04, f"деревянное здание {f:.0f} эт.")
-    if system == "steel_frame":
-        return (-0.02, "невысокий стальной каркас") if f <= 3 else (0.0, "")
-    return (-0.02, "малоэтажное (1–3 эт.)") if f <= 3 else (0.0, "") if f <= 7 else (0.04, f"{f:.0f} эт.: средняя высота") \
-        if f <= 15 else (0.06, f"{f:.0f} эт.: высотное здание")
+    key = "masonry" if system in MASONRY else system if system in HEIGHT else "other"
+    s, ref, lo, hi, name = HEIGHT[key]
+    f = max(1.0, float(floors))
+    dv = min(hi, max(lo, s * math.log(f / ref)))
+    where = "ниже" if f < ref else "выше" if f > ref else "как"
+    return dv, f"{name} {f:.0f} эт. — {where} типичной этажности ({ref} эт.)"
 
 
 def macroseismic(system: str, intensity: float | None, year: float | None = None, floors: float | None = None,
@@ -103,29 +126,60 @@ def macroseismic(system: str, intensity: float | None, year: float | None = None
     v = V_BASE[system]
     factors = []
     def add(code, dv, attr, note):
-        if dv:
-            factors.append({"code": code, "severity": round(dv * 100), "attribute": attr, "note": note})
+        if abs(dv) >= 0.0005:
+            factors.append({"code": code, "severity": round(dv * 100, 1), "dv": dv, "attribute": attr, "note": note})
     if year:
-        dv, txt = next((d, t) for lim, d, t in ERA if year < lim)
-        if system not in CODE_SENSITIVE:  # дерево и сталь меньше зависят от эпохи норм
-            dv = round(dv / 2, 3)
+        dv, txt = era_delta(system, float(year))
         add("pre_code_era" if dv > 0 else "code_era", dv, "year_built", f"{int(year)} г.: {txt}")
     if floors:
         dv, txt = floor_delta(system, float(floors))
-        add("tall_masonry" if dv > 0 and "кладка" in txt else "height", dv, "floors", txt)
+        add("tall_masonry" if dv > 0 and system in MASONRY else "height", dv, "floors", txt)
     if irregular:
         add("plan_irregularity", 0.04, "plan_shape", "Нерегулярная форма плана: возможное кручение при колебаниях")
     if soft_storey:
         add("soft_storey", 0.04, "soft_storey", "Гибкий первый этаж: концентрация деформаций в нижнем ярусе")
     if pounding:
         add("pounding", 0.04, None, "Примыкает к соседнему зданию другой высоты: риск соударения корпусов")
-    v = min(1.0, max(0.0, v + sum(f["severity"] for f in factors) / 100))
+    v = min(1.0, max(0.0, v + sum(f.pop("dv") if "dv" in f else f["severity"] / 100 for f in factors)))
     out = {"v": round(v, 3), "vulnerability_class": class_of_v(v), "factors": factors}
     if intensity is None:
         return {**out, "mean_damage": None, "index": None, "tier": "insufficient_data"}
     mu = 2.5 * (1 + math.tanh((float(intensity) + 6.25 * v - 13.1) / 2.3))
     return {**out, "mean_damage": round(mu, 2), "index": round(mu / 5 * 100),
             "tier": next(t for lim, t in MU_TIERS if mu < lim)}
+
+
+def mixture(probs: dict[str, float], intensity: float, year: float | None = None, floors: float | None = None,
+            **flags) -> dict:
+    """Материал неизвестен — ожидаемый ущерб по вероятностям ИИ: μD = Σ P(система) · μD(система).
+    Так оценка не «прыгает», когда лучшая догадка модели меняется с кладки на сталь."""
+    parts = [(p, macroseismic(s, intensity, year, floors, **flags)) for s, p in probs.items() if p > 0 and s in V_BASE]
+    tot = sum(p for p, _ in parts) or 1.0
+    mu = sum(p * r["mean_damage"] for p, r in parts) / tot
+    return {"mean_damage": round(mu, 2), "index": round(mu / 5 * 100), "tier": next(t for lim, t in MU_TIERS if mu < lim),
+            "v": round(sum(p * r["v"] for p, r in parts) / tot, 3),
+            "weights": {s: round(p / tot, 3) for s, (p, _) in zip([s for s, p in probs.items() if p > 0 and s in V_BASE], parts)}}
+
+
+WHAT_IF_YEARS = [1930, 1960, 1975, 1990, 2005, 2024]
+WHAT_IF_FLOORS = [1, 2, 3, 5, 9, 16, 25, 40]
+
+
+def what_if(system: str, intensity: float, year: float | None, floors: float | None, mix: dict | None = None, **flags) -> dict:
+    """Как изменился бы индекс, будь здание другого года постройки, другой этажности или из другого материала.
+    mix — вероятности систем, если материал неизвестен (тогда год и этажность считаются по смеси)."""
+    def idx(**kw):
+        a = {"intensity": intensity, "year": year, "floors": floors, **flags, **kw}
+        if "system" not in kw and mix:
+            return mixture(mix, **a)["index"]
+        return macroseismic(**{"system": system, **a})["index"]
+    return {
+        "years": [{"year": y, "index": idx(year=y)} for y in WHAT_IF_YEARS],
+        "floors": [{"floors": f, "index": idx(floors=f)} for f in WHAT_IF_FLOORS],
+        "systems": sorted(({"system": s_, "index": idx(system=s_)} for s_ in
+                           ("adobe", "masonry_unreinforced", "precast_panel", "rc_frame", "rc_wall", "steel_frame", "timber")),
+                          key=lambda r: -r["index"]),
+    }
 
 
 def assess(claims: dict[str, FusedClaim], hazard: dict, min_vuln_conf: float = MIN_VULN_CONF,

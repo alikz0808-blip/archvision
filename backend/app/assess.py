@@ -219,7 +219,7 @@ def assess_site(db: Session, site: dict, lat: float, lon: float, address: str | 
             add("structural_system", s[0], s_, m_, s[1], f"Вывод по материалу ({'указан пользователем' if 'material' in ov else 'OSM'}): {materials[0]}")
     if (st := STRUCTURE_TAG.get(tags.get("building:structure", ""))):
         add("structural_system", st, "osm", "M2", 0.85, f"{osm_src}: building:structure")
-    if pred:
+    if pred and not materials and not STRUCTURE_TAG.get(tags.get("building:structure", "")):  # модель — только когда материал неизвестен
         add("structural_system", pred["structural_system"], "ml_model", "ML", round(pred["probability"] * 0.9, 3),
             f"Модель v{pred['version']}: «{pred['label']}», p={pred['probability']:.2f}")
     if address:
@@ -241,6 +241,21 @@ def assess_site(db: Session, site: dict, lat: float, lon: float, address: str | 
     factors = list(s.factors)
     tier = s.tier
     index = s.hazard.get("index")
+    ss_ = fused.get("structural_system")
+    what_if = mix = None
+    if index is not None and ss_ and ss_.value in m5_seismic.V_BASE:
+        flags = {"irregular": any(x["code"] == "plan_irregularity" for x in factors),
+                 "soft_storey": any(x["code"] == "soft_storey" for x in factors), "pounding": pound_risk}
+        fl_used = levels or (height / 3.2 if height else None)
+        # материал знает только модель (нет ни OSM, ни пользователя) — считаем ожидаемый ущерб по её вероятностям
+        if pred and not materials and not STRUCTURE_TAG.get(tags.get("building:structure", "")):
+            probs = {ml.GROUP_TO_SYSTEM[g]: p for g, p in pred["probabilities"].items()}
+            mix = m5_seismic.mixture(probs, float(hazard["intensity"]), year, fl_used, **flags)
+            index, tier = mix["index"], mix["tier"]
+            s.hazard.update(index=index, mean_damage=mix["mean_damage"], v=mix["v"])
+        what_if = m5_seismic.what_if(ss_.value, float(hazard["intensity"]), year, fl_used,
+                                     mix={ml.GROUP_TO_SYSTEM[g]: p for g, p in pred["probabilities"].items()} if mix else None, **flags)
+        what_if.update(system=ss_.value, year=year)
 
     # ---- карточка критериев
     C = []
@@ -252,7 +267,7 @@ def assess_site(db: Session, site: dict, lat: float, lon: float, address: str | 
         C.append(criteria_block("hazard", "Сейсмичность площадки", "нет данных", "unknown", 0, "справочник зон",
                                 "Точка не покрыта справочником сейсмозон. Добавьте зону в админке, чтобы получить класс риска."))
     ss = fused.get("structural_system")
-    vc = s.vulnerability_class
+    vc = m5_seismic.class_of_v(mix["v"]) if mix else s.vulnerability_class  # при неизвестном материале — по средней V
     C.append(criteria_block("structure", "Несущая система (ИИ)", STRUCTURAL_SYSTEMS.get(ss.value, ss.value) if ss else "не определена",
                             "unknown" if not vc else "raises" if vc in "AB" else "lowers" if vc in "DEF" else "neutral",
                             ss.confidence if ss else 0, "модель ArchVision" + (" + OSM" if materials else ""),
@@ -303,7 +318,8 @@ def assess_site(db: Session, site: dict, lat: float, lon: float, address: str | 
         "tags": tags, "area_m2": round(area), "dims": [round(L, 1), round(W, 1)], "levels": levels, "levels_ai": floors_ai, "height_m": height, "year": year,
         "criteria": C,
         "risk": {"tier": tier, "tier_label": m5_seismic.TIER_LABELS[tier], "index": index, "vulnerability_class": vc,
-                 "confidence": s.confidence, "hazard": s.hazard, "factors": factors, "missing": s.missing, "status": "screening"},
+                 "confidence": s.confidence, "hazard": s.hazard, "factors": factors, "missing": s.missing, "status": "screening",
+                 "what_if": what_if, "mixture": mix["weights"] if mix else None},
         "ml": None if not pred else {**{k: pred[k] for k in ("group", "label", "probability", "probabilities", "knn_group",
                                                                "tree_group", "mlp_group", "contributions", "version") if k in pred},
                                      "domain_note": ml.DOMAIN_NOTE if pred.get("domain_adjusted") else None},

@@ -70,3 +70,25 @@ def test_macroseismic_reacts_to_year_floors_and_material():
     # разные зоны — разный риск
     assert m("rc_frame", 7, 1990, 5)["index"] < m("rc_frame", 9, 1990, 5)["index"] - 20
     assert len({m("rc_frame", 9, y, f)["index"] for y in (1950, 1965, 1975, 1990, 2010, 2020) for f in (2, 5, 9, 16)}) >= 10
+
+
+def test_index_is_monotonic_in_year_and_floors_for_every_system():
+    from app.pipeline.m5_seismic import V_BASE, macroseismic as m
+    for s in V_BASE:
+        by_year = [m(s, 9, y, 2)["v"] for y in range(1930, 2026, 5)]  # 2 эт.: саман при 5 эт. упирается в V = 1
+        assert all(a > b for a, b in zip(by_year, by_year[1:])), s        # новее — устойчивее
+        by_floors = [m(s, 9, 1990, f)["v"] for f in (1, 2, 3, 5, 9, 16)]
+        assert all(a < b for a, b in zip(by_floors, by_floors[1:])), s    # выше — уязвимее
+    assert m("adobe", 9, 1990, 2)["index"] > m("masonry_unreinforced", 9, 1990, 2)["index"] \
+        > m("rc_frame", 9, 1990, 2)["index"] > m("timber", 9, 1990, 2)["index"] > m("steel_frame", 9, 1990, 2)["index"]
+
+
+def test_mixture_is_between_systems_and_monotonic():
+    from app.pipeline.m5_seismic import macroseismic as m, mixture
+    probs = {"masonry_unreinforced": 0.5, "rc_frame": 0.3, "steel_frame": 0.2}
+    mx = mixture(probs, 9, 1990, 5)["index"]
+    assert m("steel_frame", 9, 1990, 5)["index"] < mx < m("masonry_unreinforced", 9, 1990, 5)["index"]
+    years = [mixture(probs, 9, y, 5)["index"] for y in (1930, 1960, 1990, 2020)]
+    floors = [mixture(probs, 9, 1990, f)["index"] for f in (1, 3, 9, 25)]
+    assert years == sorted(years, reverse=True) and len(set(years)) == 4
+    assert floors == sorted(floors) and len(set(floors)) == 4

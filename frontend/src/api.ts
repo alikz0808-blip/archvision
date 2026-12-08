@@ -127,7 +127,7 @@ export interface Assessment {
   id: number; osm_id: string; name: string | null; address: string | null; center: { lat: number; lon: number }
   footprint: [number, number][]; tags: Record<string, string>; area_m2: number; dims: number[]; levels: number | null
   height_m: number | null; year: number | null; criteria: Criterion[]
-  risk: { tier: string; tier_label: string; index: number | null; vulnerability_class: string | null; confidence: number; hazard?: { v?: number; mean_damage?: number; intensity?: number }; factors: { code: string; note: string }[]; missing: string[] }
+  risk: { tier: string; tier_label: string; index: number | null; vulnerability_class: string | null; confidence: number; hazard?: { v?: number; mean_damage?: number; intensity?: number }; factors: { code: string; note: string }[]; missing: string[]; what_if?: WhatIfT | null; mixture?: Record<string, number> | null }
   ml: { group: string; label: string; probability: number; probabilities: Record<string, number>; knn_group?: string; tree_group?: string; mlp_group?: string; domain_note?: string | null } | null
   similar: { slug: string; similarity: number; group: string; name_ru?: string }[]; claims: ShowcaseClaim[]; overrides?: Record<string, unknown>
 }
@@ -307,6 +307,13 @@ export function download(blob: Blob, name: string) {
   const a = document.createElement('a')
   a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove()
   setTimeout(() => URL.revokeObjectURL(url), 30_000)
+}
+
+export interface WhatIfT {
+  system: string; year: number | null
+  years: { year: number; index: number }[]
+  floors: { floors: number; index: number }[]
+  systems: { system: string; index: number }[]
 }
 
 export interface AnomalyItem {

@@ -7,6 +7,9 @@ import { GROUP_COLOR, GROUP_LABEL, useToast } from '../components/kit'
 import { ALGO_SHORT } from '../components/ModelCompare'
 import { TIER_COLOR } from '../components/ui'
 import PhotoMaterial from '../components/PhotoMaterial'
+import WhatIf from '../components/WhatIf'
+
+const SYSTEM_SHORT: Record<string, string> = { masonry_unreinforced: 'кладка', rc_frame: 'железобетон', steel_frame: 'сталь', timber: 'дерево' }
 
 const IMPACT: Record<string, [string, string, string]> = {
   raises: ['↑', 'var(--bad)', 'повышает риск'], lowers: ['↓', 'var(--ok)', 'снижает риск'],
@@ -167,9 +170,12 @@ export default function AssessPage() {
                 </div>
                 {/* пояснение шкалы: в КТ4 смысл оценки поняли не все */}
                 <p className="sub score-help">Число в круге — индекс риска от 0 до 100: ожидаемая степень повреждения при расчётном землетрясении
-                  {r.hazard?.mean_damage != null && <> (<b>{r.hazard.mean_damage.toFixed(1)} из 5</b> по EMS-98)</>}. Считается макросейсмическим методом: тип конструкции,
-                  год (эпоха норм), этажность, форма плана и соседи сдвигают индекс уязвимости V{r.hazard?.v != null && <> = <b>{r.hazard.v.toFixed(2)}</b></>}.
+                  {r.hazard?.mean_damage != null && <> (<b>{r.hazard.mean_damage.toFixed(1)} из 5</b> по EMS-98)</>}. Считается макросейсмическим методом: материал и тип конструкции задают исходную уязвимость V,
+                  а год (чем новее — тем ниже), этажность (чем выше — тем выше), форма плана и соседи её сдвигают: V{r.hazard?.v != null && <> = <b>{r.hazard.v.toFixed(2)}</b></>}.
                   0–19 — низкий, 20–39 — умеренный, 40–59 — повышенный, 60–100 — высокий. Достоверность (0–1) — насколько уверены данные.</p>
+                {r.mixture && <p className="sub score-help">Материал стен неизвестен, поэтому индекс усреднён по вероятностям ИИ:{' '}
+                  {Object.entries(r.mixture).sort((a, b) => b[1] - a[1]).map(([s, p]) => `${SYSTEM_SHORT[s] ?? s} ${Math.round(p * 100)}%`).join(', ')}.
+                  Укажите материал ниже или загрузите фото фасада — оценка станет точнее.</p>}
               </div>
               <div className="panel">
                 <h3>Критерии</h3>
@@ -181,6 +187,7 @@ export default function AssessPage() {
                       <div className="mono crit-src">{c.source} · достоверность {c.confidence.toFixed(2)}</div></div>
                   </div>) })}
               </div>
+              {res.risk.what_if && <WhatIf w={res.risk.what_if} year={res.year} floors={res.levels} />}
               <form className="panel form" onSubmit={e => { e.preventDefault(); if (point) pick(point[0], point[1], {
                 levels: ov.levels ? Number(ov.levels) : null, year: ov.year ? Number(ov.year) : null, material: ov.material || null }) }}>
                 <h3>Уточнить данные</h3>

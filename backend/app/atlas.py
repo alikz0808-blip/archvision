@@ -21,7 +21,7 @@ from . import ml, ml_regression
 from .catalog_service import _area, _shape_hint, _to_xy
 from .config import settings
 from .pipeline.m2_geo import OSM_BUILDING_TYPES
-from .pipeline.m5_seismic import macroseismic
+from .pipeline.m5_seismic import class_of_v, macroseismic, mixture
 
 FILE = Path(__file__).resolve().parent / "showcase" / "atlas_almaty.json.gz"
 RAW_DIR = Path(__file__).resolve().parents[1] / "data" / "atlas_raw"
@@ -217,6 +217,10 @@ def build(params: dict, hazard_intensity: int = 9, log=print) -> dict:
         ms = macroseismic(system, hazard_intensity, yr, lv or (h / 3.2 if h else None),
                           irregular=shape != "rectangular" and area > 150, pounding=pound)
         vclass, tier, index = ms["vulnerability_class"], ms["tier"], ms["index"]
+        if not mats:  # материал не указан в OSM — ожидаемый ущерб по вероятностям модели, а не по одной догадке
+            mix = mixture({ml.GROUP_TO_SYSTEM[c]: float(p) for c, p in zip(params["classes"], probs)}, hazard_intensity, yr,
+                          lv or (h / 3.2 if h else None), irregular=shape != "rectangular" and area > 150, pounding=pound)
+            tier, index, vclass = mix["tier"], mix["index"], class_of_v(mix["v"])
         b = tags.get("building", "")
         res = (area * (lv or 1) * LIVING_SHARE / M2_PER_PERSON) if b in RESIDENTIAL else PERSONS_PER_HOUSE if b in HOUSE else 0
         for k, v in (("lat", round(lat, 6)), ("lon", round(lon, 6)), ("lv", int(lv) if lv else 0), ("lf", int(bool(lf))), ("yr", yr or 0), ("ar", round(area)),
