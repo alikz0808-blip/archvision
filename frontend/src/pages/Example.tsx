@@ -1,7 +1,7 @@
 import { thumb } from '../thumb'
 import { Fragment, useEffect, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { api, download, type CollectionT, type ShowcaseDetail, type SitePlan, type Vocab } from '../api'
+import { api, type CollectionT, type ShowcaseDetail, type SitePlan, type Vocab } from '../api'
 import { useAuth } from '../auth'
 import AskAI from '../components/AskAI'
 import Credit from '../components/Credit'
@@ -47,7 +47,9 @@ function ActionBar({ a }: { a: ShowcaseDetail }) {
           <button onClick={newCol}>+ Новая коллекция…</button>
         </div>}
       </div>
-      <button className="btn ghost" style={{ height: 40 }} onClick={async () => { toast('Готовлю PDF…'); download(await api.objectPdf(a.slug), `archvision-${a.slug}.pdf`) }}>PDF-отчёт</button>
+      {/* Обычная ссылка, а не fetch + blob: телефонные браузеры молча блокируют скачивание, запущенное после await (КТ4, 4 из 5 тестировщиков) */}
+      <a className="btn ghost" style={{ height: 40 }} href={`/api/catalog/${a.slug}/report.pdf`} target="_blank" rel="noopener"
+        download={`archvision-${a.slug}.pdf`} onClick={() => toast('Открываю PDF…')}>PDF-отчёт</a>
       <button className="btn ghost" style={{ height: 40 }} onClick={() => (user ? setSuggest(true) : nav('/login'))}>Предложить правку</button>
       {a.can_edit && <Link className="btn" style={{ height: 40 }} to={`/admin/objects/${a.id}`}>Редактировать</Link>}
       <SuggestModal open={suggest} onClose={() => setSuggest(false)} slug={a.slug} />
@@ -183,6 +185,7 @@ export default function Example() {
           <ActionBar a={a} />
         </div>
       </section>
+      {!ask && <button className="ask-fab" onClick={() => setAsk(true)}>✦ Спросить ИИ</button>}
       {ask && <AskAI slug={a.slug} name={a.name_ru} onClose={() => setAsk(false)} />}
 
       <nav className="obj-nav"><div className="wrap">

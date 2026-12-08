@@ -18,9 +18,14 @@ export default function Login() {
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
+    // свои проверки вместо всплывающих подсказок браузера: на телефоне их почти не видно (КТ4)
+    const email = form.email.trim()
+    if (mode === 'register' && !form.name.trim()) { setError('Введите имя'); return }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { setError('Проверьте email: нужен адрес вида name@mail.ru'); return }
+    if (form.password.length < 8) { setError(`Пароль слишком короткий: нужно не меньше 8 символов (сейчас ${form.password.length})`); return }
     setError(''); setBusy(true)
     try {
-      const r = mode === 'login' ? await api.login({ email: form.email, password: form.password }) : await api.register(form)
+      const r = mode === 'login' ? await api.login({ email, password: form.password }) : await api.register({ ...form, email })
       signIn(r.token, r.user)
     } catch (err) { setError((err as Error).message) } finally { setBusy(false) }
   }
@@ -32,7 +37,7 @@ export default function Login() {
         {photo?.photo && <><img src={thumb(photo.photo.url, 1280)} alt={photo.name_ru} />
           <figcaption className="cap"><div><b>{photo.name_ru}</b></div><Credit p={photo.photo} light /></figcaption></>}
       </figure>
-      <form className="auth-card" onSubmit={submit}>
+      <form className="auth-card" onSubmit={submit} noValidate>
         <span className="eyebrow">ArchVision AI · кабинет</span>
         <h1>{mode === 'login' ? 'Вход' : 'Регистрация'}</h1>
         <div className="role-switch" style={{ marginBottom: 24 }}>
@@ -41,9 +46,10 @@ export default function Login() {
         </div>
         <div className="form">
           {mode === 'register' && <label>Имя<input required value={form.name} onChange={set('name')} autoComplete="name" /></label>}
-          <label>Email<input required type="email" value={form.email} onChange={set('email')} autoComplete="email" /></label>
+          <label>Email<input required type="email" inputMode="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} value={form.email} onChange={set('email')} autoComplete="email" /></label>
           <label>Пароль<input required type="password" minLength={8} value={form.password} onChange={set('password')}
-            autoComplete={mode === 'login' ? 'current-password' : 'new-password'} /></label>
+            autoComplete={mode === 'login' ? 'current-password' : 'new-password'} />
+            {mode === 'register' && <span className="field-hint">Не меньше 8 символов</span>}</label>
           {mode === 'register' && (
             <label>Роль
               <select value={form.role} onChange={set('role')}>
@@ -53,7 +59,8 @@ export default function Login() {
             </label>)}
           {error && <div className="form-error">{error}</div>}
           <button className="btn" disabled={busy} type="submit" style={{ justifyContent: 'space-between' }}>
-            {mode === 'login' ? 'Войти' : 'Создать аккаунт'} <span>→</span></button>
+            {busy ? (mode === 'login' ? 'Вхожу…' : 'Создаю аккаунт…') : mode === 'login' ? 'Войти' : 'Создать аккаунт'} <span>→</span></button>
+          {busy && <span className="field-hint">Если сайт долго не открывали, сервер просыпается до минуты.</span>}
         </div>
       </form>
     </div>

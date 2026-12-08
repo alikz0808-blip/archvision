@@ -1,6 +1,6 @@
 import { thumb } from '../thumb'
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { api, type ShowcaseItem } from '../api'
 import Credit from '../components/Credit'
 import { CompareButton } from '../components/kit'
@@ -61,6 +61,8 @@ export function ObjectCards({ items }: { items: ShowcaseItem[] }) {
 
 export default function Landing() {
   const [items, setItems] = useState<ShowcaseItem[]>([])
+  const [q, setQ] = useState('')
+  const nav = useNavigate()
   useEffect(() => { api.showcase().then(setItems).catch(() => {}) }, [])
   const hero = items.find(i => i.slug === 'sagrada-familia' && i.photo) ?? items.find(i => i.photo)
 
@@ -77,6 +79,12 @@ export default function Landing() {
               <Link className="btn ghost" to="/atlas">Атлас Алматы</Link>
               <Link className="btn ghost" to="/examples">Смотреть разборы</Link>
             </div>
+            {/* поиск сразу на главной: тестировщики КТ4 долго искали нужное здание */}
+            <form className="hero-search" role="search" onSubmit={e => { e.preventDefault(); const v = q.trim(); nav(v ? `/examples?q=${encodeURIComponent(v)}` : '/examples') }}>
+              <input value={q} onChange={e => setQ(e.target.value)} placeholder="Найти здание: Вознесенский собор, Байтерек…" aria-label="Найти здание в каталоге" />
+              <button className="btn" type="submit">Найти</button>
+            </form>
+            <p className="sub hero-hint">✦ На странице любого здания есть кнопка «Спросить ИИ»: задайте вопрос об архитекторе, материалах или сейсмике.</p>
           </div>
           <div className="hero-meta">
             <div><b>{items.length || 8}</b><span className="label">разобранных объектов</span></div>

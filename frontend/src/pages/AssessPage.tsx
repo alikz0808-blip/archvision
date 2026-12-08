@@ -120,9 +120,11 @@ export default function AssessPage() {
     e.preventDefault()
     if (!q.trim()) return
     try {
-      const r = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=ru&q=${encodeURIComponent(q)}`)
+      // без города Nominatim ищет по всему миру: «Абая 10» находил не Алматы (КТ4). Ищем в Казахстане, по умолчанию — в Алматы
+      const query = /алмат|almat|астан|astan|шымкент|караганд|г\.|город|қала/i.test(q) ? q : `${q}, Алматы`
+      const r = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=ru&countrycodes=kz&q=${encodeURIComponent(query)}`)
       const j = await r.json()
-      if (!j[0]) { toast('Адрес не найден'); return }
+      if (!j[0]) { toast('Адрес не найден. Попробуйте «улица, дом» — например «Абая 10» — или просто нажмите на здание на карте'); return }
       mapApi.current?.flyTo(Number(j[0].lat), Number(j[0].lon))
       pick(Number(j[0].lat), Number(j[0].lon))
     } catch { toast('Поиск адреса недоступен') }
@@ -135,7 +137,7 @@ export default function AssessPage() {
         <div className="toolbar">
           <div><span className="eyebrow">Оценка здания</span><h2 style={{ fontSize: 32, marginTop: 6 }}>Нажмите на любое здание на карте</h2></div>
           <form className="form" onSubmit={search} style={{ display: 'flex', gap: 8 }}>
-            <input value={q} onChange={e => setQ(e.target.value)} placeholder="Адрес: Алматы, Абая 10" style={{ width: 320 }} />
+            <input value={q} onChange={e => setQ(e.target.value)} placeholder="Адрес: Абая 10 или ул. Жандосова 55" style={{ width: 320 }} />
             <button className="btn" type="submit" style={{ height: 44 }}>Найти</button>
           </form>
         </div>
@@ -162,6 +164,9 @@ export default function AssessPage() {
                     <b style={{ fontFamily: 'var(--head)', fontSize: 26, color: TIER_COLOR[r.tier] }}>{r.tier_label}</b>
                     <div className="sub">Уязвимость EMS-98: <b>{r.vulnerability_class ?? '—'}</b> · достоверность {r.confidence.toFixed(2)}</div></div>
                 </div>
+                {/* пояснение шкалы: в КТ4 смысл оценки поняли не все */}
+                <p className="sub score-help">Число в круге — индекс риска от 0 до 100: чем больше, тем раньше здание стоит показать инженеру.
+                  0–22 — низкий, 23–44 — умеренный, 45–67 — повышенный, 68–100 — высокий. Достоверность (0–1) — насколько уверены данные: OSM, модель, ваши уточнения.</p>
               </div>
               <div className="panel">
                 <h3>Критерии</h3>

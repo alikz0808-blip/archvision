@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { api, type Building, type Claim, type Diff, type RunFull } from '../api'
+import { api, download, type Building, type Claim, type Diff, type RunFull } from '../api'
 import { useAuth } from '../auth'
 import { AuthedImage, ConfBar, Icon, Ring, StatusChip, TIER_COLOR, fmtDate } from '../components/ui'
 
@@ -58,12 +58,14 @@ export default function Studio() {
 
   const downloadPdf = async () => {
     if (!run) return
+    // окно открываем сразу, в момент нажатия: после await телефонный браузер считает его всплывающим и блокирует
+    const w = window.open('', '_blank')
     try {
       const blob = await api.report(run.id)
       const url = URL.createObjectURL(blob)
-      window.open(url, '_blank')
+      if (w) w.location.href = url; else download(blob, `archvision-${b.id}-v${run.version}.pdf`)
       setTimeout(() => URL.revokeObjectURL(url), 60_000)
-    } catch (e) { flash((e as Error).message) }
+    } catch (e) { w?.close(); flash((e as Error).message) }
   }
   const toggleFav = async () => { await api.favorite(b.id, !b.favorite); setB({ ...b, favorite: !b.favorite }) }
   const rerun = async () => {

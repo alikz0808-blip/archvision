@@ -697,3 +697,17 @@ table.claims tr.clickable:hover td { background: var(--accent-soft); }
 .hero-photo .cap a { pointer-events: auto; }
 .hero-photo img { transition: transform .6s var(--ease); }
 @media (hover: hover) and (pointer: fine) { .hero-photo:hover img { transform: scale(1.02); } }
+
+/* ---- КТ4: исправления по итогам тестирования ---- */
+.field-hint { display: block; margin-top: 6px; font: 400 13px var(--sans); color: var(--muted); }
+.hero-search { display: flex; gap: 8px; margin-top: 20px; max-width: 560px; }
+.hero-search input { flex: 1; min-width: 0; height: 48px; padding: 0 16px; border: 1px solid var(--ink); background: #fff; font: 400 16px var(--sans); }
+.hero-search .btn { height: 48px; }
+.hero-hint { margin-top: 12px; max-width: 560px; }
+.quick-note { display: block; padding: 10px 14px 4px; font: 400 12px var(--sans); color: var(--muted); border-top: 1px solid var(--line, #d8d4cc); }
+.score-help { margin: 12px 0 0; font-size: 13px; }
+.ask-fab { position: fixed; left: 16px; bottom: 20px; z-index: 1200; height: 44px; padding: 0 18px; border: 0; background: var(--accent, #2a35e0); color: #fff;
+  font: 600 14px var(--sans); cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,.18); border-radius: 999px; }
+.ask-fab:active { transform: translateY(1px); }
+/* плавающие кнопки не должны закрывать последнюю кнопку страницы (форма регистрации на телефоне) */
+@media (max-width: 640px) { body { padding-bottom: 84px; } }

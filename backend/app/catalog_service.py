@@ -386,6 +386,36 @@ def seed_catalog(db: Session) -> int:
     return len(rows)
 
 
+# Редакционные исправления данных, найденные после первичного заполнения базы.
+# seed_catalog наполняет только пустую базу, поэтому исправления применяются отдельно и повторно ничего не меняют.
+DATA_FIXES = [
+    {   # КТ4: тестировщик спросил ИИ «кто архитектор Байтерека?» и получил «Норман Фостер».
+        # Ошибка пришла из Wikidata (Q804210, P84). По ru.wikipedia и книге «В сердце Евразии» (2005, с. 156–161)
+        # проект делала группа Союза архитекторов Казахстана под руководством А. Рустембекова.
+        "slug": "bayterek", "wrong": "Норман Фостер",
+        "architects": ["Акмурза Рустембеков", "Суйерхан Базарбаев", "Жумабек Айтбалаев"],
+        "note": "Архитекторы — по русской Википедии: группа Союза архитекторов Казахстана под руководством Акмурзы Рустембекова. "
+                "В Wikidata Норман Фостер указан ошибочно — его в Астане проекты «Хан Шатыр» и Дворец мира и согласия.",
+    },
+]
+
+
+def apply_data_fixes(db: Session) -> int:
+    n = 0
+    for fx in DATA_FIXES:
+        o = db.scalar(select(CatalogObject).where(CatalogObject.slug == fx["slug"]))
+        if not o or not any(a.name == fx["wrong"] for a in o.architects):
+            continue
+        o.architects = [get_or_create(db, Architect, name) for name in fx["architects"]]
+        o.field_sources = {**(o.field_sources or {}), "architects": "editor"}
+        if fx["note"] not in (o.notes or []):
+            o.notes = [*(o.notes or []), fx["note"]]
+        n += 1
+    if n:
+        db.commit()
+    return n
+
+
 def export_object(db: Session, o: CatalogObject) -> dict:
     def ph(p):
         return {k: getattr(p, k) for k in ("file", "url", "page", "author", "license", "license_url", "w", "h")}

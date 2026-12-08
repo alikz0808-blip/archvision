@@ -183,6 +183,18 @@ export class ApiError extends Error {
   constructor(public status: number, message: string) { super(message) }
 }
 
+/** Сообщения валидации сервера (pydantic) приходят по-английски — переводим частые. */
+function ruMsg(m: string) {
+  m = m.replace(/^Value error, /, '')
+  let r = m.match(/at least (\d+) characters?/)
+  if (r) return `Слишком коротко: нужно не меньше ${r[1]} символов`
+  r = m.match(/at most (\d+) characters?/)
+  if (r) return `Слишком длинно: не больше ${r[1]} символов`
+  if (/Field required/.test(m)) return 'Заполните обязательное поле'
+  if (/Input should be/.test(m)) return 'Выберите значение из списка'
+  return m
+}
+
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers)
   const t = token.get()
@@ -194,7 +206,7 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
     let msg = `Ошибка ${res.status}`
     try {
       const body = await res.json()
-      msg = typeof body.detail === 'string' ? body.detail : Array.isArray(body.detail) ? body.detail.map((d: { msg: string }) => d.msg.replace(/^Value error, /, '')).join('; ') : msg
+      msg = typeof body.detail === 'string' ? body.detail : Array.isArray(body.detail) ? body.detail.map((d: { msg: string }) => ruMsg(d.msg)).join('; ') : msg
     } catch { /* ответ не JSON */ }
     throw new ApiError(res.status, msg)
   }

@@ -192,3 +192,22 @@ def test_active_learning_and_learning_curve(client):
     lc = client.get("/api/ml/learning-curve").json()
     pts = lc["points"]
     assert pts and pts[-1]["n"] == lc["total"] and all(0 <= p["logreg"] <= 1 for p in pts)
+
+
+def test_data_fix_replaces_wrong_architect(client):
+    """КТ4: в Wikidata архитектором Байтерека записан Норман Фостер — исправление снимает ошибку и в заполненной базе."""
+    from app.catalog_models import Architect, CatalogObject
+    from app.catalog_service import apply_data_fixes, get_or_create
+    from app.db import SessionLocal
+    from sqlalchemy import select
+    with SessionLocal() as db:
+        o = db.scalar(select(CatalogObject).where(CatalogObject.slug == "bayterek"))
+        o.architects = [get_or_create(db, Architect, "Норман Фостер")]  # как было в базе до исправления
+        db.commit()
+        assert apply_data_fixes(db) == 1
+        assert apply_data_fixes(db) == 0  # повторный запуск ничего не меняет
+        db.refresh(o)
+        assert [a.name for a in o.architects][0] == "Акмурза Рустембеков"
+        assert "Норман Фостер" not in [a.name for a in o.architects]
+    names = [a["name"] for a in client.get("/api/catalog/bayterek").json()["architects"]]
+    assert "Норман Фостер" not in names and "Акмурза Рустембеков" in names

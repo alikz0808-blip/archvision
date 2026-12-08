@@ -470,8 +470,9 @@
   "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%91%D0%B0%D0%B9%D1%82%D0%B5%D1%80%D0%B5%D0%BA_(%D0%BC%D0%BE%D0%BD%D1%83%D0%BC%D0%B5%D0%BD%D1%82)",
   "extract_ru": "«Байтере́к» — монумент и смотровая башня в столице Казахстана — Астане. Монумент был построен как символ переноса столицы Казахстана в 1997 году. Входит в список памятников истории и культуры местного значения Астаны.",
   "architects": [
-   "Норман Фостер",
-   "Акмурза Рустембеков"
+   "Акмурза Рустембеков",
+   "Суйерхан Базарбаев",
+   "Жумабек Айтбалаев"
   ],
   "styles": [],
   "materials": [],
@@ -500,7 +501,7 @@
    "heritage": "wikidata",
    "height_m": "wikidata",
    "year": "wikidata",
-   "architects": "wikidata",
+   "architects": "editor",
    "structural_system": "wikidata",
    "styles": "wikidata"
   },

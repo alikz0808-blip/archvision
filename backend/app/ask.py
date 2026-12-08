@@ -117,7 +117,10 @@ def local_answer(a: dict, question: str) -> str:
     for t in _topics(question)[:3]:
         if t == "architect":
             arch = [x["name"] for x in a.get("architects") or []]
-            out.append(f"Архитектор: {', '.join(arch)} (по Wikidata)." if arch else "Архитектор в данных не указан.")
+            src = next((c["evidence"][0].get("source_title") for c in a.get("claims") or []
+                        if c.get("attribute") == "architect" and c.get("evidence")), None) or "Wikidata"
+            src = "редакционной справке GASA Vision" if "едакцион" in src else src
+            out.append(f"Архитектор: {', '.join(arch)} (по {src})." if arch else "Архитектор в данных не указан.")
         elif t == "year":
             if a.get("year"):
                 c = _claim(a, "year_built")
