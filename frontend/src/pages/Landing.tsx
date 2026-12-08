@@ -71,7 +71,7 @@ export default function Landing() {
       <section className="hero">
         <div className="hero-text">
           <div>
-            <span className="eyebrow">GASA Vision · прототип 2026</span>
+            <span className="eyebrow">GASA Vision · 2026</span>
             <h1>ArchVision <em>AI</em></h1>
             <p className="lead">Анализ архитектурного объекта по фотографии и открытым данным: конструктив, контекст, генплан и предварительный сейсмический скрининг. Каждый вывод — с источником и степенью достоверности.</p>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
