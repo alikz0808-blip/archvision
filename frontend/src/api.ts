@@ -18,7 +18,7 @@ export interface RunBrief {
 }
 export interface Risk {
   tier: string; tier_label: string; vulnerability_class: string | null; confidence: number; status: string
-  hazard: { status?: string; intensity?: number; place?: string; source?: string; distance_km?: number; score?: number; note?: string }
+  hazard: { status?: string; intensity?: number; place?: string; source?: string; distance_km?: number; score?: number; note?: string; v?: number; mean_damage?: number; index?: number }
   missing: string[]; factors: { code: string; severity: number; attribute: string | null; note: string }[]
 }
 export interface RunFull extends RunBrief {
@@ -127,19 +127,19 @@ export interface Assessment {
   id: number; osm_id: string; name: string | null; address: string | null; center: { lat: number; lon: number }
   footprint: [number, number][]; tags: Record<string, string>; area_m2: number; dims: number[]; levels: number | null
   height_m: number | null; year: number | null; criteria: Criterion[]
-  risk: { tier: string; tier_label: string; index: number | null; vulnerability_class: string | null; confidence: number; factors: { code: string; note: string }[]; missing: string[] }
-  ml: { group: string; label: string; probability: number; probabilities: Record<string, number>; knn_group?: string; tree_group?: string; mlp_group?: string } | null
-  similar: { slug: string; similarity: number; group: string }[]; claims: ShowcaseClaim[]; overrides?: Record<string, unknown>
+  risk: { tier: string; tier_label: string; index: number | null; vulnerability_class: string | null; confidence: number; hazard?: { v?: number; mean_damage?: number; intensity?: number }; factors: { code: string; note: string }[]; missing: string[] }
+  ml: { group: string; label: string; probability: number; probabilities: Record<string, number>; knn_group?: string; tree_group?: string; mlp_group?: string; domain_note?: string | null } | null
+  similar: { slug: string; similarity: number; group: string; name_ru?: string }[]; claims: ShowcaseClaim[]; overrides?: Record<string, unknown>
 }
 export interface RecentAssessment { id: number; osm_id: string; name: string | null; address: string | null; lat: number; lon: number; tier: string; risk_index: number | null }
 export interface AtlasBlock { buildings: number; tiers: Record<string, number>; high_share: number; avg_index: number; groups: Record<string, number>
-  residents: number; residents_high: number; with_levels: number; avg_model_conf: number; pounding: number }
+  residents: number; residents_high: number; with_levels: number; levels_ai?: number; avg_model_conf: number; pounding: number }
 export interface AtlasSummary {
   meta: { city: string; built: string; hazard_intensity: number; districts: string[]; source: string; assumptions: { m2_per_person: number; living_share: number; persons_per_house: number } }
   city: AtlasBlock; districts: (AtlasBlock & { name: string })[]
 }
 export interface AtlasCell { lat: number; lon: number; n: number; ix: number; high: number; res: number }
-export interface AtlasBuilding { lat: number; lon: number; t: number; ix: number; lv: number; g: string; gp: number; vc: string; pd: number }
+export interface AtlasBuilding { lat: number; lon: number; t: number; ix: number; lv: number; lf?: number; g: string; gp: number; vc: string; pd: number }
 export interface AlgoRow { key: string; name: string; accuracy: number; macro_f1: number; train_accuracy: number | null; cv_seconds: number; interpretable: string }
 export interface TreeNode {
   n: number; gini: number; counts: Record<string, number>; majority: string
@@ -264,6 +264,8 @@ export const api = {
   // ML
   clusters: (k?: number) => request<ClusterResult>(`/ml/clusters${k ? `?k=${k}` : ''}`),
   activeLearning: () => request<ActiveLearningT>('/ml/active-learning'),
+  mlAnomalies: () => request<AnomaliesT>('/ml/anomalies'),
+  mlRegression: () => request<RegressionT>('/ml/regression'),
   learningCurve: () => request<{ points: CurvePoint[]; total: number }>('/ml/learning-curve'),
   assess: (lat: number, lon: number, overrides?: Record<string, unknown>) => request<Assessment>('/assess', { method: 'POST', body: JSON.stringify({ lat, lon, overrides }) }),
   recentAssessments: () => request<RecentAssessment[]>('/assess/recent'),
@@ -305,4 +307,20 @@ export function download(blob: Blob, name: string) {
   const a = document.createElement('a')
   a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove()
   setTimeout(() => URL.revokeObjectURL(url), 30_000)
+}
+
+export interface AnomalyItem {
+  slug: string; name: string; city: string | null; year: number | null; photo: string | null
+  d2: number; outlier: boolean; score: number
+  why: { label: string; z: number; share: number }[]
+  issues: { code: string; severity: 'error' | 'check'; text: string }[]
+}
+export interface AnomaliesT { n: number; threshold: number; outliers: number; with_issues: number; items: AnomalyItem[]; distribution: number[]; dims: string[] }
+export interface RegMetric { mae: number; median_ae: number; r2: number; within: number }
+export interface RegressionT {
+  target: string; n: number; k_folds: number; knn_k: number
+  metrics: Record<'knn' | 'ridge' | 'baseline', RegMetric>
+  comparison: ({ key: string; name: string } & RegMetric)[]
+  importance: { label: string; weight: number }[]
+  examples: { building: string | null; area: number; truth: number; predicted: number }[]
 }

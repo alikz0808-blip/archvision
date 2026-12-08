@@ -57,9 +57,80 @@ def hazard_evidence(zones: list, lat: float | None, lon: float | None) -> tuple[
         "status": "ok", "intensity": z.intensity, "place": z.place, "source": z.source_code, "distance_km": round(d, 1)}
 
 
-def assess(claims: dict[str, FusedClaim], hazard: dict, min_vuln_conf: float = MIN_VULN_CONF) -> Screening:
+# ---------------- Макросейсмический метод (Lagomarsino & Giovinazzi, 2006) ----------------
+# Индекс уязвимости V (0…1): базовое значение для типа конструкции по EMS-98 плюс поправки ΔV.
+# Средняя степень повреждения при интенсивности I (баллы EMS-98/MSK-64):
+#     μD = 2,5 · [1 + tanh((I + 6,25·V − 13,1) / 2,3)],  0 — без повреждений … 5 — обрушение.
+# Индекс риска на сайте = μD / 5 · 100. Источник: Giovinazzi S., Lagomarsino S. A macroseismic method
+# for the vulnerability assessment of buildings, 13 WCEE, 2004; Bull. Earthquake Eng. 4, 2006.
+V_BASE = {
+    "adobe": 0.90, "masonry_unreinforced": 0.74, "masonry_confined": 0.62, "hybrid_masonry_rc": 0.62,
+    "precast_panel": 0.56, "rc_frame": 0.60, "rc_shell": 0.56, "rc_wall": 0.46, "steel_frame": 0.36,
+    "timber": 0.45,  # дерево лёгкое и гибкое: при равной балльности повреждается меньше кладки и бетона
+}
+CODE_SENSITIVE = PRE_CODE_SENSITIVE | {"rc_wall"}
+# Эпоха норм сейсмостойкого строительства в СССР и Казахстане: СН-8-57, СНиП II-А.12-69, СНиП II-7-81,
+# СНиП РК 2.03-04-2001, СП РК 2.03-30-2017.
+ERA = [(1957, 0.08, "до первых сейсмических норм (СН-8-57)"), (1970, 0.04, "нормы 1957–1969 гг. — слабые требования"),
+       (1982, 0.02, "нормы СНиП II-А.12-69"), (2001, 0.0, "нормы СНиП II-7-81"),
+       (2018, -0.04, "нормы СНиП РК 2.03-04-2001"), (9999, -0.06, "современные нормы СП РК 2.03-30-2017")]
+MU_TIERS = [(1.0, "low"), (2.0, "moderate"), (3.0, "elevated"), (9.0, "high")]
+
+
+def class_of_v(v: float) -> str:
+    """Класс уязвимости EMS-98 по индексу V (границы — середины между центрами классов)."""
+    for lim, c in ((0.82, "A"), (0.66, "B"), (0.50, "C"), (0.34, "D"), (0.18, "E")):
+        if v >= lim:
+            return c
+    return "F"
+
+
+def floor_delta(system: str, floors: float) -> tuple[float, str]:
+    f = floors
+    if system in ("adobe", "masonry_unreinforced", "masonry_confined", "hybrid_masonry_rc"):
+        return (-0.04, "низкая кладка (1–2 эт.)") if f <= 2 else (0.0, "") if f <= 5 else (0.08, f"кладка {f:.0f} эт. — выше обычного")
+    if system == "timber":
+        return (-0.04, "низкое деревянное здание") if f <= 2 else (0.04, f"деревянное здание {f:.0f} эт.")
+    if system == "steel_frame":
+        return (-0.02, "невысокий стальной каркас") if f <= 3 else (0.0, "")
+    return (-0.02, "малоэтажное (1–3 эт.)") if f <= 3 else (0.0, "") if f <= 7 else (0.04, f"{f:.0f} эт.: средняя высота") \
+        if f <= 15 else (0.06, f"{f:.0f} эт.: высотное здание")
+
+
+def macroseismic(system: str, intensity: float | None, year: float | None = None, floors: float | None = None,
+                 irregular: bool = False, soft_storey: bool = False, pounding: bool = False) -> dict:
+    """V, класс EMS-98, μD, индекс 0–100 и уровень риска. Факторы — с поправкой ΔV (severity = ΔV×100)."""
+    v = V_BASE[system]
+    factors = []
+    def add(code, dv, attr, note):
+        if dv:
+            factors.append({"code": code, "severity": round(dv * 100), "attribute": attr, "note": note})
+    if year:
+        dv, txt = next((d, t) for lim, d, t in ERA if year < lim)
+        if system not in CODE_SENSITIVE:  # дерево и сталь меньше зависят от эпохи норм
+            dv = round(dv / 2, 3)
+        add("pre_code_era" if dv > 0 else "code_era", dv, "year_built", f"{int(year)} г.: {txt}")
+    if floors:
+        dv, txt = floor_delta(system, float(floors))
+        add("tall_masonry" if dv > 0 and "кладка" in txt else "height", dv, "floors", txt)
+    if irregular:
+        add("plan_irregularity", 0.04, "plan_shape", "Нерегулярная форма плана: возможное кручение при колебаниях")
+    if soft_storey:
+        add("soft_storey", 0.04, "soft_storey", "Гибкий первый этаж: концентрация деформаций в нижнем ярусе")
+    if pounding:
+        add("pounding", 0.04, None, "Примыкает к соседнему зданию другой высоты: риск соударения корпусов")
+    v = min(1.0, max(0.0, v + sum(f["severity"] for f in factors) / 100))
+    out = {"v": round(v, 3), "vulnerability_class": class_of_v(v), "factors": factors}
+    if intensity is None:
+        return {**out, "mean_damage": None, "index": None, "tier": "insufficient_data"}
+    mu = 2.5 * (1 + math.tanh((float(intensity) + 6.25 * v - 13.1) / 2.3))
+    return {**out, "mean_damage": round(mu, 2), "index": round(mu / 5 * 100),
+            "tier": next(t for lim, t in MU_TIERS if mu < lim)}
+
+
+def assess(claims: dict[str, FusedClaim], hazard: dict, min_vuln_conf: float = MIN_VULN_CONF,
+           pounding: bool = False) -> Screening:
     missing: list[str] = []
-    factors: list[dict] = []
     intensity_claim = claims.get("seismic_intensity")
     no_hazard = hazard.get("status") != "ok" or not intensity_claim
     if no_hazard:
@@ -71,37 +142,35 @@ def assess(claims: dict[str, FusedClaim], hazard: dict, min_vuln_conf: float = M
         return Screening(hazard=hazard, vulnerability_class=None, tier="insufficient_data",
                          confidence=0.0, missing=missing)
 
-    vclass = EMS98_BASE[ss.value]
-    year = claims.get("year_built")
-    if (year and year.confidence >= 0.4 and float(year.value) < 1957 and ss.value in PRE_CODE_SENSITIVE):
-        # до первых союзных норм сейсмостойкого строительства (СН-8-57) — на класс уязвимее;
-        # для дерева и стали правило не применяем: их поведение определяется не эпохой норм, а гибкостью
-        vclass = CLASSES[max(0, CLASSES.index(vclass) - 1)]
-        factors.append({"code": "pre_code_era", "severity": 1, "attribute": "year_built",
-                        "note": f"Постройка до 1957 г. ({year.value}): до появления сейсмических норм"})
-
+    def val(attr, min_conf=0.4):
+        c = claims.get(attr)
+        if c and c.confidence >= min_conf:
+            try:
+                return float(c.value)
+            except (TypeError, ValueError):
+                return c.value
+        return None
+    year, floors = val("year_built"), val("floors")
+    if floors is None and isinstance(val("height_m"), float):
+        floors = max(1.0, round(val("height_m") / 3.2))
+    if year is None:
+        missing.append("Год постройки неизвестен: поправка на эпоху норм не учтена")
+    if floors is None:
+        missing.append("Этажность неизвестна: поправка на высоту не учтена")
     plan = claims.get("plan_shape")
-    if plan and plan.value in ("L", "T", "U", "irregular") and plan.confidence >= 0.4:
-        factors.append({"code": "plan_irregularity", "severity": 1, "attribute": "plan_shape",
-                        "note": "Нерегулярная форма плана: возможное кручение при колебаниях"})
     soft = claims.get("soft_storey")
-    if soft and soft.value == "yes" and soft.confidence >= 0.4:
-        factors.append({"code": "soft_storey", "severity": 1, "attribute": "soft_storey",
-                        "note": "Гибкий первый этаж: концентрация деформаций в нижнем ярусе"})
-    floors = claims.get("floors")
-    if floors and ss.value in ("masonry_unreinforced", "adobe") and float(floors.value) > 4:
-        factors.append({"code": "tall_masonry", "severity": 1, "attribute": "floors",
-                        "note": f"Кладка высотой {floors.value} эт. — выше типичного диапазона для зоны"})
-
+    m = macroseismic(ss.value, None if no_hazard else float(intensity_claim.value),
+                     year if isinstance(year, float) else None, floors if isinstance(floors, float) else None,
+                     irregular=bool(plan and plan.value in ("L", "T", "U", "irregular") and plan.confidence >= 0.4),
+                     soft_storey=bool(soft and soft.value == "yes" and soft.confidence >= 0.4), pounding=pounding)
+    factors = m["factors"]
     if no_hazard:
-        # класс уязвимости и факторы известны, но без опасности площадки класс риска не выводится
-        conf = round(ss.confidence, 3)
-        return Screening(hazard=hazard, vulnerability_class=vclass, tier="insufficient_data",
-                         confidence=conf, factors=factors, missing=missing)
-    h = int(intensity_claim.value)
-    score = (h - 5) + VULN_INDEX[vclass] + sum(f["severity"] for f in factors)
-    tier = "low" if score <= 2 else "moderate" if score <= 4 else "elevated" if score <= 6 else "high"
-    used = [intensity_claim.confidence, ss.confidence] + [claims[f["attribute"]].confidence for f in factors if f["attribute"] in claims]
+        # класс уязвимости и факторы известны, но без опасности площадки уровень риска не выводится
+        return Screening(hazard={**hazard, "v": m["v"]}, vulnerability_class=m["vulnerability_class"],
+                         tier="insufficient_data", confidence=round(ss.confidence, 3), factors=factors, missing=missing)
+    used = [intensity_claim.confidence, ss.confidence] + [claims[f["attribute"]].confidence for f in factors
+                                                           if f["attribute"] in claims]
     conf = round(math.prod(used) ** (1 / len(used)), 3)  # геометрическое среднее входов
-    return Screening(hazard={**hazard, "score": score}, vulnerability_class=vclass, tier=tier,
-                     confidence=conf, factors=factors)
+    return Screening(hazard={**hazard, "v": m["v"], "mean_damage": m["mean_damage"], "index": m["index"]},
+                     vulnerability_class=m["vulnerability_class"], tier=m["tier"], confidence=conf,
+                     factors=factors, missing=missing)

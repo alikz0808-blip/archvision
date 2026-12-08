@@ -272,7 +272,7 @@ function SeismicTab({ run }: { run: RunFull }) {
       </div>
       {(r.factors.length > 0 || r.missing.length > 0) && (
         <div className="glass card"><h3>Факторы и пробелы</h3>
-          {r.factors.map(f => <div key={f.code} className="factor"><span className="sev" style={{ background: '#c47a45' }}>+{f.severity}</span><span>{f.note}</span><span className="chip src">{f.attribute}</span></div>)}
+          {r.factors.map(f => <div key={f.code} className="factor"><span className="sev" style={{ background: f.severity > 0 ? 'var(--accent)' : 'var(--ok)' }} title="Поправка к индексу уязвимости V">{f.severity > 0 ? '+' : '−'}{Math.abs(f.severity / 100).toFixed(2)}</span><span>{f.note}</span><span className="chip src">{f.attribute}</span></div>)}
           {r.missing.map(m => <div key={m} className="factor"><span className="sev" style={{ background: '#9b9187' }}>?</span><span>{m}</span><span /></div>)}
         </div>)}
     </div>

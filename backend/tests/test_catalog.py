@@ -91,7 +91,7 @@ def test_admin_crud_draft_publish_audit(client, admin):
     pub = client.get(f"/api/catalog/{slug}").json()
     assert pub["floors"] == 18 and pub["photos"][0]["author"] == "Тест"
     # сейсмозона: Алматы 9 баллов → полный скрининг
-    assert pub["risk"]["hazard"]["intensity"] == 9 and pub["risk"]["vulnerability_class"] == "C"
+    assert pub["risk"]["hazard"]["intensity"] == 9 and pub["risk"]["vulnerability_class"] in "BC"  # 1980 г., 18 эт.: ж/б каркас на границе B/C
     actions = [x["action"] for x in client.get("/api/admin/audit", headers=admin).json()]
     assert {"create", "update", "add_photo", "publish"} <= set(actions)
     assert client.delete(f"/api/admin/objects/{oid}", headers=admin).status_code == 204
@@ -128,12 +128,14 @@ def test_collections(client):
 
 
 def test_zones_and_users_admin(client, admin):
-    z = client.post("/api/admin/zones", headers=admin, json={"place": "Стамбул (тест)", "lat": 41.01, "lon": 28.98,
+    # Шартр не входит в демо-зоны: без зоны риска нет, с тестовой зоной — появляется
+    assert client.get("/api/catalog/notre-dame-de-chartres").json()["risk"]["tier"] == "insufficient_data"
+    z = client.post("/api/admin/zones", headers=admin, json={"place": "Шартр (тест)", "lat": 48.45, "lon": 1.49,
                                                               "radius_km": 30, "intensity": 9, "source_code": "editor"}).json()
-    a = client.get("/api/catalog/hagia-sophia").json()
+    a = client.get("/api/catalog/notre-dame-de-chartres").json()
     assert a["risk"]["hazard"]["intensity"] == 9 and a["risk"]["tier"] != "insufficient_data"
     client.delete(f"/api/admin/zones/{z['id']}", headers=admin)
-    assert client.get("/api/catalog/hagia-sophia").json()["risk"]["tier"] == "insufficient_data"
+    assert client.get("/api/catalog/notre-dame-de-chartres").json()["risk"]["tier"] == "insufficient_data"
     users = client.get("/api/admin/users", headers=admin).json()
     uid = next(u["id"] for u in users if u["email"] == "plain-student@example.com")
     assert client.put(f"/api/admin/users/{uid}/role", headers=admin, json={"role": "editor"}).status_code == 200
@@ -211,3 +213,8 @@ def test_data_fix_replaces_wrong_architect(client):
         assert "Норман Фостер" not in [a.name for a in o.architects]
     names = [a["name"] for a in client.get("/api/catalog/bayterek").json()["architects"]]
     assert "Норман Фостер" not in names and "Акмурза Рустембеков" in names
+
+
+def test_petronas_height_fix(client):
+    o = client.get("/api/catalog/petronas-towers").json()
+    assert 400 < o["height_m"] < 460

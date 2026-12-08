@@ -52,3 +52,14 @@ def test_overall_confidence_counts_missing_attributes_as_zero():
     claims = fuse_all([e("location", "43.2, 76.9", "exif", 1.0)], R)
     oc = overall_confidence(claims)
     assert 0 < oc < 0.25  # есть только геопривязка (вес 0.2)
+
+
+def test_weak_agreeing_source_does_not_lower_confidence():
+    """Найдено при пополнении каталога: редакция и модель согласны, а достоверность падала ниже 0,5."""
+    from app.fusion import EvidenceIn, fuse_all
+    from app.vocab import SOURCE_DEFAULTS
+    R = {k: r for k, (_, r) in SOURCE_DEFAULTS.items()}
+    one = fuse_all([EvidenceIn(attribute="structural_system", value="rc_frame", source_kind="curated", module="E", module_confidence=1)], R)
+    two = fuse_all([EvidenceIn(attribute="structural_system", value="rc_frame", source_kind="curated", module="E", module_confidence=1),
+                    EvidenceIn(attribute="structural_system", value="rc_frame", source_kind="ml_model", module="ML", module_confidence=0.4)], R)
+    assert two["structural_system"].confidence >= one["structural_system"].confidence

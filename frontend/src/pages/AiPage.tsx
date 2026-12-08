@@ -4,7 +4,9 @@ import { api, can, type MLPrediction, type MLStatus, type Similar } from '../api
 import { useAuth } from '../auth'
 import { GROUP_COLOR, GROUP_LABEL, HBars, useToast } from '../components/kit'
 import ActiveLearning from '../components/ActiveLearning'
+import Anomalies from '../components/Anomalies'
 import ClusterMap from '../components/ClusterMap'
+import FloorsRegression from '../components/FloorsRegression'
 import { ALGO_SHORT, AlgoComparison, DecisionTree } from '../components/ModelCompare'
 import { fmtDate } from '../components/ui'
 
@@ -96,6 +98,17 @@ function Playground() {
   )
 }
 
+const AI_TASKS = [
+  { kind: 'классификация', title: 'Тип несущей конструкции', href: '#ai-classify', text: 'Кладка, бетон, сталь или дерево — по году, высоте, материалам и типу здания. Четыре алгоритма, лучший — 72–75%.' },
+  { kind: 'регрессия', title: 'Этажность здания', href: '#ai-floors', text: 'Если в OSM нет этажности, kNN оценивает её по похожим зданиям квартала. Ошибка в среднем меньше этажа.' },
+  { kind: 'без учителя', title: 'Группы похожих зданий', href: '#ai-clusters', text: 'k-средних и PCA сами находят группы, не зная правильных ответов.' },
+  { kind: 'аномалии', title: 'Ошибки в данных', href: '#ai-anomalies', text: 'Расстояние Махаланобиса и проверки согласованности находят подозрительные записи каталога.' },
+  { kind: 'активное обучение', title: 'Где нужен человек', href: '#ai-active', text: 'Модель показывает, где сомневается и где спорит с разметкой; редактор уточняет — модель переобучается.' },
+  { kind: 'компьютерное зрение', title: 'Материал по фото', href: '/assess', text: 'На странице оценки нейросеть CLIP прямо в браузере определяет материал фасада по фотографии.' },
+  { kind: 'оценка риска', title: 'Индекс уязвимости', href: '/assess', text: 'Макросейсмический метод: класс EMS-98, поправки на эпоху норм, этажность и форму плана → ожидаемый ущерб.' },
+  { kind: 'языковая модель', title: 'Вопросы о зданиях', href: '', text: 'Кнопка «Спросить ИИ»: ответы по данным каталога со ссылками на источники.' },
+]
+
 export default function AiPage() {
   const { user } = useAuth()
   const [st, setSt] = useState<MLStatus | null>(null)
@@ -117,6 +130,21 @@ export default function AiPage() {
         <div className="wrap">
           <div className="sec-head">
             <span className="num">ИИ / 01</span>
+            <h2>Какие задачи решает ИИ</h2>
+            <p>В ArchVision не одна модель, а несколько — под разные задачи. Почти всё написано с нуля, без готовых ML-библиотек, и проверено кросс-валидацией.</p>
+          </div>
+          <div className="ai-tasks">
+            {AI_TASKS.map(t => { const body = <><span className="label">{t.kind}</span><h4>{t.title}</h4><p>{t.text}</p></>
+              return t.href.startsWith('/') ? <Link key={t.title} className="step" to={t.href}>{body}</Link>
+                : t.href ? <a key={t.title} className="step" href={t.href}>{body}</a> : <div key={t.title} className="step">{body}</div> })}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="ai-classify">
+        <div className="wrap">
+          <div className="sec-head">
+            <span className="num">ИИ / 02</span>
             <h2>Своя обучаемая модель</h2>
             <p>ArchVision учится на собственной базе: по году, высоте, материалам, типу здания и широте предсказывает, из чего сделана несущая конструкция — кладка, бетон, сталь или дерево. Модель написана с нуля, без готовых ML-библиотек.</p>
           </div>
@@ -138,7 +166,7 @@ w ← w − η · ∂L/∂w                       — шаг градиентн�
 
       {met && a && <section className="section">
         <div className="wrap">
-          <div className="sec-head"><span className="num">ИИ / 02</span><h2>Насколько хорошо работает</h2>
+          <div className="sec-head"><span className="num">ИИ / 03</span><h2>Насколько хорошо работает</h2>
             <p>Обучено {fmtDate(a.trained_at)} на {a.n_samples} объектах за {met.train_seconds} с. Сравниваем с базовой линией «всегда самый частый класс» — модель имеет смысл, только если она её обгоняет.</p></div>
           <div className="kpis">
             <div className="kpi"><b>{(met.logreg.accuracy * 100).toFixed(0)}%</b><span className="label">точность · логистическая регрессия</span></div>
@@ -164,7 +192,7 @@ w ← w − η · ∂L/∂w                       — шаг градиентн�
 
       {met?.comparison && <section className="section">
         <div className="wrap">
-          <div className="sec-head"><span className="num">ИИ / 03</span><h2>Сравнение алгоритмов</h2>
+          <div className="sec-head"><span className="num">ИИ / 04</span><h2>Сравнение алгоритмов</h2>
             <p>Четыре алгоритма обучены на одних и тех же данных и проверены одной и той же кросс-валидацией. Основным в каталоге остаётся логистическая регрессия: она почти так же точна и при этом объясняет свой ответ.</p></div>
           <AlgoComparison met={met} />
           {met.tree_structure && <div className="panel" style={{ marginTop: 24 }}>
@@ -177,22 +205,38 @@ w ← w − η · ∂L/∂w                       — шаг градиентн�
               <p className="sub">Вход — {st?.features.length ?? 19} признаков, скрытый слой из {met.mlp_hidden} нейронов с активацией tanh, выход — softmax по {met.classes.length} классам. Обучение — обратное распространение ошибки, 1500 эпох.</p>
               <LossCurve data={met.mlp_loss_history} /></div>
             <div className="panel"><h3>Что из этого следует</h3>
-              <p className="sub">Нейросеть и kNN достигают 100% на обучающих данных, но на новых зданиях их точность ниже — это и есть переобучение. На 52 объектах сложная модель почти не выигрывает у простой: для маленьких данных важнее качество признаков, чем сложность алгоритма.</p></div>
+              <p className="sub">Нейросеть и kNN достигают 100% на обучающих данных, но на новых зданиях их точность ниже — это и есть переобучение. На 68 объектах сложная модель почти не выигрывает у простой: для маленьких данных важнее качество признаков, чем сложность алгоритма.</p></div>
           </div>}
         </div>
       </section>}
 
-      <section className="section">
+      <section className="section" id="ai-clusters">
         <div className="wrap">
-          <div className="sec-head"><span className="num">ИИ / 04</span><h2>Обучение без учителя</h2>
+          <div className="sec-head"><span className="num">ИИ / 05</span><h2>Обучение без учителя</h2>
             <p>Здесь модель не знает правильных ответов. Метод k-средних сам делит здания на группы по сходству признаков, а метод главных компонент (PCA) сжимает 15 признаков до двух осей, чтобы их можно было нарисовать. Потом сравниваем найденные группы с настоящими типами конструкций.</p></div>
           <ClusterMap />
         </div>
       </section>
 
-      {a && <section className="section">
+      <section className="section" id="ai-floors">
         <div className="wrap">
-          <div className="sec-head"><span className="num">ИИ / 05</span><h2>Активное обучение</h2>
+          <div className="sec-head"><span className="num">ИИ / 06</span><h2>Регрессия: этажность зданий</h2>
+            <p>У 9 из 10 зданий Алматы в OpenStreetMap не указана этажность, а от неё зависит индекс уязвимости. Вторая обучаемая модель предсказывает уже не класс, а число — сколько у здания этажей, — по месту на карте, площади пятна и типу.</p></div>
+          <FloorsRegression />
+        </div>
+      </section>
+
+      <section className="section" id="ai-anomalies">
+        <div className="wrap">
+          <div className="sec-head"><span className="num">ИИ / 07</span><h2>Поиск аномалий и ошибок в данных</h2>
+            <p>Данные из Wikidata и OSM иногда ошибаются. ИИ просматривает каталог и показывает записи, которые выбиваются из общей картины или противоречат сами себе, — редактор проверяет их первыми.</p></div>
+          <Anomalies />
+        </div>
+      </section>
+
+      {a && <section className="section" id="ai-active">
+        <div className="wrap">
+          <div className="sec-head"><span className="num">ИИ / 08</span><h2>Активное обучение</h2>
             <p>Модель сама показывает, где ей нужна помощь человека: на каких объектах она сомневается и где спорит с разметкой. Редактор уточняет метки, модель переобучается — цикл «человек + ИИ».</p></div>
           <ActiveLearning onRetrained={load} />
         </div>
@@ -200,7 +244,7 @@ w ← w − η · ∂L/∂w                       — шаг градиентн�
 
       {a && <section className="section">
         <div className="wrap">
-          <div className="sec-head"><span className="num">ИИ / 06</span><h2>Прогнозы по объектам</h2><p>Каждый прогноз сделан моделью, не видевшей этот объект при обучении (кросс-валидация).</p></div>
+          <div className="sec-head"><span className="num">ИИ / 09</span><h2>Прогнозы по объектам</h2><p>Каждый прогноз сделан моделью, не видевшей этот объект при обучении (кросс-валидация).</p></div>
           <div className="toolbar"><span className="mono">Ошибок: {a.predictions.filter(p => p.logreg !== p.label).length} из {a.predictions.length}</span>
             <button className={`chip-btn ${onlyErrors ? 'on' : ''}`} onClick={() => setOnlyErrors(!onlyErrors)}>Только ошибки</button></div>
           <table className="data"><thead><tr><th>Объект</th><th>Эталон</th><th>Регрессия</th><th>p</th><th>kNN</th><th>Дерево</th><th>Нейросеть</th></tr></thead>
@@ -214,16 +258,16 @@ w ← w − η · ∂L/∂w                       — шаг градиентн�
         </div>
       </section>}
 
-      <section className="section">
+      <section className="section" id="ai-sandbox">
         <div className="wrap">
-          <div className="sec-head"><span className="num">ИИ / 07</span><h2>Песочница</h2><p>Задайте признаки вымышленного или реального здания — модель объяснит прогноз и покажет похожие объекты базы.</p></div>
+          <div className="sec-head"><span className="num">ИИ / 10</span><h2>Песочница</h2><p>Задайте признаки вымышленного или реального здания — модель объяснит прогноз и покажет похожие объекты базы.</p></div>
           {a ? <Playground /> : <p className="sub">Модель ещё не обучена: нужно минимум {st?.min_samples} объектов с указанной несущей системой (сейчас {st?.available_samples}).</p>}
         </div>
       </section>
 
       <section className="section" style={{ borderBottom: 0 }}>
         <div className="wrap">
-          <div className="sec-head"><span className="num">ИИ / 08</span><h2>Версии модели</h2>
+          <div className="sec-head"><span className="num">ИИ / 11</span><h2>Версии модели</h2>
             <p>Каждое обучение сохраняется отдельной версией. Активная версия используется в каталоге и при анализе загруженных фото.</p></div>
           {can(user, 'ml_train') && <button className="btn" disabled={busy} onClick={train} style={{ marginBottom: 16 }}>{busy ? 'Обучение…' : 'Обучить на текущей базе'}</button>}
           <table className="data"><thead><tr><th>Версия</th><th>Обучена</th><th>Объектов</th><th>Регрессия</th><th>kNN</th><th>База</th><th /></tr></thead>

@@ -6,6 +6,7 @@ import { api, type Assessment, type RecentAssessment } from '../api'
 import { GROUP_COLOR, GROUP_LABEL, useToast } from '../components/kit'
 import { ALGO_SHORT } from '../components/ModelCompare'
 import { TIER_COLOR } from '../components/ui'
+import PhotoMaterial from '../components/PhotoMaterial'
 
 const IMPACT: Record<string, [string, string, string]> = {
   raises: ['↑', 'var(--bad)', 'повышает риск'], lowers: ['↓', 'var(--ok)', 'снижает риск'],
@@ -165,8 +166,10 @@ export default function AssessPage() {
                     <div className="sub">Уязвимость EMS-98: <b>{r.vulnerability_class ?? '—'}</b> · достоверность {r.confidence.toFixed(2)}</div></div>
                 </div>
                 {/* пояснение шкалы: в КТ4 смысл оценки поняли не все */}
-                <p className="sub score-help">Число в круге — индекс риска от 0 до 100: чем больше, тем раньше здание стоит показать инженеру.
-                  0–22 — низкий, 23–44 — умеренный, 45–67 — повышенный, 68–100 — высокий. Достоверность (0–1) — насколько уверены данные: OSM, модель, ваши уточнения.</p>
+                <p className="sub score-help">Число в круге — индекс риска от 0 до 100: ожидаемая степень повреждения при расчётном землетрясении
+                  {r.hazard?.mean_damage != null && <> (<b>{r.hazard.mean_damage.toFixed(1)} из 5</b> по EMS-98)</>}. Считается макросейсмическим методом: тип конструкции,
+                  год (эпоха норм), этажность, форма плана и соседи сдвигают индекс уязвимости V{r.hazard?.v != null && <> = <b>{r.hazard.v.toFixed(2)}</b></>}.
+                  0–19 — низкий, 20–39 — умеренный, 40–59 — повышенный, 60–100 — высокий. Достоверность (0–1) — насколько уверены данные.</p>
               </div>
               <div className="panel">
                 <h3>Критерии</h3>
@@ -191,12 +194,15 @@ export default function AssessPage() {
                 </div>
                 <button className="btn" type="submit" disabled={!ov.levels && !ov.year && !ov.material}>Пересчитать оценку</button>
               </form>
+              <PhotoMaterial onPick={code => { const next = { ...ov, material: code }; setOv(next); if (point) pick(point[0], point[1], {
+                levels: next.levels ? Number(next.levels) : null, year: next.year ? Number(next.year) : null, material: code }) }} />
               {res.ml && <div className="panel">
                 <h3>Что думает ИИ о конструкции</h3>
                 {Object.entries(res.ml.probabilities).sort((a, b) => b[1] - a[1]).map(([g, p]) =>
                   <div key={g} className="prob"><span>{GROUP_LABEL[g]}</span><span className="track"><i style={{ width: `${p * 100}%`, background: GROUP_COLOR[g] }} /></span><span className="mono">{Math.round(p * 100)}%</span></div>)}
                 <p className="sub">Голоса: {(['knn_group', 'tree_group', 'mlp_group'] as const).filter(k => res.ml![k]).map(k => `${ALGO_SHORT[k.replace('_group', '')]} — ${GROUP_LABEL[res.ml![k]!]}`).join(' · ')}</p>
-                {res.similar.length > 0 && <p className="sub">Похоже на: {res.similar.map((s, i) => <span key={s.slug}>{i ? ', ' : ''}<Link to={`/examples/${s.slug}`}>{s.slug}</Link></span>)}</p>}
+                {res.ml.domain_note && <p className="sub">⚠ {res.ml.domain_note}</p>}
+                {res.similar.length > 0 && <p className="sub">Похоже на: {res.similar.map((s, i) => <span key={s.slug}>{i ? ', ' : ''}<Link to={`/examples/${s.slug}`}>{s.name_ru ?? s.slug}</Link></span>)}</p>}
               </div>}
               <div className="panel">
                 <button className="pill" onClick={() => setShowEv(!showEv)}>{showEv ? 'Скрыть доказательства' : `Доказательства (${res.claims.length} утверждений)`}</button>

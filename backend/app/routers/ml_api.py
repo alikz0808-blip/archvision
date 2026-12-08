@@ -1,13 +1,15 @@
 """ML: статус и метрики модели, обучение, версии, песочница прогноза, обучающая выборка."""
 from __future__ import annotations
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, Field
 from sqlalchemy import select
+from sqlalchemy.orm import selectinload
 
-from .. import ml, ml_unsupervised
+from .. import ml, ml_anomaly, ml_regression, ml_unsupervised
 from ..catalog_models import CatalogObject, MLModel
 from ..deps import DB, CurrentUser, audit, need
+from ..catalog_service import prefetch_for_list
 from ..ml_service import (MIN_SAMPLES, activate_model, active_params, object_features, predict_features, train_and_save,
                           training_samples)
 
@@ -91,13 +93,51 @@ def predict(body: PredictIn, db: DB):
 @router.get("/clusters")
 def clusters(db: DB, k: int | None = None):
     """Обучение без учителя по всем опубликованным объектам (метки не используются при кластеризации)."""
-    rows = list(db.scalars(select(CatalogObject).where(CatalogObject.status == "published").order_by(CatalogObject.slug)))
+    rows = list(db.scalars(select(CatalogObject).where(CatalogObject.status == "published").order_by(CatalogObject.slug)
+                           .options(selectinload(CatalogObject.photos))))
+    prefetch_for_list(db, rows)
     if len(rows) < 6:
         raise HTTPException(409, "Нужно минимум 6 опубликованных объектов")
     items = [{"slug": o.slug, "name": o.name_ru, "city": o.city, "year": o.year, "features": object_features(db, o),
               "group": ml.SYSTEM_TO_GROUP.get(o.structural_system or ""),
               "photo": next((p.url for p in o.photos if p.kind == "photo"), None)} for o in rows]
     return ml_unsupervised.analyze(items, k)
+
+
+@router.get("/anomalies")
+def anomalies(db: DB):
+    """Поиск аномалий и вероятных ошибок в записях каталога."""
+    rows = list(db.scalars(select(CatalogObject).where(CatalogObject.status == "published").order_by(CatalogObject.slug)
+                           .options(selectinload(CatalogObject.photos))))
+    prefetch_for_list(db, rows)
+    if len(rows) < 12:
+        raise HTTPException(409, "Нужно минимум 12 опубликованных объектов")
+    items = [{"slug": o.slug, "name": o.name_ru, "city": o.city, "year": o.year, "height_m": o.height_m, "floors": o.floors,
+              "building_type": o.building_type, "structural_system": o.structural_system, "features": object_features(db, o),
+              "photo": next((p.url for p in o.photos if p.kind == "photo"), None)} for o in rows]
+    disputes = {}
+    if ap := active_params(db):
+        for slug, v in ap[2].get("oof", {}).items():
+            if v["logreg"] != v["label"]:
+                disputes[slug] = {"predicted": v["logreg"], "p": v["logreg_p"],
+                                  "agree": sum(v.get(a) == v["logreg"] for a in ("knn", "tree", "mlp"))}
+    return ml_anomaly.analyze(items, disputes)
+
+
+@router.get("/regression")
+def regression():
+    """Регрессия этажности: метрики кросс-валидации, сравнение алгоритмов, примеры."""
+    s = ml_regression.summary()
+    if not s:
+        raise HTTPException(404, "Модель этажности не обучена (scripts/train_regression.py)")
+    return s
+
+
+@router.get("/regression/predict")
+def regression_predict(lat: float, lon: float, area_m2: float = Query(gt=0, le=200_000), building: str | None = None):
+    if not ml_regression.in_area(lat, lon):
+        raise HTTPException(422, "Модель обучена только на зданиях Алматы")
+    return ml_regression.predict_floors(lat, lon, area_m2, building)
 
 
 @router.get("/active-learning")
@@ -107,7 +147,8 @@ def active_learning(db: DB):
     if not ap:
         raise HTTPException(409, "Модель ещё не обучена")
     version, params, metrics = ap
-    rows = list(db.scalars(select(CatalogObject).where(CatalogObject.status == "published")))
+    rows = list(db.scalars(select(CatalogObject).where(CatalogObject.status == "published").options(selectinload(CatalogObject.photos))))
+    prefetch_for_list(db, rows)
     by_slug = {o.slug: o for o in rows}
     unlabeled = []
     for o in rows:

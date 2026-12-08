@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 
 from . import ml
 from .catalog_models import CatalogObject, MLModel
-from .catalog_service import footprint, load_site
+from .catalog_service import footprint, load_site, prefetch_for_list
 
 TARGET = "structural_group"
 MIN_SAMPLES = 12
@@ -21,8 +21,9 @@ def object_features(db: Session, o: CatalogObject, site: dict | None = None) -> 
 
 
 def training_samples(db: Session) -> list[dict]:
-    rows = db.scalars(select(CatalogObject).where(CatalogObject.status == "published",
-                                                 CatalogObject.structural_system.is_not(None)).order_by(CatalogObject.slug))
+    rows = list(db.scalars(select(CatalogObject).where(CatalogObject.status == "published",
+                                                      CatalogObject.structural_system.is_not(None)).order_by(CatalogObject.slug)))
+    prefetch_for_list(db, rows)  # генпланы одним запросом, а не по запросу на объект
     out = []
     for o in rows:
         g = ml.SYSTEM_TO_GROUP.get(o.structural_system)

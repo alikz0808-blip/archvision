@@ -267,6 +267,34 @@ def predict(params: dict, features: dict) -> dict:
     }
 
 
+DOMAIN_NOTE = ("Модель обучена на памятниках мировой архитектуры, где деревянные здания — небольшие храмы Японии, Китая "
+               "и Норвегии. Поэтому любое небольшое здание без данных она склонна считать деревянным. В Алматы деревянное "
+               "строительство редкое, и класс «дерево» назначается только если материал «дерево» указан в данных.")
+
+
+def domain_adjust(probs: list[float], classes: list[str], features: dict) -> tuple[list[float], bool]:
+    """Перенос модели с каталога памятников на рядовую застройку (сдвиг распределения):
+    без признака «дерево» вероятность класса timber обнуляется, остальные нормируются заново."""
+    if "timber" not in classes or features.get("mat_wood"):
+        return probs, False
+    j = classes.index("timber")
+    rest = sum(p for i, p in enumerate(probs) if i != j) or 1.0
+    adj = [0.0 if i == j else p / rest for i, p in enumerate(probs)]
+    return adj, probs[j] == max(probs)
+
+
+def predict_for_city(params: dict, features: dict) -> dict:
+    """Прогноз для рядового здания города (атлас, оценка по клику) — с поправкой domain_adjust."""
+    p = predict(params, features)
+    classes = params["classes"]
+    adj, changed = domain_adjust([p["probabilities"][c] for c in classes], classes, features)
+    best = max(range(len(classes)), key=adj.__getitem__)
+    p.update(group=classes[best], label=GROUPS[classes[best]], probability=round(adj[best], 3),
+             probabilities={c: round(v, 3) for c, v in zip(classes, adj)}, structural_system=GROUP_TO_SYSTEM[classes[best]],
+             domain_adjusted=changed)
+    return p
+
+
 def _other_algos(params: dict, raw: list[float], xs: list[float]) -> dict:
     classes = params["classes"]
     out = {}

@@ -102,7 +102,7 @@ export default function AtlasPage() {
         const tier = ['low', 'moderate', 'elevated', 'high'][x.t]
         L.circleMarker([x.lat, x.lon], { radius: zoom >= 17 ? 6 : 4, weight: 0.8, color: '#0b0c0e', fillColor: TIER_COLOR[tier], fillOpacity: 0.9 })
           .bindPopup(`<div style="font-family:Inter,sans-serif;min-width:200px"><b>${TIER_LABEL[tier]} · индекс ${x.ix}</b><br/>
-            <span style="color:#6e6c68;font-size:12px">${x.lv ? `${x.lv} эт.` : 'этажность не указана'} · ИИ: ${GROUP_LABEL[x.g]} (${x.gp}%) · EMS-98 ${x.vc}${x.pd ? ' · примыкает к соседу' : ''}</span><br/>
+            <span style="color:#6e6c68;font-size:12px">${x.lv ? (x.lf ? `≈${x.lv} эт. (оценка ИИ)` : `${x.lv} эт.`) : 'этажность не указана'} · ИИ: ${GROUP_LABEL[x.g]} (${x.gp}%) · EMS-98 ${x.vc}${x.pd ? ' · примыкает к соседу' : ''}</span><br/>
             <a href="/assess?lat=${x.lat}&lon=${x.lon}" data-go="/assess?lat=${x.lat}&lon=${x.lon}" style="display:inline-block;margin-top:6px">Подробная оценка по 9 критериям →</a></div>`)
           .addTo(b)
       })
@@ -126,7 +126,7 @@ export default function AtlasPage() {
             <div className="kpi"><b>{c.buildings.toLocaleString('ru-RU')}</b><span className="label">зданий оценено ИИ</span></div>
             <div className="kpi"><b>{Math.round(c.high_share * 100)}%</b><span className="label">в классе высокого риска</span></div>
             <div className="kpi"><b>≈ {Math.round(c.residents_high / 1000).toLocaleString('ru-RU')} тыс.</b><span className="label">жителей в зданиях высокого риска (оценка)</span></div>
-            <div className="kpi"><b>{Math.round(c.with_levels * 100)}%</b><span className="label">зданий с известной этажностью в OSM</span></div>
+            <div className="kpi"><b>{Math.round(c.with_levels * 100)}%</b><span className="label">зданий с этажностью в OSM{c.levels_ai ? `, у ${Math.round(c.levels_ai * 100)}% её оценила модель` : ''}</span></div>
           </div>}
           <div style={{ position: 'relative' }}>
             <div ref={el} className="map-wrap" style={{ height: '68vh' }} />
@@ -167,7 +167,7 @@ export default function AtlasPage() {
               <p className="sub">Жители — грубая оценка: площадь × этажность × {sum.meta.assumptions.living_share} / {sum.meta.assumptions.m2_per_person} м² на человека для многоквартирных домов и {sum.meta.assumptions.persons_per_house} человека на частный дом.</p>
               <Link className="arrow-link" to="/assess">Подробная оценка одного здания →</Link></div>
             <div className="panel"><h3>Ограничения — честно</h3>
-              <p className="sub">Это предварительный скрининг для расстановки приоритетов, а не заключение о безопасности конкретного дома. Сейсмичность — демо-значение для всего города, без микрорайонирования и грунтов. Этажность известна только у {Math.round((c?.with_levels ?? 0) * 100)}% зданий, год постройки почти не указан в OSM; средняя уверенность модели — {Math.round((c?.avg_model_conf ?? 0) * 100)}%. Точность растёт, когда пользователи уточняют данные на странице оценки.</p>
+              <p className="sub">Это предварительный скрининг для расстановки приоритетов, а не заключение о безопасности конкретного дома. Сейсмичность — демо-значение для всего города, без микрорайонирования и грунтов. Этажность указана в OSM только у {Math.round((c?.with_levels ?? 0) * 100)}% зданий — для остальных её оценивает регрессионная модель (ошибка в среднем меньше этажа), год постройки почти не указан в OSM; средняя уверенность модели — {Math.round((c?.avg_model_conf ?? 0) * 100)}%. Точность растёт, когда пользователи уточняют данные на странице оценки.</p>
               <p className="sub">{sum.meta.source}</p></div>
           </div>
         </div>

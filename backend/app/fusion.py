@@ -109,9 +109,11 @@ def fuse_attribute(attribute: str, items: list[EvidenceIn], reliability: dict[st
         scores: dict[str, float] = {}
         display: dict[str, object] = {}
         strong_by_val: dict[str, float] = {}
-        for e, w in weighted:
+        # Сильнейший источник значения задаёт базу logit(w); каждый следующий согласный только добавляет:
+        # у слабого источника (w < 0,5) логит отрицательный, и раньше согласие с ним понижало достоверность.
+        for e, w in sorted(weighted, key=lambda ew: -ew[1]):
             k = _key(e.value)
-            scores[k] = scores.get(k, 0.0) + logit(w)
+            scores[k] = scores[k] + max(0.0, logit(w)) if k in scores else logit(w)
             display.setdefault(k, e.value)
             if w >= CONFLICT_MIN_W:
                 strong_by_val[k] = max(strong_by_val.get(k, 0), w)

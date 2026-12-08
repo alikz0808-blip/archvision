@@ -278,7 +278,7 @@ export default function Example() {
                 <p className="sub">Класс уязвимости: <b>{r.vulnerability_class ?? '—'}</b> · достоверность входа {r.confidence.toFixed(2)}</p>
               </div>
               <div>
-                {r.factors.map(f => <div key={f.code} className="factor"><span className="sev" style={{ background: 'var(--accent)' }}>+{f.severity}</span><span>{f.note}</span><span className="chip src">{f.attribute}</span></div>)}
+                {r.factors.map(f => <div key={f.code} className="factor"><span className="sev" style={{ background: f.severity > 0 ? 'var(--accent)' : 'var(--ok)' }} title="Поправка к индексу уязвимости V">{f.severity > 0 ? '+' : '−'}{Math.abs(f.severity / 100).toFixed(2)}</span><span>{f.note}</span><span className="chip src">{f.attribute}</span></div>)}
                 {r.missing.map(m => <div key={m} className="factor"><span className="sev" style={{ background: 'var(--muted)' }}>?</span><span>{m}</span><span /></div>)}
               </div>
               <div className="disclaimer">Предварительный аналитический скрининг. Не является заключением инженерного обследования или экспертизы проекта. Статус: <b>{r.status}</b>.</div>

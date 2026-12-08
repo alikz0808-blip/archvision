@@ -29,7 +29,7 @@ def test_assess_masonry_old_building_with_neighbour(client):
     assert crit["pounding"]["impact"] == "raises"  # сосед на 7 этажей выше
     assert crit["evacuation"]["impact"] == "lowers"  # сквер в ~30 м
     assert r["risk"]["status"] == "screening" and r["risk"]["vulnerability_class"] in "AB"
-    assert r["risk"]["tier"] == "high" and r["risk"]["index"] > 80
+    assert r["risk"]["tier"] == "high" and r["risk"]["index"] >= 60
 
 
 def test_user_overrides_change_assessment(client):
@@ -56,3 +56,17 @@ def test_assess_endpoint_validation_and_config(client):
     assert client.post("/api/assess", json={"lat": 43.2, "lon": 76.9, "overrides": {"material": "magic"}}).status_code == 422
     assert client.post("/api/assess", json={"lat": 43.2, "lon": 76.9}).status_code == 502  # офлайн в тестах
     assert "google_maps_key" in client.get("/api/config/maps").json()
+
+
+def test_macroseismic_reacts_to_year_floors_and_material():
+    """Замечание на защите: индекс почти везде 67 и не менялся от года и этажности. Теперь — меняется."""
+    from app.pipeline.m5_seismic import macroseismic as m
+    old, new = m("rc_frame", 9, 1965, 9)["index"], m("rc_frame", 9, 2020, 9)["index"]
+    low, tall = m("rc_frame", 9, 1990, 2)["index"], m("rc_frame", 9, 1990, 20)["index"]
+    assert old > new + 10 and tall > low + 10
+    # дерево и сталь при той же балльности повреждаются меньше кладки и самана
+    wood, brick, adobe = (m(s, 9, 1960, 2)["index"] for s in ("timber", "masonry_unreinforced", "adobe"))
+    assert wood < brick < adobe and m("timber", 9, 1960, 2)["vulnerability_class"] in "DE"
+    # разные зоны — разный риск
+    assert m("rc_frame", 7, 1990, 5)["index"] < m("rc_frame", 9, 1990, 5)["index"] - 20
+    assert len({m("rc_frame", 9, y, f)["index"] for y in (1950, 1965, 1975, 1990, 2010, 2020) for f in (2, 5, 9, 16)}) >= 10

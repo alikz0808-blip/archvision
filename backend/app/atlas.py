@@ -17,11 +17,11 @@ from pathlib import Path
 import httpx
 import numpy as np
 
-from . import ml
+from . import ml, ml_regression
 from .catalog_service import _area, _shape_hint, _to_xy
 from .config import settings
 from .pipeline.m2_geo import OSM_BUILDING_TYPES
-from .pipeline.m5_seismic import EMS98_BASE, PRE_CODE_SENSITIVE, VULN_INDEX
+from .pipeline.m5_seismic import macroseismic
 
 FILE = Path(__file__).resolve().parent / "showcase" / "atlas_almaty.json.gz"
 RAW_DIR = Path(__file__).resolve().parents[1] / "data" / "atlas_raw"
@@ -158,7 +158,21 @@ def build(params: dict, hazard_intensity: int = 9, log=print) -> dict:
         return v if v and 0 < v <= hi else None
     levels_of = [sane(_num(el.get("tags", {}).get("building:levels")), 60) for el in els]
 
-    cols = {k: [] for k in ("lat", "lon", "lv", "yr", "ar", "g", "gp", "vc", "t", "ix", "d", "res", "pd")}
+    # ИИ-регрессия: этажность для зданий, у которых в OSM нет ни этажности, ни высоты
+    need = []
+    for i, el in enumerate(els):
+        if levels_of[i] or sane(_num(el.get("tags", {}).get("height")), 300):
+            continue
+        geom = [(p["lat"], p["lon"]) for p in el["geometry"]]
+        la, lo = sum(p[0] for p in geom) / len(geom), sum(p[1] for p in geom) / len(geom)
+        xy = _to_xy(geom, la, lo)
+        need.append((i, (la, lo, _area(xy[:-1] if len(xy) > 1 and xy[0] == xy[-1] else xy), el.get("tags", {}).get("building"))))
+    t0 = time.perf_counter()
+    est = ml_regression.predict_floors_many([it for _, it in need]) or []
+    floors_ai = {i: max(1.0, round(v)) for (i, _), v in zip(need, est)}
+    log(f"этажность оценена моделью для {len(floors_ai)} зданий за {time.perf_counter() - t0:.0f} с")
+
+    cols = {k: [] for k in ("lat", "lon", "lv", "lf", "yr", "ar", "g", "gp", "vc", "t", "ix", "d", "res", "pd")}
     d_names = list(districts)
     t0 = time.perf_counter()
     for i, el in enumerate(els):
@@ -180,6 +194,9 @@ def build(params: dict, hazard_intensity: int = 9, log=print) -> dict:
         tags = el.get("tags", {})
         lv = levels_of[i]
         h = sane(_num(tags.get("height")), 300) or (lv * 3.2 if lv else None)
+        lf = floors_ai.get(i)  # оценка модели (в featurize и индекс идёт как этажность)
+        if lf:
+            lv = lf
         yr = None
         sd = tags.get("start_date", "")
         if sd[:4].isdigit():
@@ -189,29 +206,22 @@ def build(params: dict, hazard_intensity: int = 9, log=print) -> dict:
         btype = OSM_BUILDING_TYPES.get(tags.get("building", ""))
         feats = ml.featurize(year=yr, height_m=h, floors=lv, area_m2=area, materials=mats, building_type=btype, lat=lat)
         x = ml.standardize(ml.vec(feats), params["mean"], params["std"])
-        probs = ml.predict_logreg(params, x)
+        probs, _ = ml.domain_adjust(ml.predict_logreg(params, x), params["classes"], feats)  # «дерево» — только по данным
         gi = int(np.argmax(probs))
         group = params["classes"][gi]
         system = ml.GROUP_TO_SYSTEM[group]
-        vclass = EMS98_BASE[system]
-        if yr and yr < 1957 and system in PRE_CODE_SENSITIVE:
-            vclass = "ABCDEF"[max(0, "ABCDEF".index(vclass) - 1)]
-        score = (hazard_intensity - 5) + VULN_INDEX[vclass]
         shape, _ = _shape_hint(xy) if len(xy) <= 400 else ("irregular", 0)
-        if shape != "rectangular" and area > 150:
-            score += 1
-        if group == "masonry" and lv and lv > 4:
-            score += 1
         # соударение: делит вершины с соседом, у которого этажность отличается на 2 и более
         neigh = {j for p in el["geometry"] for j in node_owner[(round(p["lat"], 7), round(p["lon"], 7))] if j != i}
-        pound = any(levels_of[j] and lv and abs(levels_of[j] - lv) >= 2 for j in neigh)
-        score += 1 if pound else 0
-        tier = next(t for lim, t in zip((2, 4, 6, 99), TIERS) if score <= lim)
+        pound = any(levels_of[j] and levels_of[i] and abs(levels_of[j] - levels_of[i]) >= 2 for j in neigh)  # только по данным OSM
+        ms = macroseismic(system, hazard_intensity, yr, lv or (h / 3.2 if h else None),
+                          irregular=shape != "rectangular" and area > 150, pounding=pound)
+        vclass, tier, index = ms["vulnerability_class"], ms["tier"], ms["index"]
         b = tags.get("building", "")
         res = (area * (lv or 1) * LIVING_SHARE / M2_PER_PERSON) if b in RESIDENTIAL else PERSONS_PER_HOUSE if b in HOUSE else 0
-        for k, v in (("lat", round(lat, 6)), ("lon", round(lon, 6)), ("lv", int(lv) if lv else 0), ("yr", yr or 0), ("ar", round(area)),
+        for k, v in (("lat", round(lat, 6)), ("lon", round(lon, 6)), ("lv", int(lv) if lv else 0), ("lf", int(bool(lf))), ("yr", yr or 0), ("ar", round(area)),
                      ("g", gi), ("gp", round(float(probs[gi]) * 100)), ("vc", "ABCDEF".index(vclass)), ("t", TIERS.index(tier)),
-                     ("ix", round(min(1, max(0, score / 9)) * 100)), ("d", district), ("res", round(res)), ("pd", int(pound))):
+                     ("ix", index), ("d", district), ("res", round(res)), ("pd", int(pound))):
             cols[k].append(v)
         if i % 20000 == 0:
             log(f"оценено {i}/{len(els)} за {time.perf_counter() - t0:.0f} с")
@@ -222,7 +232,7 @@ def build(params: dict, hazard_intensity: int = 9, log=print) -> dict:
             "source": "© участники OpenStreetMap, ODbL; оценка — ArchVision AI"}
     data = {"meta": meta, "cols": cols}
     FILE.write_bytes(gzip.compress(json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8")))
-    log(f"готово: {len(cols['lat'])} зданий → {FILE.name}, {FILE.stat().st_size // 1024} КБ")
+    log(f"готово: {len(cols['lat'])} зданий -> {FILE.name}, {FILE.stat().st_size // 1024} КБ")
     return meta
 
 
@@ -233,6 +243,7 @@ def load() -> dict | None:
         return None
     data = json.loads(gzip.decompress(FILE.read_bytes()).decode("utf-8"))
     arr = {k: np.asarray(v) for k, v in data["cols"].items()}
+    arr.setdefault("lf", np.zeros(len(arr["lat"]), dtype=int))  # атлас, собранный до регрессии этажности
     return {"meta": data["meta"], "a": arr, "n": len(arr["lat"])}
 
 
@@ -251,7 +262,8 @@ def summary() -> dict | None:
                 "high_share": round(float(t[3] / n), 3) if n else 0, "avg_index": round(float(a["ix"][mask].mean()), 1) if n else 0,
                 "groups": {groups[i]: int(c) for i, c in enumerate(np.bincount(a["g"][mask], minlength=len(groups)))},
                 "residents": int(res.sum()), "residents_high": int(res[a["t"][mask] == 3].sum()),
-                "with_levels": round(float((a["lv"][mask] > 0).mean()), 3) if n else 0,
+                "with_levels": round(float(((a["lv"][mask] > 0) & (a["lf"][mask] == 0)).mean()), 3) if n else 0,
+                "levels_ai": round(float(a["lf"][mask].mean()), 3) if n else 0,
                 "avg_model_conf": round(float(a["gp"][mask].mean()) / 100, 3) if n else 0, "pounding": int(a["pd"][mask].sum())}
     city = block(np.ones(at["n"], dtype=bool))
     dists = [{"name": d, **block(a["d"] == i)} for i, d in enumerate(meta["districts"])]
@@ -301,7 +313,7 @@ def buildings_in(s: float, w: float, n: float, e: float, limit: int = 4000) -> d
         idx = idx[np.argsort(-a["ix"][idx])][:limit]  # при большом охвате — самые рискованные
     g = at["meta"]["groups"]
     return {"total": int(total), "shown": int(len(idx)), "items": [
-        {"lat": float(a["lat"][i]), "lon": float(a["lon"][i]), "t": int(a["t"][i]), "ix": int(a["ix"][i]), "lv": int(a["lv"][i]),
+        {"lat": float(a["lat"][i]), "lon": float(a["lon"][i]), "t": int(a["t"][i]), "ix": int(a["ix"][i]), "lv": int(a["lv"][i]), "lf": int(a["lf"][i]),
          "g": g[int(a["g"][i])], "gp": int(a["gp"][i]), "vc": "ABCDEF"[int(a["vc"][i])], "pd": int(a["pd"][i])} for i in idx]}
 
 

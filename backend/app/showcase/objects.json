@@ -2689,7 +2689,7 @@
    "небоскрёб"
   ],
   "year": 1993,
-  "height_m": 1483.0,
+  "height_m": 451.9,
   "floors": 88,
   "structural_system": "rc_frame",
   "structural_note": "Высокопрочный железобетонный каркас и ядро",
@@ -3631,6 +3631,1002 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
     "w": 2631,
     "h": 3607
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "himeji-castle",
+  "qid": "Q188754",
+  "status": "published",
+  "name_ru": "Замок Химэдзи",
+  "name_full_ru": "Замок Химэдзи",
+  "name_en": "Himeji Castle",
+  "city": "Химэдзи",
+  "country": "Япония",
+  "coords": {
+   "lat": 34.839444444444446,
+   "lon": 134.69361111111112
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%BC%D0%BE%D0%BA_%D0%A5%D0%B8%D0%BC%D1%8D%D0%B4%D0%B7%D0%B8",
+  "extract_ru": "Замок Химэдзи (яп. 姫路城 Химэдзидзё:), также «Замок Белой Цапли» — один из древнейших сохранившихся японских замков и самый популярный среди туристов. Был основан Акамацу Саданори и Икэдой Тэрумаса. В 1993 году занесён в Список всемирного наследия ЮНЕСКО. Всего в замковый комплекс входит 83 здания, практически все они построены из дерева. У подножия замка раскинулся одноимённый город.",
+  "architects": [],
+  "styles": [
+   "японская замковая архитектура"
+  ],
+  "materials": [],
+  "heritage": [
+   "Национальные сокровища Японии",
+   "историческое место Японии",
+   "Special Historic Site",
+   "всемирное наследие"
+  ],
+  "instance_of": [
+   "японский замок",
+   "хираямадзиро",
+   "шато"
+  ],
+  "year": 1609,
+  "height_m": null,
+  "floors": null,
+  "structural_system": "timber",
+  "structural_note": "Деревянный каркас главной башни на каменном основании",
+  "building_type": "military",
+  "notes": [
+   "Главная башня — деревянный каркас на высоком каменном цоколе. Замок пережил землетрясения и бомбардировки 1945 года."
+  ],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "styles": "wikidata",
+   "structural_system": "editor",
+   "building_type": "editor"
+  },
+  "photos": [
+   {
+    "file": "Himeji Castle, Hyōgo Prefecture; August 2018 (04).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Himeji_Castle%2C_Hy%C5%8Dgo_Prefecture%3B_August_2018_%2804%29.jpg/1920px-Himeji_Castle%2C_Hy%C5%8Dgo_Prefecture%3B_August_2018_%2804%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Himeji_Castle,_Hy%C5%8Dgo_Prefecture;_August_2018_(04).jpg",
+    "author": "_steffen",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "w": 5177,
+    "h": 3200
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "kiyomizu-dera",
+  "qid": "Q221716",
+  "status": "published",
+  "name_ru": "Киёмидзу-дэра",
+  "name_full_ru": "Киёмидзу-дэра",
+  "name_en": "Kiyomizu-dera",
+  "city": "Киото",
+  "country": "Япония",
+  "coords": {
+   "lat": 34.994830555556,
+   "lon": 135.78500277778
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%9A%D0%B8%D1%91%D0%BC%D0%B8%D0%B4%D0%B7%D1%83-%D0%B4%D1%8D%D1%80%D0%B0",
+  "extract_ru": "Киёмидзу-дэра (清水寺) — буддийский храмовый комплекс в районе Хигасияма города Киото (Япония). Полное название — Отовасан Киёмидзудэра (音羽山清水寺) в восточном Киото, это одна из основных достопримечательностей города Киото.",
+  "architects": [],
+  "styles": [
+   "kakezukuri"
+  ],
+  "materials": [],
+  "heritage": [
+   "Национальные сокровища Японии",
+   "часть объекта всемирного наследия"
+  ],
+  "instance_of": [
+   "буддийский храм"
+  ],
+  "year": 1633,
+  "height_m": null,
+  "floors": null,
+  "structural_system": "timber",
+  "structural_note": "Деревянный каркас какэдзукури на столбах",
+  "building_type": "religious",
+  "notes": [
+   "Сцена главного зала стоит на деревянных столбах и ригелях, соединённых в замок без гвоздей: каркас гнётся при толчках, но не разрушается."
+  ],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "editor",
+   "architects": "wikidata",
+   "styles": "wikidata",
+   "structural_system": "editor",
+   "building_type": "editor"
+  },
+  "photos": [
+   {
+    "file": "Kiyomizu-dera, Kyoto, November 2016 -02.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Kiyomizu-dera%2C_Kyoto%2C_November_2016_-02.jpg/1920px-Kiyomizu-dera%2C_Kyoto%2C_November_2016_-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Kiyomizu-dera,_Kyoto,_November_2016_-02.jpg",
+    "author": "Martin Falbisoner",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "w": 5659,
+    "h": 3738
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "matsumoto-castle",
+  "qid": "Q739612",
+  "status": "published",
+  "name_ru": "Замок Мацумото",
+  "name_full_ru": "Замок Мацумото",
+  "name_en": "Matsumoto Castle",
+  "city": "Мацумото",
+  "country": "Япония",
+  "coords": {
+   "lat": 36.238888888889,
+   "lon": 137.96916666667
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%BC%D0%BE%D0%BA_%D0%9C%D0%B0%D1%86%D1%83%D0%BC%D0%BE%D1%82%D0%BE",
+  "extract_ru": "Замок Мацумо́то (яп. 松本城 Matsumoto-jō, Мацумото-дзё:) — старинный японский замок в городе Мацумото, префектура Нагано. По аналогии с Замком белой цапли зовётся Замком ворона.",
+  "architects": [],
+  "styles": [],
+  "materials": [],
+  "heritage": [
+   "Национальные сокровища Японии",
+   "историческое место Японии"
+  ],
+  "instance_of": [
+   "равнинный замок",
+   "военный музей",
+   "японский замок"
+  ],
+  "year": 1594,
+  "height_m": null,
+  "floors": 5,
+  "structural_system": "timber",
+  "structural_note": "Деревянный каркас главной башни",
+  "building_type": "military",
+  "notes": [
+   "Одна из немногих сохранившихся в оригинале деревянных главных башен (тэнсю) Японии."
+  ],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "editor",
+   "architects": "wikidata",
+   "styles": "wikidata",
+   "structural_system": "editor",
+   "building_type": "editor"
+  },
+  "photos": [
+   {
+    "file": "Matsumoto Castle05s5s4592.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Matsumoto_Castle05s5s4592.jpg/1920px-Matsumoto_Castle05s5s4592.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Matsumoto_Castle05s5s4592.jpg",
+    "author": "663highland",
+    "license": "CC BY 2.5",
+    "license_url": "https://creativecommons.org/licenses/by/2.5",
+    "w": 4592,
+    "h": 3056
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "tokyo-skytree",
+  "qid": "Q57965",
+  "status": "published",
+  "name_ru": "Токийское небесное дерево (Tokyo Skytree)",
+  "name_full_ru": "Tokyo Sky Tree",
+  "name_en": "Tokyo Skytree",
+  "city": "Токио",
+  "country": "Япония",
+  "coords": {
+   "lat": 35.710055555555556,
+   "lon": 139.8107222222222
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/Tokyo_Skytree",
+  "extract_ru": "Tokyo Skytree (яп. 東京スカイツリー то:кё: сукай цури:, досл. Токийское небесное дерево или Небесное дерево Токио) — телевизионная башня в районе Сумида, Токио, Япония.",
+  "architects": [
+   "Nikken Sekkei"
+  ],
+  "styles": [
+   "неофутуризм"
+  ],
+  "materials": [
+   "сталь"
+  ],
+  "heritage": [],
+  "instance_of": [
+   "смотровая башня",
+   "телебашня",
+   "антенно-мачтовое сооружение",
+   "вышка связи"
+  ],
+  "year": 2012,
+  "height_m": 634.0,
+  "floors": 29,
+  "structural_system": "steel_frame",
+  "structural_note": "Стальной решётчатый каркас с центральной ж/б колонной-гасителем",
+  "building_type": "public",
+  "notes": [
+   "Центральная железобетонная колонна (синбасира) отделена от стального каркаса и гасит колебания — приём взят у старинных деревянных пагод."
+  ],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "styles": "wikidata",
+   "structural_system": "editor",
+   "building_type": "editor"
+  },
+  "photos": [
+   {
+    "file": "Tokyo Skytree 2023.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Tokyo_Skytree_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Tokyo_Skytree_2023.jpg",
+    "author": "Akonnchiroll",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "w": 1799,
+    "h": 3199
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "tokyo-tower",
+  "qid": "Q183536",
+  "status": "published",
+  "name_ru": "Токийская башня",
+  "name_full_ru": "Телевизионная башня Токио",
+  "name_en": "Tokyo Tower",
+  "city": "Токио",
+  "country": "Япония",
+  "coords": {
+   "lat": 35.658611111111114,
+   "lon": 139.74555555555557
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%A2%D0%B5%D0%BB%D0%B5%D0%B2%D0%B8%D0%B7%D0%B8%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B0%D1%88%D0%BD%D1%8F_%D0%A2%D0%BE%D0%BA%D0%B8%D0%BE",
+  "extract_ru": "Телевизионная башня Токио, также Токийская башня (яп. 東京タワー То:кё: тава:) — теле- и радиокоммуникационная башня, расположенная в г. Минато, Токио. Высота башни — 332,6 метра. На момент постройки — самое высокое в мире сооружение из стали. Имеет решётчатую конструкцию и согласно нормам авиационной безопасности выкрашена в интернациональные оранжевый и белый цвета. Входит в список 29 самых высоких объектов Всемирной федерации высотных башен, занимая среди них 14-е место. Среди самых высоких телебашен мира занимает лишь 23-е место.",
+  "architects": [
+   "Татю Наито"
+  ],
+  "styles": [],
+  "materials": [],
+  "heritage": [
+   "Registered Tangible Cultural Property of Japan"
+  ],
+  "instance_of": [
+   "смотровая башня",
+   "антенно-мачтовое сооружение",
+   "каркасная башня",
+   "памятник архитектуры"
+  ],
+  "year": 1958,
+  "height_m": 332.6,
+  "floors": 16,
+  "structural_system": "steel_frame",
+  "structural_note": "Стальная решётчатая башня",
+  "building_type": "public",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "editor",
+   "architects": "wikidata",
+   "styles": "wikidata",
+   "structural_system": "editor",
+   "building_type": "editor"
+  },
+  "photos": [
+   {
+    "file": "Tokyo Tower 2023.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Tokyo_Tower_2023.jpg/1920px-Tokyo_Tower_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Tokyo_Tower_2023.jpg",
+    "author": "Akonnchiroll",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "w": 3456,
+    "h": 4608
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "osaka-castle",
+  "qid": "Q321242",
+  "status": "published",
+  "name_ru": "Замок Осака",
+  "name_full_ru": "Замок в Осаке",
+  "name_en": "Osaka Castle",
+  "city": "Осака",
+  "country": "Япония",
+  "coords": {
+   "lat": 34.687222222222,
+   "lon": 135.52583333333
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%BC%D0%BE%D0%BA_%D0%B2_%D0%9E%D1%81%D0%B0%D0%BA%D0%B5",
+  "extract_ru": "Замок в Осаке (яп. 大坂城 О:сакадзё:) — пятиэтажный японский замок в городе Осака, Япония, который играл ключевую роль в японской истории конца XVI — начала XVII столетий.",
+  "architects": [],
+  "styles": [],
+  "materials": [
+   "древесина",
+   "бетон"
+  ],
+  "heritage": [
+   "важный культурный памятник Японии",
+   "историческое место Японии",
+   "Special Historic Site"
+  ],
+  "instance_of": [
+   "японский замок"
+  ],
+  "year": 1931,
+  "height_m": null,
+  "floors": null,
+  "structural_system": "rc_frame",
+  "structural_note": "Главная башня восстановлена в железобетоне",
+  "building_type": "military",
+  "notes": [
+   "Главная башня восстановлена в 1931 году из железобетона — пример замены исторического дерева бетоном."
+  ],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "editor",
+   "architects": "wikidata",
+   "styles": "wikidata",
+   "structural_system": "editor",
+   "building_type": "editor"
+  },
+  "photos": [
+   {
+    "file": "Osaka Castle 02bs3200.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Osaka_Castle_02bs3200.jpg/1920px-Osaka_Castle_02bs3200.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Osaka_Castle_02bs3200.jpg",
+    "author": "663highland",
+    "license": "CC BY 2.5",
+    "license_url": "https://creativecommons.org/licenses/by/2.5",
+    "w": 4167,
+    "h": 2728
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "genbaku-dome",
+  "qid": "Q231140",
+  "status": "published",
+  "name_ru": "Купол Гэмбаку (Мемориал мира в Хиросиме)",
+  "name_full_ru": "Купол Гэмбаку",
+  "name_en": "Hiroshima Peace Memorial",
+  "city": "Хиросима",
+  "country": "Япония",
+  "coords": {
+   "lat": 34.395555555556,
+   "lon": 132.45361111111
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%9A%D1%83%D0%BF%D0%BE%D0%BB_%D0%93%D1%8D%D0%BC%D0%B1%D0%B0%D0%BA%D1%83",
+  "extract_ru": "Купол Гэмбаку (яп. 原爆ドーム Гэмбаку до:му, «Купол атомного взрыва», «Атомный купол») — до Второй мировой войны являлся Выставочным центром торгово-промышленной палаты Хиросимы.",
+  "architects": [],
+  "styles": [],
+  "materials": [],
+  "heritage": [
+   "всемирное наследие",
+   "историческое место Японии"
+  ],
+  "instance_of": [
+   "A-bombed building",
+   "мемориал"
+  ],
+  "year": 1915,
+  "height_m": 25.0,
+  "floors": null,
+  "structural_system": "masonry_unreinforced",
+  "structural_note": "Кирпичная кладка со стальным куполом",
+  "building_type": "public",
+  "notes": [
+   "Кирпичное здание 1915 года частично уцелело после атомного взрыва 1945 года и сохранено как мемориал."
+  ],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "styles": "wikidata",
+   "structural_system": "editor",
+   "building_type": "editor"
+  },
+  "photos": [
+   {
+    "file": "Genbaku Dome04-r.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Genbaku_Dome04-r.JPG/1920px-Genbaku_Dome04-r.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Genbaku_Dome04-r.JPG",
+    "author": "Oilstreet",
+    "license": "CC BY 2.5",
+    "license_url": "https://creativecommons.org/licenses/by/2.5",
+    "w": 5040,
+    "h": 3360
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "yingxian-wooden-pagoda",
+  "qid": "Q117697",
+  "status": "published",
+  "name_ru": "Деревянная пагода Шакьямуни в Инсяне",
+  "name_full_ru": "Пагода Шакьямуни",
+  "name_en": "Pagoda of Fogong Temple",
+  "city": "Инсянь",
+  "country": "Китай",
+  "coords": {
+   "lat": 39.56527778,
+   "lon": 113.18194444
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D0%B3%D0%BE%D0%B4%D0%B0_%D0%A8%D0%B0%D0%BA%D1%8C%D1%8F%D0%BC%D1%83%D0%BD%D0%B8",
+  "extract_ru": "Пагода Шакьямуни храма Фогун — китайская пагода, расположенная в уезде Инсянь, провинция Шаньси. Деревянная пагода была построена в 1056 году, во времена империи Ляо, императором Дао-цзуном на территории семейного дома его бабушки. Пагода, пережившая несколько крупных землетрясений на протяжении веков, приобрела довольно широкую известность в Китае, и получила название «Мута».",
+  "architects": [],
+  "styles": [],
+  "materials": [
+   "древесина"
+  ],
+  "heritage": [
+   "Охраняемые памятники КНР"
+  ],
+  "instance_of": [
+   "пагода",
+   "культурное наследие Китая"
+  ],
+  "year": 1056,
+  "height_m": 67.3,
+  "floors": null,
+  "structural_system": "timber",
+  "structural_note": "Деревянный каркас с кронштейнами доугун",
+  "building_type": "religious",
+  "notes": [
+   "Самая высокая сохранившаяся деревянная пагода мира (XI век). Пережила несколько сильных землетрясений: узлы доугун без гвоздей работают как демпферы."
+  ],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "heritage": "wikidata",
+   "height_m": "editor",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "styles": "wikidata",
+   "structural_system": "editor",
+   "building_type": "editor"
+  },
+  "photos": [
+   {
+    "file": "Fogong Pagoda 1.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Fogong_Pagoda_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Fogong_Pagoda_1.jpg",
+    "author": "Patrick Streule",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "w": 768,
+    "h": 1024
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "hall-of-supreme-harmony",
+  "qid": "Q3393365",
+  "status": "published",
+  "name_ru": "Зал Высшей гармонии",
+  "name_full_ru": "Hall of Supreme Harmony",
+  "name_en": "Hall of Supreme Harmony",
+  "city": "Пекин",
+  "country": "Китай",
+  "coords": {
+   "lat": 39.915888888889,
+   "lon": 116.39066666667
+  },
+  "wiki_ru": null,
+  "extract_ru": "Зал Высшей гармонии (Тайхэдянь) — крупнейший зал Запретного города в Пекине, где проходили главные императорские церемонии.",
+  "architects": [],
+  "styles": [],
+  "materials": [],
+  "heritage": [],
+  "instance_of": [
+   "здание"
+  ],
+  "year": 1695,
+  "height_m": null,
+  "floors": null,
+  "structural_system": "timber",
+  "structural_note": "Деревянный каркас с кронштейнами доугун",
+  "building_type": "public",
+  "notes": [
+   "Самое большое деревянное здание Запретного города; колонны стоят на каменных базах, не заделанных в основание, и могут смещаться при толчках."
+  ],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "editor",
+   "architects": "wikidata",
+   "styles": "wikidata",
+   "structural_system": "editor",
+   "building_type": "editor"
+  },
+  "photos": [
+   {
+    "file": "Hall of Supreme Harmony (20241127120000).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Hall_of_Supreme_Harmony_%2820241127120000%29.jpg/1920px-Hall_of_Supreme_Harmony_%2820241127120000%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Hall_of_Supreme_Harmony_(20241127120000).jpg",
+    "author": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "w": 7190,
+    "h": 4793
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "temple-of-heaven",
+  "qid": "Q125445",
+  "status": "published",
+  "name_ru": "Храм Неба",
+  "name_full_ru": "Храм Неба",
+  "name_en": "Temple of Heaven",
+  "city": "Пекин",
+  "country": "Китай",
+  "coords": {
+   "lat": 39.8822,
+   "lon": 116.4066
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%A5%D1%80%D0%B0%D0%BC_%D0%9D%D0%B5%D0%B1%D0%B0",
+  "extract_ru": "Храм Неба — имперский конфуцианский храмововый комплекс в центральном районе Дунчэн Пекина. Главные сооружения комплекса :«Храм молитвы за богатый урожай», построен в 1420 г.;\n«Зал небесного свода», построен в 1530 г.;\n«Алтарь неба», построен в 1530 г.",
+  "architects": [],
+  "styles": [
+   "традиционная архитектура Китая"
+  ],
+  "materials": [],
+  "heritage": [
+   "Охраняемые памятники КНР",
+   "всемирное наследие"
+  ],
+  "instance_of": [
+   "храм",
+   "AAAAA",
+   "культурное наследие Китая"
+  ],
+  "year": 1420,
+  "height_m": null,
+  "floors": null,
+  "structural_system": "timber",
+  "structural_note": "Деревянный каркас (главный зал — круглый)",
+  "building_type": "religious",
+  "notes": [
+   "Главный зал — Зал молитв об урожае — круглое деревянное здание на трёхъярусной каменной террасе; перестроен после пожара 1889 года."
+  ],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "editor",
+   "architects": "wikidata",
+   "styles": "wikidata",
+   "structural_system": "editor",
+   "building_type": "editor"
+  },
+  "photos": [
+   {
+    "file": "Temple of Heaven 20160323 01.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Temple_of_Heaven_20160323_01.jpg/1920px-Temple_of_Heaven_20160323_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_20160323_01.jpg",
+    "author": "Shujianyang",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "w": 2400,
+    "h": 1597
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "giant-wild-goose-pagoda",
+  "qid": "Q1047061",
+  "status": "published",
+  "name_ru": "Большая пагода диких гусей",
+  "name_full_ru": "Большая пагода диких гусей",
+  "name_en": "Giant Wild Goose Pagoda",
+  "city": "Сиань",
+  "country": "Китай",
+  "coords": {
+   "lat": 34.219769,
+   "lon": 108.959335
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%B0%D1%8F_%D0%BF%D0%B0%D0%B3%D0%BE%D0%B4%D0%B0_%D0%B4%D0%B8%D0%BA%D0%B8%D1%85_%D0%B3%D1%83%D1%81%D0%B5%D0%B9",
+  "extract_ru": "Большая пагода диких гусей — кирпичная пагода, построенная в Чанъане в то время, когда он был столицей китайской империи Тан.",
+  "architects": [],
+  "styles": [],
+  "materials": [],
+  "heritage": [
+   "Охраняемые памятники КНР",
+   "часть объекта всемирного наследия"
+  ],
+  "instance_of": [
+   "пагода",
+   "Наклонные башни",
+   "AAAAA",
+   "культурное наследие Китая"
+  ],
+  "year": 648,
+  "height_m": null,
+  "floors": null,
+  "structural_system": "masonry_unreinforced",
+  "structural_note": "Неармированная кирпичная кладка",
+  "building_type": "religious",
+  "notes": [
+   "Кирпичная пагода VII века. Землетрясение 1556 года разрушило её верхние ярусы — типичное поведение неармированной кладки."
+  ],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "styles": "wikidata",
+   "structural_system": "editor",
+   "building_type": "editor"
+  },
+  "photos": [
+   {
+    "file": "Giant Wild Goose Pagoda.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Giant_Wild_Goose_Pagoda.jpg/1920px-Giant_Wild_Goose_Pagoda.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Giant_Wild_Goose_Pagoda.jpg",
+    "author": "Alex Kwok",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "w": 2560,
+    "h": 1920
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "shanghai-tower",
+  "qid": "Q18547",
+  "status": "published",
+  "name_ru": "Шанхайская башня",
+  "name_full_ru": "Шанхайская башня",
+  "name_en": "Shanghai Tower",
+  "city": "Шанхай",
+  "country": "Китай",
+  "coords": {
+   "lat": 31.2355,
+   "lon": 121.501
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%A8%D0%B0%D0%BD%D1%85%D0%B0%D0%B9%D1%81%D0%BA%D0%B0%D1%8F_%D0%B1%D0%B0%D1%88%D0%BD%D1%8F",
+  "extract_ru": "Шанхайская башня — сверхвысокое здание в районе Пудун города Шанхай в Китае. Высота здания составляет 632 м, общая площадь — 380 тыс. м². Рядом с небоскребом стоят башня Цзинь Мао и Шанхайский всемирный финансовый центр.",
+  "architects": [
+   "Gensler"
+  ],
+  "styles": [
+   "архитектура постмодернизма"
+  ],
+  "materials": [],
+  "heritage": [],
+  "instance_of": [
+   "небоскрёб"
+  ],
+  "year": 2014,
+  "height_m": 632.0,
+  "floors": 128,
+  "structural_system": "rc_wall",
+  "structural_note": "Железобетонное ядро с аутригерами и композитными мегаколоннами",
+  "building_type": "office",
+  "notes": [
+   "Ядро из железобетона связано с внешними мегаколоннами аутригерами; на верху — маятниковый гаситель колебаний."
+  ],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "styles": "wikidata",
+   "structural_system": "editor",
+   "building_type": "editor"
+  },
+  "photos": [
+   {
+    "file": "Shanghai Tower in 2015 (2).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Shanghai_Tower_in_2015_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Shanghai_Tower_in_2015_(2).jpg",
+    "author": "https://www.pxfuel.com/en/free-photo-ovozr",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "w": 432,
+    "h": 768
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "cctv-headquarters",
+  "qid": "Q754321",
+  "status": "published",
+  "name_ru": "Штаб-квартира CCTV",
+  "name_full_ru": "Штаб-квартира CCTV",
+  "name_en": "China Media Group Guanghua Road Office Area",
+  "city": "Пекин",
+  "country": "Китай",
+  "coords": {
+   "lat": 39.913842,
+   "lon": 116.457981
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%A8%D1%82%D0%B0%D0%B1-%D0%BA%D0%B2%D0%B0%D1%80%D1%82%D0%B8%D1%80%D0%B0_CCTV",
+  "extract_ru": "Штаб-квартира CCTV — небоскрёб в Пекине, штаб-квартира Центрального телевидения Китая. Строительные работы начались 22 сентября 2004 года, в 2009 году строение было завершено.",
+  "architects": [
+   "Office for Metropolitan Architecture"
+  ],
+  "styles": [],
+  "materials": [],
+  "heritage": [],
+  "instance_of": [
+   "небоскрёб"
+  ],
+  "year": 2012,
+  "height_m": 234.0,
+  "floors": 44,
+  "structural_system": "steel_frame",
+  "structural_note": "Стальной диагональный каркас (диагрид)",
+  "building_type": "office",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "styles": "wikidata",
+   "structural_system": "editor",
+   "building_type": "editor"
+  },
+  "photos": [
+   {
+    "file": "Guanghua Road Office Area of CMG (20240907141412).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Guanghua_Road_Office_Area_of_CMG_%2820240907141412%29.jpg/1920px-Guanghua_Road_Office_Area_of_CMG_%2820240907141412%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Guanghua_Road_Office_Area_of_CMG_(20240907141412).jpg",
+    "author": "HoweyYuan",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "w": 5505,
+    "h": 4595
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "beijing-national-stadium",
+  "qid": "Q133525",
+  "status": "published",
+  "name_ru": "Национальный стадион «Птичье гнездо»",
+  "name_full_ru": "Национальный стадион",
+  "name_en": "Beijing National Stadium",
+  "city": "Пекин",
+  "country": "Китай",
+  "coords": {
+   "lat": 39.991544,
+   "lon": 116.390478
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%9D%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D1%81%D1%82%D0%B0%D0%B4%D0%B8%D0%BE%D0%BD_%28%D0%9F%D0%B5%D0%BA%D0%B8%D0%BD%29",
+  "extract_ru": "Пеки́нский национа́льный стадио́н, также известный как «Пти́чье гнездо́» — многофункциональный спортивный комплекс, созданный для проведения летних Олимпийских игр 2008, находящийся в Олимпийский парке, рядом с плавательным комплексом. На этом стадионе, помимо проведения спортивных состязаний, состоялись церемонии открытия и закрытия Олимпийских игр 2008 года. Строительство стадиона начато в декабре 2003 года по проекту бюро Херцог и де Мёрон и группы китайских архитекторов под руководством Ли Сингана, который позднее был главным конструктором кластера Олимпиады-2022 в Яньцине. Открытие стадиона состоялось в марте 2008 года.",
+  "architects": [
+   "Херцог и де Мёрон",
+   "Ай Вэйвэй"
+  ],
+  "styles": [
+   "хай-тек"
+  ],
+  "materials": [],
+  "heritage": [],
+  "instance_of": [
+   "стадион"
+  ],
+  "year": 2008,
+  "height_m": null,
+  "floors": null,
+  "structural_system": "steel_frame",
+  "structural_note": "Стальная пространственная оболочка",
+  "building_type": "public",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "styles": "wikidata",
+   "structural_system": "editor",
+   "building_type": "editor"
+  },
+  "photos": [
+   {
+    "file": "Beijing National Stadium from the Central Axis (20220905140702).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Beijing_National_Stadium_from_the_Central_Axis_%2820220905140702%29.jpg/1920px-Beijing_National_Stadium_from_the_Central_Axis_%2820220905140702%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Beijing_National_Stadium_from_the_Central_Axis_(20220905140702).jpg",
+    "author": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "w": 6800,
+    "h": 4533
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "palace-of-the-republic-almaty",
+  "qid": "Q2047375",
+  "status": "published",
+  "name_ru": "Дворец Республики",
+  "name_full_ru": "Дворец Республики (Алма-Ата)",
+  "name_en": "Palace of the Republic",
+  "city": "Алматы",
+  "country": "Казахстан",
+  "coords": {
+   "lat": 43.243209,
+   "lon": 76.959475
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%94%D0%B2%D0%BE%D1%80%D0%B5%D1%86_%D0%A0%D0%B5%D1%81%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B8_%28%D0%90%D0%BB%D0%BC%D0%B0-%D0%90%D1%82%D0%B0%29",
+  "extract_ru": "Дворец Республики — здание в Алма-Ате, предназначенное для проведения концертов, фестивалей и прочих культурных мероприятий. Расположен на перекрёстке проспекта Достык и проспекта Абая.",
+  "architects": [],
+  "styles": [],
+  "materials": [],
+  "heritage": [],
+  "instance_of": [
+   "концертный зал",
+   "многоцелевой зал"
+  ],
+  "year": 1970,
+  "height_m": null,
+  "floors": null,
+  "structural_system": "rc_frame",
+  "structural_note": "Железобетонный каркас",
+  "building_type": "public",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "heritage": "wikidata",
+   "height_m": "wikidata",
+   "year": "wikidata",
+   "architects": "wikidata",
+   "styles": "wikidata",
+   "structural_system": "editor",
+   "building_type": "editor"
+  },
+  "photos": [
+   {
+    "file": "Palace of the Republic, Almaty 2022.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Palace_of_the_Republic%2C_Almaty_2022.jpg/1920px-Palace_of_the_Republic%2C_Almaty_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Palace_of_the_Republic,_Almaty_2022.jpg",
+    "author": "DS28",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "w": 3264,
+    "h": 2448
+   }
+  ],
+  "plan": null
+ },
+ {
+  "slug": "almaty-tv-tower",
+  "qid": "Q960515",
+  "status": "published",
+  "name_ru": "Алматинская телебашня на Кок-Тобе",
+  "name_full_ru": "Алматинская телебашня",
+  "name_en": "Almaty Tower",
+  "city": "Алматы",
+  "country": "Казахстан",
+  "coords": {
+   "lat": 43.228888888889,
+   "lon": 76.976111111111
+  },
+  "wiki_ru": "https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BA%D1%82%D0%BE%D0%B1%D0%B5_%28%D1%82%D0%B5%D0%BB%D0%B5%D0%B1%D0%B0%D1%88%D0%BD%D1%8F%29",
+  "extract_ru": "Телебашня «Коктобе́» — телевизионная и радиовещательная башня, расположенная в городе Алматы на склонах горы Коктобе.",
+  "architects": [],
+  "styles": [
+   "советский архитектурный модернизм"
+  ],
+  "materials": [],
+  "heritage": [],
+  "instance_of": [
+   "телебашня"
+  ],
+  "year": 1983,
+  "height_m": 371.5,
+  "floors": null,
+  "structural_system": "steel_frame",
+  "structural_note": "Стальная решётчатая башня",
+  "building_type": "public",
+  "notes": [],
+  "field_sources": {
+   "name_full_ru": "wikidata",
+   "floors": "wikidata",
+   "lat": "wikidata",
+   "materials": "wikidata",
+   "heritage": "wikidata",
+   "height_m": "editor",
+   "year": "editor",
+   "architects": "wikidata",
+   "styles": "wikidata",
+   "structural_system": "editor",
+   "building_type": "editor"
+  },
+  "photos": [
+   {
+    "file": "TV-Turm Almaty - 3.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/TV-Turm_Almaty_-_3.jpg/1920px-TV-Turm_Almaty_-_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:TV-Turm_Almaty_-_3.jpg",
+    "author": "Michael Grau",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "w": 2560,
+    "h": 1920
    }
   ],
   "plan": null

@@ -16,7 +16,8 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from . import catalog_models  # noqa: F401 — регистрирует таблицы каталога до create_all
-from .catalog_service import apply_data_fixes, seed_catalog
+from .catalog_models import MLModel
+from .catalog_service import apply_data_fixes, seed_catalog, sync_seed_objects
 from .config import settings
 from .db import SessionLocal, get_db
 from .ml_service import MIN_SAMPLES, active_params, train_and_save, training_samples
@@ -45,9 +46,12 @@ async def lifespan(app: FastAPI):
     with SessionLocal() as db:
         init_db(db)
         seed_catalog(db)  # пустая база заполняется каталогом из backend/app/showcase
+        sync_seed_objects(db)  # новые объекты каталога из objects.json
         apply_data_fixes(db)  # точечные исправления данных в уже заполненной базе
-        if not active_params(db) and len(training_samples(db)) >= MIN_SAMPLES:
-            train_and_save(db, None)  # первая версия модели, чтобы прогнозы работали сразу
+        n = len(training_samples(db))
+        active = db.scalar(select(MLModel).where(MLModel.active.is_(True)))
+        if n >= MIN_SAMPLES and (not active or active.n_samples < n):
+            train_and_save(db, None)  # первая версия модели или переобучение на пополненном каталоге
     yield
 
 

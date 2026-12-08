@@ -397,6 +397,11 @@ DATA_FIXES = [
         "note": "Архитекторы — по русской Википедии: группа Союза архитекторов Казахстана под руководством Акмурзы Рустембекова. "
                 "В Wikidata Норман Фостер указан ошибочно — его в Астане проекты «Хан Шатыр» и Дворец мира и согласия.",
     },
+    {   # Нашёл детектор аномалий на странице «ИИ»: 1483 м на 88 этажей — 16,9 м на этаж.
+        # 1483 — высота в футах (Wikidata отдала значение без перевода единиц), в метрах — 451,9.
+        "slug": "petronas-towers", "field": "height_m", "wrong": 1483.0, "value": 451.9,
+        "note": "Высота 451,9 м. В исходных данных стояло 1483 — это высота в футах; ошибку нашёл детектор аномалий ИИ.",
+    },
 ]
 
 
@@ -404,16 +409,34 @@ def apply_data_fixes(db: Session) -> int:
     n = 0
     for fx in DATA_FIXES:
         o = db.scalar(select(CatalogObject).where(CatalogObject.slug == fx["slug"]))
-        if not o or not any(a.name == fx["wrong"] for a in o.architects):
+        if not o:
             continue
-        o.architects = [get_or_create(db, Architect, name) for name in fx["architects"]]
-        o.field_sources = {**(o.field_sources or {}), "architects": "editor"}
+        if "field" in fx:  # исправление значения поля
+            if getattr(o, fx["field"]) != fx["wrong"]:
+                continue
+            setattr(o, fx["field"], fx["value"])
+            o.field_sources = {**(o.field_sources or {}), fx["field"]: "editor"}
+        else:              # исправление архитекторов
+            if not any(a.name == fx["wrong"] for a in o.architects):
+                continue
+            o.architects = [get_or_create(db, Architect, name) for name in fx["architects"]]
+            o.field_sources = {**(o.field_sources or {}), "architects": "editor"}
         if fx["note"] not in (o.notes or []):
             o.notes = [*(o.notes or []), fx["note"]]
         n += 1
     if n:
         db.commit()
     return n
+
+
+def sync_seed_objects(db: Session) -> int:
+    """Объекты из objects.json, которых ещё нет в базе (каталог пополнили после первого запуска сайта)."""
+    rows = json.loads((DATA_DIR / "objects.json").read_text(encoding="utf-8"))
+    have = set(db.scalars(select(CatalogObject.slug)))
+    added = [object_from_seed(db, d) for d in rows if d["slug"] not in have]
+    if added:
+        db.commit()
+    return len(added)
 
 
 def export_object(db: Session, o: CatalogObject) -> dict:
