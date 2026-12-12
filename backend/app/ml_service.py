@@ -85,9 +85,12 @@ def prediction_for_object(db: Session, o: CatalogObject) -> dict | None:
     full = ml.predict(params, feats)
     if oof:
         g = oof["logreg"]
+        ok = ml.accepted_groups(o.structural_system, oof["label"])
+        hybrid = len(ok) > 1
         out = {**full, "group": g, "label": ml.GROUPS[g], "probability": oof["logreg_p"],
                "structural_system": ml.GROUP_TO_SYSTEM[g], "out_of_fold": True, "truth": oof["label"],
-               "truth_label": ml.GROUPS[oof["label"]], "correct": g == oof["label"]}
+               "truth_label": "смешанная: каменная кладка + железобетон" if hybrid else ml.GROUPS[oof["label"]],
+               "correct": g in ok, "partial": hybrid and g in ok}
     else:
         out = {**full, "out_of_fold": False, "truth": None, "correct": None}
     out.update(version=version, algorithm="логистическая регрессия")

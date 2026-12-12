@@ -61,7 +61,7 @@ export interface MLPrediction {
   knn_group: string; contributions: { feature: string; label: string; value: number }[]; structural_system: string
   tree_probabilities?: Record<string, number>; tree_group?: string; tree_path?: string[]
   mlp_probabilities?: Record<string, number>; mlp_group?: string
-  out_of_fold?: boolean; truth?: string | null; truth_label?: string; correct?: boolean | null; version: number; algorithm?: string
+  out_of_fold?: boolean; truth?: string | null; truth_label?: string; correct?: boolean | null; partial?: boolean; version: number; algorithm?: string
 }
 export interface Similar { slug: string; similarity: number; group: string; name_ru?: string; city?: string | null; year?: number | null; photo?: string | null }
 export interface ShowcaseDetail {

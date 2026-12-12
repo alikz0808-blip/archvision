@@ -116,9 +116,10 @@ def anomalies(db: DB):
               "building_type": o.building_type, "structural_system": o.structural_system, "features": object_features(db, o),
               "photo": next((p.url for p in o.photos if p.kind == "photo"), None)} for o in rows]
     disputes = {}
+    systems = {o.slug: o.structural_system for o in rows}
     if ap := active_params(db):
         for slug, v in ap[2].get("oof", {}).items():
-            if v["logreg"] != v["label"]:
+            if v["logreg"] not in ml.accepted_groups(systems.get(slug), v["label"]):
                 disputes[slug] = {"predicted": v["logreg"], "p": v["logreg_p"],
                                   "agree": sum(v.get(a) == v["logreg"] for a in ("knn", "tree", "mlp"))}
     return ml_anomaly.analyze(items, disputes)
@@ -166,7 +167,7 @@ def active_learning(db: DB):
     disputes = []
     for slug, v in metrics.get("oof", {}).items():
         o = by_slug.get(slug)
-        if not o or v["logreg"] == v["label"]:
+        if not o or v["logreg"] in ml.accepted_groups(o.structural_system, v["label"]):
             continue
         agree = sum(v.get(a) == v["logreg"] for a in ("knn", "tree", "mlp"))
         disputes.append({"id": o.id, "slug": slug, "name": o.name_ru, "label": v["label"], "label_ru": ml.GROUPS[v["label"]],

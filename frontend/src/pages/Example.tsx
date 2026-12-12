@@ -101,7 +101,8 @@ function AiSection({ a }: { a: ShowcaseDetail }) {
         <div>
           <span className="eyebrow">Прогноз модели v{m.version}{m.out_of_fold ? ' · объект не участвовал в обучении этой оценки' : ''}</span>
           <div className="tier-big" style={{ marginTop: 10, color: GROUP_COLOR[m.group] }}>{m.label}</div>
-          {m.truth && <p style={{ fontSize: 15 }}>Эталон в базе: <b>{m.truth_label}</b> — {m.correct ? <span className="ok-mark">модель угадала ✓</span> : <span className="bad-mark">модель ошиблась ✕</span>}</p>}
+          {m.truth && <p style={{ fontSize: 15 }}>Эталон в базе: <b>{m.truth_label}</b> — {m.correct ? <span className="ok-mark">{m.partial ? 'модель назвала одну из двух частей конструкции ✓' : 'модель угадала ✓'}</span> : <span className="bad-mark">модель ошиблась ✕</span>}</p>}
+          {m.out_of_fold && <p className="sub" style={{ marginTop: 0 }}>Итог выше — модель, которая не видела это здание при обучении. Полосы ниже — модель, обученная на всех объектах, поэтому проценты могут отличаться.</p>}
           <div style={{ marginTop: 16 }}>
             {Object.entries(m.probabilities).sort((x, y) => y[1] - x[1]).map(([g, p]) =>
               <div key={g} className="prob"><span>{labels[g]}</span><span className="track"><i style={{ width: `${p * 100}%`, background: GROUP_COLOR[g] }} /></span><span className="mono">{(p * 100).toFixed(0)}%</span></div>)}

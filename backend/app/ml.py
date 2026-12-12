@@ -29,6 +29,14 @@ SYSTEM_TO_GROUP = {
     "rc_frame": "concrete", "rc_wall": "concrete", "rc_shell": "concrete", "precast_panel": "concrete",
     "hybrid_masonry_rc": "concrete", "steel_frame": "steel", "timber": "timber",
 }
+# Смешанные системы: при проверке прогноза верна любая из частей конструкции.
+ACCEPTED_GROUPS = {"hybrid_masonry_rc": {"masonry", "concrete"}}
+
+
+def accepted_groups(system: str | None, label: str) -> set[str]:
+    return ACCEPTED_GROUPS.get(system or "", {label})
+
+
 GROUP_TO_SYSTEM = {"masonry": "masonry_unreinforced", "concrete": "rc_frame", "steel": "steel_frame", "timber": "timber"}
 
 MATERIAL_KEYS = {
