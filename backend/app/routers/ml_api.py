@@ -61,6 +61,8 @@ def activate(mid: int, db: DB, user: CurrentUser):
     m = db.get(MLModel, mid)
     if not m:
         raise HTTPException(404, "Версия не найдена")
+    if len(m.params.get("mean", [])) != len(ml.FEATURES):
+        raise HTTPException(409, "Эта версия обучена на другом наборе признаков — переобучите модель")
     activate_model(db, m)
     audit(db, user, "activate", "ml_model", m.id, version=m.version)
     db.commit()

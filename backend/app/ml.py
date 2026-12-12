@@ -50,8 +50,11 @@ MATERIAL_KEYS = {
 }
 TYPE_GROUPS = {"religious": ("religious",), "residential": ("residential_multi", "residential_single"),
                "civic": ("public", "office", "commercial", "school", "hospital")}
+# Главный материал — первый в списке (так их перечисляют Wikidata и редакторы): «сталь, известняк» у
+# Эмпайр-стейт-билдинг — стальной каркас под каменной облицовкой, а не кладка.
+MAIN_KEYS = {k: "main_" + k[4:] for k in MATERIAL_KEYS}
 FEATURES = (["year", "year_missing", "log_height", "height_missing", "log_floors", "floors_missing", "log_area",
-             "area_missing", "abs_lat"] + list(MATERIAL_KEYS) + [f"type_{t}" for t in TYPE_GROUPS])
+             "area_missing", "abs_lat"] + list(MATERIAL_KEYS) + list(MAIN_KEYS.values()) + [f"type_{t}" for t in TYPE_GROUPS])
 FEATURE_LABELS = {
     "year": "Год постройки", "year_missing": "Год неизвестен", "log_height": "Высота (лог.)",
     "height_missing": "Высота неизвестна", "log_floors": "Этажность (лог.)", "floors_missing": "Этажность неизвестна",
@@ -60,6 +63,10 @@ FEATURE_LABELS = {
     "mat_steel": "Материал: сталь", "mat_glass": "Материал: стекло", "mat_wood": "Материал: дерево",
     "mat_earth": "Материал: глина", "type_religious": "Тип: культовое", "type_residential": "Тип: жилое",
     "type_civic": "Тип: общественное",
+    "main_stone": "Главный материал: камень", "main_brick": "Главный материал: кирпич",
+    "main_concrete": "Главный материал: бетон", "main_steel": "Главный материал: сталь",
+    "main_glass": "Главный материал: стекло", "main_wood": "Главный материал: дерево",
+    "main_earth": "Главный материал: глина",
 }
 
 
@@ -73,8 +80,10 @@ def featurize(year=None, height_m=None, floors=None, area_m2=None, materials=(),
         "log_area": math.log1p(area_m2) if area_m2 else 0.0, "area_missing": 0.0 if area_m2 else 1.0,
         "abs_lat": abs(lat) if lat is not None else 40.0,
     }
+    first = (list(materials or []) or [""])[0].lower()
     for k, words in MATERIAL_KEYS.items():
         f[k] = 1.0 if any(w in mats for w in words) else 0.0
+        f[MAIN_KEYS[k]] = 1.0 if any(w in first for w in words) else 0.0
     for t, vals in TYPE_GROUPS.items():
         f[f"type_{t}"] = 1.0 if building_type in vals else 0.0
     return f

@@ -150,7 +150,7 @@ export default function AiPage() {
           </div>
           <div className="steps" style={{ gridTemplateColumns: 'repeat(5, 1fr)' }}>
             <div className="step"><span className="label">1 · данные</span><h4>{st?.available_samples ?? '…'} объектов</h4><p>Объекты каталога с указанной несущей системой — это «учитель» (метки).</p></div>
-            <div className="step"><span className="label">2 · признаки</span><h4>{st?.features.length ?? 19} чисел</h4><p>Год, высота и площадь (логарифм), флаги материалов, тип, широта, признаки «значение неизвестно».</p></div>
+            <div className="step"><span className="label">2 · признаки</span><h4>{st?.features.length ?? 19} чисел</h4><p>Год, высота и площадь (логарифм), флаги материалов и главный материал, тип, широта, признаки «значение неизвестно».</p></div>
             <div className="step"><span className="label">3 · модели</span><h4>4 алгоритма</h4><p>Логистическая регрессия, k ближайших соседей, дерево решений и нейросеть — все написаны с нуля.</p></div>
             <div className="step"><span className="label">4 · обучение</span><h4>Градиентный спуск</h4><p>500 эпох, минимизация кросс-энтропии с L2-регуляризацией против переобучения.</p></div>
             <div className="step"><span className="label">5 · проверка</span><h4>{met?.k_folds ?? 5}-блочная CV</h4><p>Каждый объект предсказывается моделью, которая его не видела.</p></div>
