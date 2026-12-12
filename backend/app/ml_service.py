@@ -12,6 +12,9 @@ from .catalog_service import footprint, load_site, prefetch_for_list
 
 TARGET = "structural_group"
 MIN_SAMPLES = 12
+# Меняется, когда меняются данные или признаки без роста числа объектов — модель переобучится при запуске.
+# 2: заполнены материалы у 32 объектов каталога, расширен словарь материалов.
+ML_DATA_VERSION = 2
 
 
 def object_features(db: Session, o: CatalogObject, site: dict | None = None) -> dict:
@@ -40,6 +43,7 @@ def train_and_save(db: Session, user_id: int | None, activate: bool = True) -> M
     res = ml.train(samples)
     res["metrics"]["train_seconds"] = round(time.perf_counter() - t0, 2)
     res["metrics"]["sample_names"] = {s["slug"]: s["name"] for s in samples}
+    res["metrics"]["data_version"] = ML_DATA_VERSION
     version = (db.scalar(select(func.max(MLModel.version))) or 0) + 1
     m = MLModel(version=version, algorithm="softmax-logreg + kNN", target=TARGET, features=ml.FEATURES,
                 params=res["params"], metrics=res["metrics"], n_samples=len(samples), trained_by=user_id)

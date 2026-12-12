@@ -404,9 +404,59 @@ DATA_FIXES = [
     },
 ]
 
+# Wikidata не отдала материалы (P186) для этих зданий, и ИИ угадывал систему вслепую —
+# «Вестминстерское аббатство — дерево». Основные материалы несущих конструкций — по Википедии.
+# Заполняем только пустые списки: данные из источников и правки редакторов не трогаем.
+MATERIAL_FILLS = {
+    "almaty-tv-tower": ["сталь"],
+    "atomium": ["сталь", "алюминий"],
+    "bayterek": ["сталь", "стекло"],
+    "beijing-national-stadium": ["сталь"],
+    "bibi-khanym-mosque": ["обожжённый кирпич"],
+    "cctv-headquarters": ["сталь", "стекло"],
+    "centre-georges-pompidou": ["сталь", "стекло"],
+    "cologne-cathedral": ["камень (трахит, песчаник)"],
+    "flatiron-building": ["сталь", "известняк", "терракота"],
+    "genbaku-dome": ["кирпич", "сталь"],
+    "giant-wild-goose-pagoda": ["кирпич"],
+    "guggenheim-bilbao": ["сталь", "титан", "известняк", "стекло"],
+    "habitat-67": ["сборный железобетон"],
+    "hall-of-supreme-harmony": ["древесина"],
+    "himeji-castle": ["древесина", "штукатурка", "камень"],
+    "hotel-kazakhstan": ["монолитный железобетон"],
+    "khan-shatyr-entertainment-center": ["сталь", "ETFE-плёнка"],
+    "kiyomizu-dera": ["древесина"],
+    "lotus-temple": ["бетон", "мрамор"],
+    "matsumoto-castle": ["древесина", "камень"],
+    "notre-dame-de-chartres": ["известняк"],
+    "palace-of-the-republic-almaty": ["железобетон"],
+    "petronas-towers": ["железобетон", "сталь", "стекло"],
+    "salk-institute-for-biological-studies": ["бетон"],
+    "seagram-building": ["сталь", "бронза", "стекло"],
+    "shanghai-tower": ["железобетон", "сталь", "стекло"],
+    "solomon-r-guggenheim-museum": ["железобетон"],
+    "t-dai-ji-temple": ["древесина"],
+    "temple-of-heaven": ["древесина"],
+    "tokyo-tower": ["сталь"],
+    "twa-flight-center": ["железобетон"],
+    "westminster-abbey": ["известняк"],
+}
+
+
+def apply_material_fills(db: Session) -> int:
+    rows = db.scalars(select(CatalogObject).where(CatalogObject.slug.in_(list(MATERIAL_FILLS))))
+    n = 0
+    for o in rows:
+        if o.materials:
+            continue
+        o.materials = list(MATERIAL_FILLS[o.slug])
+        o.field_sources = {**(o.field_sources or {}), "materials": "editor"}
+        n += 1
+    return n
+
 
 def apply_data_fixes(db: Session) -> int:
-    n = 0
+    n = apply_material_fills(db)
     for fx in DATA_FIXES:
         o = db.scalar(select(CatalogObject).where(CatalogObject.slug == fx["slug"]))
         if not o:

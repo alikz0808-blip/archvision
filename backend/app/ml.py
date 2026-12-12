@@ -40,13 +40,13 @@ def accepted_groups(system: str | None, label: str) -> set[str]:
 GROUP_TO_SYSTEM = {"masonry": "masonry_unreinforced", "concrete": "rc_frame", "steel": "steel_frame", "timber": "timber"}
 
 MATERIAL_KEYS = {
-    "mat_stone": ("камень", "мрамор", "известняк", "гранит", "песчаник", "stone"),
+    "mat_stone": ("камень", "мрамор", "известняк", "гранит", "песчаник", "травертин", "туф", "stone"),
     "mat_brick": ("кирпич", "brick"),
     "mat_concrete": ("бетон", "concrete"),
     "mat_steel": ("сталь", "железо", "чугун", "металл", "steel", "metal"),
     "mat_glass": ("стекло", "glass"),
-    "mat_wood": ("дерев", "древесина", "wood"),
-    "mat_earth": ("сырец", "глина", "саман", "adobe"),
+    "mat_wood": ("дерев", "древесина", "wood", "сосна", "pine", "кедр"),
+    "mat_earth": ("сырец", "глина", "саман", "adobe", "адоб"),
 }
 TYPE_GROUPS = {"religious": ("religious",), "residential": ("residential_multi", "residential_single"),
                "civic": ("public", "office", "commercial", "school", "hospital")}

@@ -20,7 +20,7 @@ from .catalog_models import MLModel
 from .catalog_service import apply_data_fixes, seed_catalog, sync_seed_objects
 from .config import settings
 from .db import SessionLocal, get_db
-from .ml_service import MIN_SAMPLES, active_params, train_and_save, training_samples
+from .ml_service import MIN_SAMPLES, ML_DATA_VERSION, active_params, train_and_save, training_samples
 from .models import AnalysisRun, Building, ClaimAssertion, Favorite, Media, User
 from .pipeline import PIPELINE_VERSION, execute_run
 from .report import photo_bytes_for, summary_pdf
@@ -50,7 +50,8 @@ async def lifespan(app: FastAPI):
         apply_data_fixes(db)  # точечные исправления данных в уже заполненной базе
         n = len(training_samples(db))
         active = db.scalar(select(MLModel).where(MLModel.active.is_(True)))
-        if n >= MIN_SAMPLES and (not active or active.n_samples < n):
+        if n >= MIN_SAMPLES and (not active or active.n_samples < n
+                                 or (active.metrics or {}).get("data_version") != ML_DATA_VERSION):
             train_and_save(db, None)  # первая версия модели или переобучение на пополненном каталоге
     yield
 
