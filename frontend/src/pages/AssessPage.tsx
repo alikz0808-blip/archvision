@@ -76,8 +76,8 @@ function MapBox({ onPick, apiRef, googleKey }: { onPick: (lat: number, lon: numb
     return () => cleanup()
   }, [googleKey]) // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <div style={{ position: 'relative' }}>
-      <div ref={el} className="map-wrap" style={{ height: 'calc(100vh - 64px - 150px)', cursor: 'crosshair' }} />
+    <div className="assess-map">
+      <div ref={el} className="map-wrap" style={{ cursor: 'crosshair' }} />
       {provider && <span className="mono map-provider">{provider === 'google' ? 'Google Maps' : 'Спутник Esri · ключ Google не задан'}</span>}
     </div>
   )
@@ -140,7 +140,7 @@ export default function AssessPage() {
       <div className="wrap">
         <div className="toolbar">
           <div><span className="eyebrow">Оценка здания</span><h2 style={{ fontSize: 32, marginTop: 6 }}>Нажмите на любое здание на карте</h2></div>
-          <form className="form" onSubmit={search} style={{ display: 'flex', gap: 8 }}>
+          <form className="form assess-search" onSubmit={search}>
             <input value={q} onChange={e => setQ(e.target.value)} placeholder="Адрес: Абая 10 или ул. Жандосова 55" style={{ width: 320 }} />
             <button className="btn" type="submit" style={{ height: 44 }}>Найти</button>
           </form>

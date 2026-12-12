@@ -403,8 +403,18 @@ table.data img { width: 56px; height: 40px; object-fit: cover; }
 .cluster-tip img { width: 100%; height: 100px; object-fit: cover; }
 
 /* ---------- Оценка здания ---------- */
-.assess-layout { display: grid; grid-template-columns: 1fr 440px; gap: 20px; align-items: start; }
-.assess-panel { display: grid; gap: 14px; max-height: calc(100vh - 64px - 150px); overflow-y: auto; padding-right: 4px; }
+/* Карта прилипает к верху и остаётся на экране, пока справа прокручивается результат: без внутренней прокрутки
+   колонки и без пустого места под картой. minmax(0, …) — чтобы широкое содержимое не распирало колонку вбок. */
+.assess-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.assess-map { position: sticky; top: 76px; }
+.assess-map .map-wrap { height: calc(100vh - 96px); min-height: 420px; }
+.assess-panel { display: grid; gap: 14px; min-width: 0; }
+.assess-panel > * { min-width: 0; }
+.assess-panel select, .assess-panel input { max-width: 100%; }
+.assess-search { display: flex; flex-direction: row; align-items: center; gap: 8px; flex-wrap: wrap; }
+.assess-search input { flex: 1 1 240px; min-width: 0; }
+.wi-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 14px; }
+.wi-tabs .pill.on { background: var(--ink); color: var(--white); border-color: var(--ink); }
 .map-provider { position: absolute; left: 50px; bottom: 8px; z-index: 500; background: rgba(251,250,248,.9); padding: 3px 8px; font-size: 10.5px; }
 .risk-head { display: grid; grid-template-columns: 92px 1fr; gap: 16px; align-items: center; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--rule); }
 .risk-gauge { --v: 0; --c: var(--ink); width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center;
@@ -418,7 +428,8 @@ table.data img { width: 56px; height: 40px; object-fit: cover; }
 .crit-src { font-size: 10px; color: var(--muted); margin-top: 3px; text-transform: none; letter-spacing: 0; }
 .recent-btn { display: flex; align-items: center; gap: 4px; width: 100%; border: 0; border-bottom: 1px solid var(--rule); background: transparent; padding: 8px 0; text-align: left; font-size: 13.5px; }
 .recent-btn .mono { margin-left: auto; }
-@media (max-width: 1100px) { .assess-layout { grid-template-columns: 1fr; } .assess-panel { max-height: none; } }
+@media (max-width: 1100px) { .assess-layout { grid-template-columns: 1fr; } .assess-map { position: relative; top: auto; }
+  .assess-map .map-wrap { height: 60vh; min-height: 320px; } }
 .atlas-legend { position: absolute; right: 12px; bottom: 24px; z-index: 500; background: rgba(251,250,248,.95); border: 1px solid var(--ink); padding: 10px 12px; display: grid; gap: 4px; font-size: 12.5px; max-width: 260px; }
 .atlas-ramp { display: block; height: 10px; background: linear-gradient(90deg, rgb(244,232,196), rgb(226,160,90), rgb(179,64,28), rgb(110,25,15)); }
 .quick-nav { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); border-left: 1px solid var(--line, #d8d4cc); }
