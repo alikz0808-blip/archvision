@@ -7,7 +7,7 @@ import { GROUP_COLOR, GROUP_LABEL } from '../components/kit'
 import { TIER_COLOR, TIER_LABEL } from '../components/ui'
 
 type Metric = 'ix' | 'high' | 'res'
-const METRIC_LABEL: Record<Metric, string> = { ix: 'Средний индекс риска', high: 'Доля зданий высокого риска', res: 'Жители (оценка)' }
+const METRIC_LABEL: Record<Metric, string> = { ix: 'Средний индекс риска', high: 'Доля зданий повышенного и высокого риска', res: 'Жители (оценка)' }
 
 function ramp(v: number): string { // 0..1 → светло-жёлтый → терракота → тёмно-красный
   const stops = [[244, 232, 196], [226, 160, 90], [179, 64, 28], [110, 25, 15]]
@@ -62,7 +62,7 @@ export default function AtlasPage() {
     if (!g || !m) return
     g.clearLayers()
     if (zoom >= 15 || !cells.length) return
-    const raw = cells.map(c => metric === 'ix' ? c.ix : metric === 'high' ? c.high : Math.sqrt(c.res))
+    const raw = cells.map(c => metric === 'ix' ? c.ix : metric === 'high' ? c.risk : Math.sqrt(c.res))
     const sorted = [...raw].sort((x, y) => x - y)
     const lo = sorted[Math.floor(sorted.length * 0.05)], hi = sorted[Math.floor(sorted.length * 0.95)]
     const half = 300 / 110_540, halfLon = 300 / (111_320 * Math.cos(43.25 * Math.PI / 180))
@@ -70,7 +70,7 @@ export default function AtlasPage() {
       const v = (raw[k] - lo) / (hi - lo || 1)
       L.rectangle([[c.lat - half, c.lon - halfLon], [c.lat + half, c.lon + halfLon]],
         { stroke: false, fillColor: ramp(v), fillOpacity: 0.62 })
-        .bindTooltip(`${c.n} зданий · индекс ${c.ix} · высокий риск ${Math.round(c.high * 100)}% · жителей ≈ ${c.res.toLocaleString('ru-RU')}`)
+        .bindTooltip(`${c.n} зданий · индекс ${c.ix} · повышенный и высокий риск ${Math.round(c.risk * 100)}% · жителей ≈ ${c.res.toLocaleString('ru-RU')}`)
         .addTo(g)
     })
   }, [cells, metric, zoom])
@@ -83,7 +83,7 @@ export default function AtlasPage() {
     Object.entries(shapes).forEach(([name, rings]) => {
       const s = sum.districts.find(x => x.name === name)
       rings.forEach(r => L.polygon(r as L.LatLngExpression[], { color: '#0b0c0e', weight: 1.4, fill: false, dashArray: '4 4' })
-        .bindTooltip(`${name}${s ? ` · индекс ${s.avg_index} · высокий риск ${Math.round(s.high_share * 100)}%` : ''}`, { sticky: true }).addTo(d))
+        .bindTooltip(`${name}${s ? ` · индекс ${s.avg_index} · повышенный и высокий риск ${Math.round(s.risk_share * 100)}%` : ''}`, { sticky: true }).addTo(d))
     })
   }, [shapes, sum])
 
@@ -124,8 +124,8 @@ export default function AtlasPage() {
           </div>
           {c && <div className="kpis" style={{ marginBottom: 16 }}>
             <div className="kpi"><b>{c.buildings.toLocaleString('ru-RU')}</b><span className="label">зданий оценено ИИ</span></div>
-            <div className="kpi"><b>{Math.round(c.high_share * 100)}%</b><span className="label">в классе высокого риска</span></div>
-            <div className="kpi"><b>≈ {Math.round(c.residents_high / 1000).toLocaleString('ru-RU')} тыс.</b><span className="label">жителей в зданиях высокого риска (оценка)</span></div>
+            <div className="kpi"><b>{Math.round(c.risk_share * 100)}%</b><span className="label">повышенного и высокого риска (индекс ≥ 40); высокого (≥ 60) — {c.tiers.high.toLocaleString('ru-RU')} зд.</span></div>
+            <div className="kpi"><b>≈ {Math.round(c.residents_risk / 1000).toLocaleString('ru-RU')} тыс.</b><span className="label">жителей в зданиях повышенного и высокого риска (оценка)</span></div>
             <div className="kpi"><b>{Math.round(c.with_levels * 100)}%</b><span className="label">зданий с этажностью в OSM{c.levels_ai ? `, у ${Math.round(c.levels_ai * 100)}% её оценила модель` : ''}</span></div>
           </div>}
           <div style={{ position: 'relative' }}>
@@ -146,7 +146,7 @@ export default function AtlasPage() {
           <div className="sec-head"><span className="num">Районы</span><h2>Где обследовать в первую очередь</h2>
             <p>Районы отсортированы по среднему индексу риска. Нажмите на район, чтобы показать его на карте.</p></div>
           <table className="data">
-            <thead><tr><th>Район</th><th>Зданий</th><th style={{ width: 220 }}>Средний индекс</th><th>Высокий риск</th><th>Жителей в зданиях высокого риска</th><th>Конструкции (ИИ)</th></tr></thead>
+            <thead><tr><th>Район</th><th>Зданий</th><th style={{ width: 220 }}>Средний индекс</th><th>Повышенный и высокий риск</th><th>Жителей в таких зданиях</th><th>Конструкции (ИИ)</th></tr></thead>
             <tbody>{sum.districts.map(d => (
               <tr key={d.name} className="clickable" onClick={() => {
                 const rs = shapes?.[d.name]; if (rs && map.current) map.current.fitBounds(L.latLngBounds(rs.flat() as L.LatLngExpression[]))
@@ -154,8 +154,8 @@ export default function AtlasPage() {
               }}>
                 <td><b>{d.name}</b></td><td>{d.buildings.toLocaleString('ru-RU')}</td>
                 <td><div className="prob" style={{ gridTemplateColumns: '1fr 40px', margin: 0 }}><span className="track"><i style={{ width: `${d.avg_index}%`, background: ramp((d.avg_index - 30) / 60) }} /></span><span className="mono">{d.avg_index}</span></div></td>
-                <td>{Math.round(d.high_share * 100)}%</td>
-                <td>≈ {d.residents_high.toLocaleString('ru-RU')}</td>
+                <td>{Math.round(d.risk_share * 100)}%</td>
+                <td>≈ {d.residents_risk.toLocaleString('ru-RU')}</td>
                 <td><div className="tree-bar" style={{ height: 8, width: 140 }}>{Object.entries(d.groups).filter(([, v]) => v).map(([g, v]) =>
                   <i key={g} title={`${GROUP_LABEL[g]}: ${v}`} style={{ flex: v, background: GROUP_COLOR[g] }} />)}</div></td>
               </tr>))}</tbody>

@@ -132,13 +132,13 @@ export interface Assessment {
   similar: { slug: string; similarity: number; group: string; name_ru?: string }[]; claims: ShowcaseClaim[]; overrides?: Record<string, unknown>
 }
 export interface RecentAssessment { id: number; osm_id: string; name: string | null; address: string | null; lat: number; lon: number; tier: string; risk_index: number | null }
-export interface AtlasBlock { buildings: number; tiers: Record<string, number>; high_share: number; avg_index: number; groups: Record<string, number>
-  residents: number; residents_high: number; with_levels: number; levels_ai?: number; avg_model_conf: number; pounding: number }
+export interface AtlasBlock { buildings: number; tiers: Record<string, number>; high_share: number; risk_share: number; avg_index: number; groups: Record<string, number>
+  residents: number; residents_high: number; residents_risk: number; with_levels: number; levels_ai?: number; avg_model_conf: number; pounding: number }
 export interface AtlasSummary {
   meta: { city: string; built: string; hazard_intensity: number; districts: string[]; source: string; assumptions: { m2_per_person: number; living_share: number; persons_per_house: number } }
   city: AtlasBlock; districts: (AtlasBlock & { name: string })[]
 }
-export interface AtlasCell { lat: number; lon: number; n: number; ix: number; high: number; res: number }
+export interface AtlasCell { lat: number; lon: number; n: number; ix: number; high: number; risk: number; res: number }
 export interface AtlasBuilding { lat: number; lon: number; t: number; ix: number; lv: number; lf?: number; g: string; gp: number; vc: string; pd: number }
 export interface AlgoRow { key: string; name: string; accuracy: number; macro_f1: number; train_accuracy: number | null; cv_seconds: number; interpretable: string }
 export interface TreeNode {

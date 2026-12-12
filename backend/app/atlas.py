@@ -263,9 +263,13 @@ def summary() -> dict | None:
         t = np.bincount(a["t"][mask], minlength=4)
         res = a["res"][mask]
         return {"buildings": n, "tiers": {meta["tiers"][i]: int(t[i]) for i in range(4)},
-                "high_share": round(float(t[3] / n), 3) if n else 0, "avg_index": round(float(a["ix"][mask].mean()), 1) if n else 0,
+                "high_share": round(float(t[3] / n), 3) if n else 0,
+                # высокий класс (индекс ≥ 60) в Алматы почти пуст (бетонная застройка, годы неизвестны) —
+                # для карты и таблицы берём «повышенный + высокий» (индекс ≥ 40): он и различает районы
+                "risk_share": round(float((t[2] + t[3]) / n), 3) if n else 0, "avg_index": round(float(a["ix"][mask].mean()), 1) if n else 0,
                 "groups": {groups[i]: int(c) for i, c in enumerate(np.bincount(a["g"][mask], minlength=len(groups)))},
                 "residents": int(res.sum()), "residents_high": int(res[a["t"][mask] == 3].sum()),
+                "residents_risk": int(res[a["t"][mask] >= 2].sum()),
                 "with_levels": round(float(((a["lv"][mask] > 0) & (a["lf"][mask] == 0)).mean()), 3) if n else 0,
                 "levels_ai": round(float(a["lf"][mask].mean()), 3) if n else 0,
                 "avg_model_conf": round(float(a["gp"][mask].mean()) / 100, 3) if n else 0, "pounding": int(a["pd"][mask].sum())}
@@ -301,6 +305,7 @@ def grid(cell_m: int = 600) -> list[dict] | None:
         y, x = divmod(int(k), 100_000)
         out.append({"lat": round((y + 0.5) * dlat, 5), "lon": round((x + 0.5) * dlon, 5), "n": int(len(idx)),
                     "ix": round(float(a["ix"][idx].mean()), 1), "high": round(float((a["t"][idx] == 3).mean()), 3),
+                    "risk": round(float((a["t"][idx] >= 2).mean()), 3),
                     "res": int(a["res"][idx].sum())})
     return out
 
