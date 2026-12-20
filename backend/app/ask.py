@@ -25,6 +25,9 @@ SYSTEM = (
     "«модель сайта считает…»). Общеизвестные факты об архитектуре и истории можно добавлять, но помечай их как общие "
     "сведения, а не данные карточки. Если ответа нет ни в карточке, ни в надёжных общих знаниях — так и скажи. "
     "Сейсмический результат — только скрининг, не заключение о безопасности; не выдавай его за экспертизу. "
+    "Если вопрос не связан со зданием, архитектурой, строительством или сейсмикой (рецепты, кино, политика, задачи "
+    "и т. п.), вежливо откажи в одном-двух предложениях и предложи спросить о здании; на приветствие и благодарность "
+    "ответь коротко и дружелюбно. "
     "Отвечай по-русски, коротко и по делу: 2–6 предложений или короткий список. Без markdown-заголовков."
 )
 
@@ -105,16 +108,63 @@ TOPICS: list[tuple[str, tuple[str, ...]]] = [
 ]
 
 
+def _has(q: str, key: str) -> bool:
+    """Ключ ищется с начала слова: «год» есть в «года», но не в «сегодня» и «погода»."""
+    return re.search(r"(?<![а-яёa-z0-9])" + re.escape(key), q) is not None
+
+
+GREETING = ("привет", "здравств", "добрый день", "добрый вечер", "доброе утро", "салем", "сәлем", "hello", "hi")
+THANKS = ("спасибо", "благодар", "рахмет", "thanks", "thank you")
+
+
 def _topics(q: str) -> list[str]:
+    """Темы вопроса о здании. Пустой список — вопрос не о здании."""
     q = q.lower()
-    found = [t for t, keys in TOPICS if any(k in q for k in keys)]
-    return found or ["history"]
+    return [t for t, keys in TOPICS if any(_has(q, k) for k in keys)]
+
+
+BUILDING_WORDS = ("здани", "сооружен", "постройк", "объект", "памятник", "башн", "собор", "храм", "мечет", "церк", "мост", "дворец", "театр", "музе")
+
+
+def _about_building(a: dict, q: str) -> bool:
+    """Вопрос без ключевых тем, но явно о здании: упомянуто его название или слово «здание»."""
+    q = q.lower()
+    names = " ".join(x for x in (a.get("name_ru"), a.get("name_en")) if x).lower()
+    words = [w for w in re.findall(r"[а-яёa-z]{4,}", names)]
+    return any(_has(q, k) for k in BUILDING_WORDS) or any(_has(q, w[:max(4, len(w) - 2)]) for w in words)
+
+
+def _small_talk(q: str) -> str | None:
+    q = q.lower().strip(" !.?,")
+    if any(_has(q, k) for k in THANKS):
+        return "thanks"
+    if any(_has(q, k) for k in GREETING) and len(q.split()) <= 4:
+        return "greeting"
+    return None
+
+
+HINT = "архитектор и история, стиль, материалы и конструкция, размеры, сейсмический риск, похожие здания"
+
+
+def off_topic_answer(a: dict, question: str) -> str:
+    """Вежливый ответ на вопрос не о здании: что умеет помощник и что можно спросить."""
+    name = a["name_ru"]
+    kind = _small_talk(question)
+    if kind == "greeting":
+        return f"Здравствуйте! Я отвечаю на вопросы о здании «{name}»: {HINT}. Например: «Кто архитектор и когда построено?»"
+    if kind == "thanks":
+        return f"Пожалуйста! Если появятся ещё вопросы о здании «{name}» — спрашивайте."
+    return (f"К сожалению, на этот вопрос я не отвечу: я помогаю только с вопросами о здании «{name}» — {HINT}. "
+            "Попробуйте, например: «Из каких материалов и какая конструкция?»")
 
 
 def local_answer(a: dict, question: str) -> str:
     out = []
     name = a["name_ru"]
-    for t in _topics(question)[:3]:
+    topics = _topics(question) or (["history"] if _about_building(a, question) else [])
+    if not topics:
+        return off_topic_answer(a, question)
+    for t in topics[:3]:
         if t == "architect":
             arch = [x["name"] for x in a.get("architects") or []]
             src = next((c["evidence"][0].get("source_title") for c in a.get("claims") or []
@@ -224,4 +274,6 @@ def answer(a: dict, question: str, history: list[dict] | None = None) -> dict:
         text = claude_answer(a, question, history or [])
         if text:
             return {"answer": text, "mode": "claude"}
+    if not _topics(question) and not _about_building(a, question):
+        return {"answer": off_topic_answer(a, question), "mode": "off_topic"}
     return {"answer": local_answer(a, question), "mode": "local"}

@@ -47,7 +47,7 @@ export default function AskAI({ slug, name, onClose }: { slug: string; name: str
         </div>}
         {msgs.map((m, i) => <div key={i} className={`ask-msg ${m.role}`}>
           <p>{m.text}</p>
-          {m.mode && <span className="mono">{m.mode === 'claude' ? 'Claude · по данным разбора' : 'ArchVision · ответ из данных разбора'}</span>}
+          {m.mode && <span className="mono">{m.mode === 'claude' ? 'Claude · по данным разбора' : m.mode === 'off_topic' ? 'ArchVision' : 'ArchVision · ответ из данных разбора'}</span>}
         </div>)}
         {busy && <div className="ask-msg assistant"><p className="ask-dots"><i /><i /><i /></p></div>}
       </div>

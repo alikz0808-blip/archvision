@@ -18,7 +18,30 @@ def test_local_answers_use_object_data(client):
 
 def test_topics():
     assert {"material", "size"} <= set(ask._topics("Из чего сделано и какая высота?"))
-    assert ask._topics("привет") == ["history"]
+    assert ask._topics("Расскажи кратко историю") == ["history"]
+    # вопросы не о здании — тем нет; короткие ключи не срабатывают внутри слов
+    for q in ("как приготовить борщ", "кто такой бэтмен", "какая сегодня погода", "привет"):
+        assert ask._topics(q) == [], q
+    assert "year" in ask._topics("В каком году построено?")
+
+
+def test_off_topic_is_politely_refused(client):
+    slug = client.get("/api/catalog").json()["items"][0]["slug"]
+    name = client.get(f"/api/catalog/{slug}").json()["name_ru"]
+    catalog_router._ask_hits.clear()
+    for q in ("как приготовить борщ", "кто такой бэтмен"):
+        r = client.post(f"/api/catalog/{slug}/ask", json={"question": q}).json()
+        assert r["mode"] == "off_topic" and "не отвечу" in r["answer"] and name in r["answer"]
+    # вопрос без ключевых слов, но о самом здании — отвечаем по данным, а не отказываем
+    r = client.post(f"/api/catalog/{slug}/ask", json={"question": "Почему у этого здания такая судьба?"}).json()
+    assert r["mode"] == "local"
+    r = client.post(f"/api/catalog/{slug}/ask", json={"question": f"Чем знаменит {name}?"}).json()
+    assert r["mode"] == "local"
+    r = client.post(f"/api/catalog/{slug}/ask", json={"question": "Привет!"}).json()
+    assert r["answer"].startswith("Здравствуйте")
+    r = client.post(f"/api/catalog/{slug}/ask", json={"question": "спасибо"}).json()
+    assert r["answer"].startswith("Пожалуйста")
+    catalog_router._ask_hits.clear()
 
 
 def test_ask_validation_and_rate_limit(client):
