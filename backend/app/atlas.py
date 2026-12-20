@@ -37,6 +37,11 @@ HOUSE = {"house", "detached", "semidetached_house", "terrace", "bungalow"}
 M2_PER_PERSON = 25.0      # жилая площадь на человека — грубое допущение для оценки
 LIVING_SHARE = 0.75       # доля жилой площади в площади этажа
 PERSONS_PER_HOUSE = 3.5
+# Официальная численность населения для калибровки. Оценка по зданиям видит жителей только там, где в OSM указан
+# жилой тип дома (≈64 тыс. из 181 тыс. зданий), и даёт ≈1,43 млн — меньше реальной. Поэтому итог по городу
+# выравнивается под официальные данные, а распределение по домам, районам и клеткам остаётся из оценки.
+POPULATION_OFFICIAL = 2_390_000
+POPULATION_SOURCE = "Бюро национальной статистики по г. Алматы: более 2,39 млн человек на 1 октября 2026 г."
 
 
 # ---------------- загрузка ----------------
@@ -248,7 +253,13 @@ def load() -> dict | None:
     data = json.loads(gzip.decompress(FILE.read_bytes()).decode("utf-8"))
     arr = {k: np.asarray(v) for k, v in data["cols"].items()}
     arr.setdefault("lf", np.zeros(len(arr["lat"]), dtype=int))  # атлас, собранный до регрессии этажности
-    return {"meta": data["meta"], "a": arr, "n": len(arr["lat"])}
+    meta = data["meta"]
+    raw = float(arr["res"].sum())
+    k = POPULATION_OFFICIAL / raw if raw > 0 else 1.0
+    arr["res"] = arr["res"] * k  # калибровка под официальную численность (дазиметрический метод)
+    meta["population"] = {"official": POPULATION_OFFICIAL, "source": POPULATION_SOURCE,
+                          "estimated_raw": int(round(raw)), "factor": round(k, 3)}
+    return {"meta": meta, "a": arr, "n": len(arr["lat"])}
 
 
 def summary() -> dict | None:
@@ -268,8 +279,8 @@ def summary() -> dict | None:
                 # для карты и таблицы берём «повышенный + высокий» (индекс ≥ 40): он и различает районы
                 "risk_share": round(float((t[2] + t[3]) / n), 3) if n else 0, "avg_index": round(float(a["ix"][mask].mean()), 1) if n else 0,
                 "groups": {groups[i]: int(c) for i, c in enumerate(np.bincount(a["g"][mask], minlength=len(groups)))},
-                "residents": int(res.sum()), "residents_high": int(res[a["t"][mask] == 3].sum()),
-                "residents_risk": int(res[a["t"][mask] >= 2].sum()),
+                "residents": int(round(float(res.sum()))), "residents_high": int(round(float(res[a["t"][mask] == 3].sum()))),
+                "residents_risk": int(round(float(res[a["t"][mask] >= 2].sum()))),
                 "with_levels": round(float(((a["lv"][mask] > 0) & (a["lf"][mask] == 0)).mean()), 3) if n else 0,
                 "levels_ai": round(float(a["lf"][mask].mean()), 3) if n else 0,
                 "avg_model_conf": round(float(a["gp"][mask].mean()) / 100, 3) if n else 0, "pounding": int(a["pd"][mask].sum())}
@@ -306,7 +317,7 @@ def grid(cell_m: int = 600) -> list[dict] | None:
         out.append({"lat": round((y + 0.5) * dlat, 5), "lon": round((x + 0.5) * dlon, 5), "n": int(len(idx)),
                     "ix": round(float(a["ix"][idx].mean()), 1), "high": round(float((a["t"][idx] == 3).mean()), 3),
                     "risk": round(float((a["t"][idx] >= 2).mean()), 3),
-                    "res": int(a["res"][idx].sum())})
+                    "res": int(round(float(a["res"][idx].sum())))})
     return out
 
 

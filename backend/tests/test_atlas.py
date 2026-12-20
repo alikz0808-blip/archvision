@@ -36,6 +36,9 @@ def test_build_and_api(client, tmp_path, monkeypatch):
         s = client.get("/api/atlas/summary").json()
         assert s["city"]["buildings"] == 4 and s["city"]["pounding"] == 2
         assert s["city"]["residents"] > 0 and sum(s["city"]["tiers"].values()) == 4
+        # жители откалиброваны под официальную численность города, районы в сумме дают город
+        assert abs(s["city"]["residents"] - atlas.POPULATION_OFFICIAL) <= 2
+        assert abs(sum(d["residents"] for d in s["districts"]) - s["city"]["residents"]) <= len(s["districts"])
         b = client.get("/api/atlas/buildings", params={"s": LAT - 0.01, "w": LON - 0.01, "n": LAT + 0.01, "e": LON + 0.01}).json()
         assert b["total"] == 4 and {x["vc"] for x in b["items"]} <= set("ABCDEF")
         assert client.get("/api/atlas/grid").status_code == 200

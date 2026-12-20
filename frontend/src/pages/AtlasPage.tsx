@@ -125,7 +125,7 @@ export default function AtlasPage() {
           {c && <div className="kpis" style={{ marginBottom: 16 }}>
             <div className="kpi"><b>{c.buildings.toLocaleString('ru-RU')}</b><span className="label">зданий оценено ИИ</span></div>
             <div className="kpi"><b>{Math.round(c.risk_share * 100)}%</b><span className="label">повышенного и высокого риска (индекс ≥ 40); высокого (≥ 60) — {c.tiers.high.toLocaleString('ru-RU')} зд.</span></div>
-            <div className="kpi"><b>≈ {Math.round(c.residents_risk / 1000).toLocaleString('ru-RU')} тыс.</b><span className="label">жителей в зданиях повышенного и высокого риска (оценка)</span></div>
+            <div className="kpi"><b>≈ {Math.round(c.residents_risk / 1000).toLocaleString('ru-RU')} тыс.</b><span className="label">жителей в зданиях повышенного и высокого риска (оценка){sum.meta.population ? ` — из ${(c.residents / 1e6).toFixed(2).replace('.', ',')} млн жителей города` : ''}</span></div>
             <div className="kpi"><b>{Math.round(c.with_levels * 100)}%</b><span className="label">зданий с этажностью в OSM{c.levels_ai ? `, у ${Math.round(c.levels_ai * 100)}% её оценила модель` : ''}</span></div>
           </div>}
           <div style={{ position: 'relative' }}>
@@ -164,7 +164,8 @@ export default function AtlasPage() {
           <div className="grid-2" style={{ marginTop: 32 }}>
             <div className="panel"><h3>Как считается</h3>
               <p className="sub">Для каждого здания из OpenStreetMap: этажность, площадь и форма контура, материал (если указан), примыкание соседей (общие вершины контуров). Тип несущей конструкции предсказывает своя модель ArchVision. Класс уязвимости EMS-98 × сейсмичность площадки ({sum.meta.hazard_intensity} баллов) + модификаторы → индекс 0–100 и класс скрининга.</p>
-              <p className="sub">Жители — грубая оценка: площадь × этажность × {sum.meta.assumptions.living_share} / {sum.meta.assumptions.m2_per_person} м² на человека для многоквартирных домов и {sum.meta.assumptions.persons_per_house} человека на частный дом.</p>
+              <p className="sub">Жители — грубая оценка: площадь × этажность × {sum.meta.assumptions.living_share} / {sum.meta.assumptions.m2_per_person} м² на человека для многоквартирных домов и {sum.meta.assumptions.persons_per_house} человека на частный дом.
+                {sum.meta.population && <> Так видны жители только тех домов, у которых в OpenStreetMap указан жилой тип, — получается ≈ {(sum.meta.population.estimated_raw / 1e6).toFixed(2).replace('.', ',')} млн. Поэтому итог выровнен под официальную численность города ({sum.meta.population.source}), а распределение по домам и районам взято из оценки.</>}</p>
               <Link className="arrow-link" to="/assess">Подробная оценка одного здания →</Link></div>
             <div className="panel"><h3>Ограничения — честно</h3>
               <p className="sub">Это предварительный скрининг для расстановки приоритетов, а не заключение о безопасности конкретного дома. Сейсмичность — демо-значение для всего города, без микрорайонирования и грунтов. Этажность указана в OSM только у {Math.round((c?.with_levels ?? 0) * 100)}% зданий — для остальных её оценивает регрессионная модель (ошибка в среднем меньше этажа), год постройки почти не указан в OSM; средняя уверенность модели — {Math.round((c?.avg_model_conf ?? 0) * 100)}%. Точность растёт, когда пользователи уточняют данные на странице оценки.</p>

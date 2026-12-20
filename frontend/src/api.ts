@@ -135,7 +135,8 @@ export interface RecentAssessment { id: number; osm_id: string; name: string | n
 export interface AtlasBlock { buildings: number; tiers: Record<string, number>; high_share: number; risk_share: number; avg_index: number; groups: Record<string, number>
   residents: number; residents_high: number; residents_risk: number; with_levels: number; levels_ai?: number; avg_model_conf: number; pounding: number }
 export interface AtlasSummary {
-  meta: { city: string; built: string; hazard_intensity: number; districts: string[]; source: string; assumptions: { m2_per_person: number; living_share: number; persons_per_house: number } }
+  meta: { city: string; built: string; hazard_intensity: number; districts: string[]; source: string; assumptions: { m2_per_person: number; living_share: number; persons_per_house: number }
+    population?: { official: number; source: string; estimated_raw: number; factor: number } }
   city: AtlasBlock; districts: (AtlasBlock & { name: string })[]
 }
 export interface AtlasCell { lat: number; lon: number; n: number; ix: number; high: number; risk: number; res: number }
