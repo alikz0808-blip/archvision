@@ -9,6 +9,7 @@ import ClusterMap from '../components/ClusterMap'
 import FloorsRegression from '../components/FloorsRegression'
 import { ALGO_SHORT, AlgoComparison, DecisionTree } from '../components/ModelCompare'
 import { fmtDate } from '../components/ui'
+import Term from '../components/Term'
 
 function LossCurve({ data }: { data: { epoch: number; loss: number }[] }) {
   if (data.length < 2) return null
@@ -131,7 +132,7 @@ export default function AiPage() {
           <div className="sec-head">
             <span className="num">ИИ / 01</span>
             <h2>Какие задачи решает ИИ</h2>
-            <p>В ArchVision не одна модель, а несколько — под разные задачи. Почти всё написано с нуля, без готовых ML-библиотек, и проверено кросс-валидацией.</p>
+            <p>В ArchVision не одна модель, а несколько — под разные задачи. Почти всё написано с нуля, без готовых ML-библиотек, и проверено <Term k="cv">кросс-валидацией</Term>.</p>
           </div>
           <div className="ai-tasks">
             {AI_TASKS.map(t => { const body = <><span className="label">{t.kind}</span><h4>{t.title}</h4><p>{t.text}</p></>
@@ -149,10 +150,10 @@ export default function AiPage() {
             <p>ArchVision учится на собственной базе: по году, высоте, материалам, типу здания и широте предсказывает, из чего сделана несущая конструкция — кладка, бетон, сталь или дерево. Модель написана с нуля, без готовых ML-библиотек.</p>
           </div>
           <div className="steps" style={{ gridTemplateColumns: 'repeat(5, 1fr)' }}>
-            <div className="step"><span className="label">1 · данные</span><h4>{st?.available_samples ?? '…'} объектов</h4><p>Объекты каталога с указанной несущей системой — это «учитель» (метки).</p></div>
+            <div className="step"><span className="label">1 · данные</span><h4>{st?.available_samples ?? '…'} объектов</h4><p>Объекты каталога с указанной несущей системой — это «учитель» (<Term k="labels">метки</Term>).</p></div>
             <div className="step"><span className="label">2 · признаки</span><h4>{st?.features.length ?? 19} чисел</h4><p>Год, высота и площадь (логарифм), флаги материалов и главный материал, тип, широта, признаки «значение неизвестно».</p></div>
             <div className="step"><span className="label">3 · модели</span><h4>4 алгоритма</h4><p>Логистическая регрессия, k ближайших соседей, дерево решений и нейросеть — все написаны с нуля.</p></div>
-            <div className="step"><span className="label">4 · обучение</span><h4>Градиентный спуск</h4><p>500 эпох, минимизация кросс-энтропии с L2-регуляризацией против переобучения.</p></div>
+            <div className="step"><span className="label">4 · обучение</span><h4><Term k="gd">Градиентный спуск</Term></h4><p>500 <Term k="epoch">эпох</Term>, минимизация <Term k="xent">кросс-энтропии</Term> с <Term k="l2">L2-регуляризацией</Term> против <Term k="overfit">переобучения</Term>.</p></div>
             <div className="step"><span className="label">5 · проверка</span><h4>{met?.k_folds ?? 5}-блочная CV</h4><p>Каждый объект предсказывается моделью, которая его не видела.</p></div>
           </div>
           <pre className="panel mono" style={{ marginTop: 24, fontSize: 12.5, whiteSpace: 'pre-wrap', lineHeight: 1.8 }}>
@@ -167,23 +168,23 @@ w ← w − η · ∂L/∂w                       — шаг градиентн�
       {met && a && <section className="section">
         <div className="wrap">
           <div className="sec-head"><span className="num">ИИ / 03</span><h2>Насколько хорошо работает</h2>
-            <p>Обучено {fmtDate(a.trained_at)} на {a.n_samples} объектах за {met.train_seconds} с. Сравниваем с базовой линией «всегда самый частый класс» — модель имеет смысл, только если она её обгоняет.</p></div>
+            <p>Обучено {fmtDate(a.trained_at)} на {a.n_samples} объектах за {met.train_seconds} с. Сравниваем с <Term k="baseline">базовой линией</Term> «всегда самый частый класс» — модель имеет смысл, только если она её обгоняет.</p></div>
           <div className="kpis">
             <div className="kpi"><b>{(met.logreg.accuracy * 100).toFixed(0)}%</b><span className="label">точность · логистическая регрессия</span></div>
             <div className="kpi"><b>{(met.knn.accuracy * 100).toFixed(0)}%</b><span className="label">точность · kNN (k=5)</span></div>
             <div className="kpi"><b>{(met.baseline.accuracy * 100).toFixed(0)}%</b><span className="label">базовая линия</span></div>
             <div className="kpi"><b>{(met.train_accuracy_logreg * 100).toFixed(0)}%</b><span className="label">на обучающих данных</span></div>
           </div>
-          <p className="sub" style={{ marginTop: 10 }}>Разница между точностью на обучающих данных и на кросс-валидации показывает переобучение: чем она больше, тем сильнее модель «запомнила» примеры вместо закономерностей.</p>
+          <p className="sub" style={{ marginTop: 10 }}>Разница между точностью на обучающих данных и на кросс-валидации показывает <Term k="overfit">переобучение</Term>: чем она больше, тем сильнее модель «запомнила» примеры вместо закономерностей.</p>
           <div className="grid-2" style={{ marginTop: 24 }}>
-            <div className="panel"><h3>Матрица ошибок (строки — правда, столбцы — прогноз)</h3>
+            <div className="panel"><h3><Term k="confusion">Матрица ошибок</Term> (строки — правда, столбцы — прогноз)</h3>
               <table className="cm"><thead><tr><th /> {met.classes.map(c => <th key={c}>{GROUP_LABEL[c]}</th>)}</tr></thead>
                 <tbody>{met.logreg.confusion.map((row, i) => <tr key={i}><th>{GROUP_LABEL[met.classes[i]]}</th>{row.map((v, j) =>
                   <td key={j} style={{ background: i === j ? `rgba(63,107,75,${0.1 + v / 12})` : v ? `rgba(163,54,31,${0.08 + v / 12})` : undefined }}>{v}</td>)}</tr>)}</tbody></table>
-              <table className="data" style={{ marginTop: 16 }}><thead><tr><th>Класс</th><th>Точность</th><th>Полнота</th><th>F1</th><th>Объектов</th></tr></thead>
+              <table className="data" style={{ marginTop: 16 }}><thead><tr><th>Класс</th><th><Term k="precision">Точность</Term></th><th><Term k="recall">Полнота</Term></th><th><Term k="f1">F1</Term></th><th>Объектов</th></tr></thead>
                 <tbody>{met.classes.map(c => { const p = met.logreg.per_class[c]; return <tr key={c}><td>{GROUP_LABEL[c]}</td><td>{p.precision}</td><td>{p.recall}</td><td>{p.f1}</td><td>{p.support}</td></tr> })}</tbody></table>
             </div>
-            <div className="panel"><h3>Кривая обучения (функция потерь)</h3><LossCurve data={met.loss_history} />
+            <div className="panel"><h3>Кривая обучения (<Term k="loss">функция потерь</Term>)</h3><LossCurve data={met.loss_history} />
               <h3 style={{ marginTop: 20 }}>Важность признаков</h3>
               <HBars data={met.importance.slice(0, 10).map(i => [i.label, i.weight])} color="var(--accent)" /></div>
           </div>
@@ -197,12 +198,12 @@ w ← w − η · ∂L/∂w                       — шаг градиентн�
           <AlgoComparison met={met} />
           {met.tree_structure && <div className="panel" style={{ marginTop: 24 }}>
             <h3>Дерево решений: как оно рассуждает (глубина {met.tree_depth}, листьев {met.tree_leaves})</h3>
-            <p className="sub" style={{ marginTop: -8 }}>В каждом узле дерево задаёт вопрос, лучше всего разделяющий здания по типу конструкции (минимум неоднородности Джини). Полоска в листе — состав объектов.</p>
+            <p className="sub" style={{ marginTop: -8 }}>В каждом узле дерево задаёт вопрос, лучше всего разделяющий здания по типу конструкции (минимум <Term k="gini">неоднородности Джини</Term>). Полоска в листе — состав объектов.</p>
             <div className="tree-wrap"><DecisionTree node={met.tree_structure} /></div>
           </div>}
           {met.mlp_loss_history && <div className="grid-2" style={{ marginTop: 24 }}>
             <div className="panel"><h3>Нейросеть: {st?.features.length ?? 19} → {met.mlp_hidden} → {met.classes.length}</h3>
-              <p className="sub">Вход — {st?.features.length ?? 19} признаков, скрытый слой из {met.mlp_hidden} нейронов с активацией tanh, выход — softmax по {met.classes.length} классам. Обучение — обратное распространение ошибки, 1500 эпох.</p>
+              <p className="sub">Вход — {st?.features.length ?? 19} признаков, скрытый слой из {met.mlp_hidden} нейронов с активацией <Term k="tanh">tanh</Term>, выход — <Term k="softmax">softmax</Term> по {met.classes.length} классам. Обучение — <Term k="backprop">обратное распространение ошибки</Term>, 1500 <Term k="epoch">эпох</Term>.</p>
               <LossCurve data={met.mlp_loss_history} /></div>
             <div className="panel"><h3>Что из этого следует</h3>
               <p className="sub">Нейросеть и kNN достигают 100% на обучающих данных, но на новых зданиях их точность ниже — это и есть переобучение. На 68 объектах сложная модель почти не выигрывает у простой: для маленьких данных важнее качество признаков, чем сложность алгоритма.</p></div>
@@ -213,14 +214,14 @@ w ← w − η · ∂L/∂w                       — шаг градиентн�
       <section className="section" id="ai-clusters">
         <div className="wrap">
           <div className="sec-head"><span className="num">ИИ / 05</span><h2>Обучение без учителя</h2>
-            <p>Здесь модель не знает правильных ответов. Метод k-средних сам делит здания на группы по сходству признаков, а метод главных компонент (PCA) сжимает 15 признаков до двух осей, чтобы их можно было нарисовать. Потом сравниваем найденные группы с настоящими типами конструкций.</p></div>
+            <p>Здесь модель не знает правильных ответов. Метод <Term k="kmeans">k-средних</Term> сам делит здания на группы по сходству признаков, а метод главных компонент (<Term k="pca">PCA</Term>) сжимает 15 признаков до двух осей, чтобы их можно было нарисовать. Потом сравниваем найденные группы с настоящими типами конструкций.</p></div>
           <ClusterMap />
         </div>
       </section>
 
       <section className="section" id="ai-floors">
         <div className="wrap">
-          <div className="sec-head"><span className="num">ИИ / 06</span><h2>Регрессия: этажность зданий</h2>
+          <div className="sec-head"><span className="num">ИИ / 06</span><h2><Term k="regression">Регрессия</Term>: этажность зданий</h2>
             <p>У 9 из 10 зданий Алматы в OpenStreetMap не указана этажность, а от неё зависит индекс уязвимости. Вторая обучаемая модель предсказывает уже не класс, а число — сколько у здания этажей, — по месту на карте, площади пятна и типу.</p></div>
           <FloorsRegression />
         </div>
@@ -236,7 +237,7 @@ w ← w − η · ∂L/∂w                       — шаг градиентн�
 
       {a && <section className="section" id="ai-active">
         <div className="wrap">
-          <div className="sec-head"><span className="num">ИИ / 08</span><h2>Активное обучение</h2>
+          <div className="sec-head"><span className="num">ИИ / 08</span><h2><Term k="active">Активное обучение</Term></h2>
             <p>Модель сама показывает, где ей нужна помощь человека: на каких объектах она сомневается и где спорит с разметкой. Редактор уточняет метки, модель переобучается — цикл «человек + ИИ».</p></div>
           <ActiveLearning onRetrained={load} />
         </div>
