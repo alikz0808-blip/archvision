@@ -24,6 +24,9 @@ import Studio from './pages/Studio'
 import Timeline from './pages/Timeline'
 import './styles/theme.css'
 
+// iOS Safari включает :active (анимацию нажатия) только если на странице есть обработчик касаний
+document.addEventListener('touchstart', () => {}, { passive: true })
+
 function Private({ children }: { children: ReactNode }) {
   const { user, ready } = useAuth()
   if (!ready) return null

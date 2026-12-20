@@ -744,3 +744,38 @@ table.claims tr.clickable:hover td { background: var(--accent-soft); }
   font: 400 13px/1.5 var(--sans); letter-spacing: 0; text-transform: none; text-align: left; box-shadow: 0 8px 24px rgba(11,12,14,.18); pointer-events: none; }
 .term-tip.below { transform: none; }
 .term-tip b { display: block; margin-bottom: 4px; font-weight: 600; font-size: 13.5px; }
+
+/* ===== Нажатие в духе iOS: кнопка быстро «проседает», а при отпускании пружинит обратно =====
+   Используем отдельное свойство scale — оно складывается с transform (подъём при наведении) и не ломает его. */
+:root { --spring: cubic-bezier(.34, 1.56, .64, 1); --press-in: cubic-bezier(.3, 0, .5, 1); }
+@supports (transition-timing-function: linear(0, 1)) {
+  :root { --spring: linear(0, .009, .035 2.1%, .141, .281 6.7%, .723 12.9%, .938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161,
+    1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, .991, .977 51%, .974 53.8%, .975 57.1%, .997 69.8%, 1.003 76.9%, 1); }
+}
+.btn, .pill, .chip-btn, .quick-tile, .card-obj, .quick-btn, .to-top, .ask-fab, .rail-btn, .star-btn, .recent-btn, .mode-pick button,
+.site-nav a, .obj-nav a { -webkit-tap-highlight-color: transparent; }
+.btn { transition: background .15s var(--ease), color .15s var(--ease), transform .12s var(--ease), box-shadow .15s var(--ease), scale var(--sd, .6s) var(--se, var(--spring)); }
+.pill, .chip-btn { transition: background .15s var(--ease), border-color .15s var(--ease), color .15s, scale var(--sd, .6s) var(--se, var(--spring)); }
+.quick-tile { transition: transform .2s var(--ease), box-shadow .2s var(--ease), background .15s, color .15s, scale var(--sd, .7s) var(--se, var(--spring)); }
+.card-obj { transition: transform .2s var(--ease), box-shadow .2s var(--ease), border-color .2s, scale var(--sd, .7s) var(--se, var(--spring)); }
+.quick-btn, .to-top { transition: background .15s, color .15s, transform .12s, scale var(--sd, .6s) var(--se, var(--spring)); }
+.rail-btn, .site-nav a, .site-actions a:not(.btn), .obj-nav a { transition: background .15s var(--ease), color .15s var(--ease), scale var(--sd, .55s) var(--se, var(--spring)); }
+.ask-fab, .star-btn, .recent-btn, .mode-pick button { transition: background .15s, color .15s, border-color .15s, box-shadow .15s, scale var(--sd, .6s) var(--se, var(--spring)); }
+
+/* нажатие: быстро и без пружины; маленькие элементы проседают сильнее, большие карточки — едва заметно */
+.btn:not(:disabled):active, .pill:active, .chip-btn:active, .quick-btn:active, .to-top:active, .ask-fab:active, .star-btn:active,
+.rail-btn:active, .site-nav a:active, .site-actions a:not(.btn):active, .obj-nav a:active, .recent-btn:active, .mode-pick button:active,
+.quick-tile:active, .card-obj:active { --sd: .1s; --se: var(--press-in); }
+.btn:not(:disabled):active { transform: none; scale: .95; }
+.pill:active, .chip-btn:active, .rail-btn:active, .site-nav a:active, .site-actions a:not(.btn):active, .obj-nav a:active, .mode-pick button:active { transform: none; scale: .94; }
+.quick-btn:active, .to-top:active, .ask-fab:active { transform: none; scale: .92; }
+.star-btn:active { scale: .8; }
+.recent-btn:active { scale: .985; }
+.quick-tile:active, .card-obj:active { scale: .97; }
+.btn:not(.ghost):not(:disabled):active { box-shadow: 0 1px 0 rgba(255,255,255,.12) inset, 0 3px 8px -4px rgba(31,45,230,.5); }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --spring: ease-out; }
+  .btn, .pill, .chip-btn, .quick-tile, .card-obj, .quick-btn, .to-top, .ask-fab, .rail-btn, .star-btn, .recent-btn, .mode-pick button,
+  .site-nav a, .site-actions a:not(.btn), .obj-nav a { --sd: .12s; }
+}
