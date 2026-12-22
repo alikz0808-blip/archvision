@@ -296,7 +296,7 @@ def summary() -> dict | None:
                 "high_share": round(float(t[3] / n), 3) if n else 0,
                 # высокий класс (индекс ≥ 60) в Алматы почти пуст (бетонная застройка, годы неизвестны) —
                 # для карты и таблицы берём «повышенный + высокий» (индекс ≥ 40): он и различает районы
-                "risk_share": round(float((t[2] + t[3]) / n), 3) if n else 0, "avg_index": round(float(a["ix"][mask].mean()), 1) if n else 0,
+                "risk_share": round(float((t[2] + t[3]) / n), 5) if n else 0, "avg_index": round(float(a["ix"][mask].mean()), 1) if n else 0,
                 "groups": {groups[i]: int(c) for i, c in enumerate(np.bincount(a["g"][mask], minlength=len(groups)))},
                 "residents": int(round(float(res.sum()))), "residents_high": int(round(float(res[a["t"][mask] == 3].sum()))),
                 "residents_risk": int(round(float(res[a["t"][mask] >= 2].sum()))),
