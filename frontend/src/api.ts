@@ -196,12 +196,34 @@ function ruMsg(m: string) {
   return m
 }
 
+// Бесплатный сервер засыпает без посетителей: первый ответ может идти до минуты. Сообщаем об этом странице
+// и повторяем запросы на чтение, если сервер ещё не поднялся (502–504 или обрыв связи).
+const waiting = new Set<symbol>()
+const notify = () => window.dispatchEvent(new CustomEvent('archvision-wait', { detail: waiting.size > 0 }))
+const RETRY_DELAYS = [2000, 4000, 8000, 12000, 15000]
+
+async function fetchAwake(url: string, init: RequestInit): Promise<Response> {
+  const key = Symbol()
+  const timer = window.setTimeout(() => { waiting.add(key); notify() }, 4000)
+  const canRetry = !init.method || init.method === 'GET'
+  try {
+    for (let i = 0; ; i++) {
+      const last = !canRetry || i >= RETRY_DELAYS.length
+      try {
+        const res = await fetch(url, init)
+        if (last || ![502, 503, 504].includes(res.status)) return res
+      } catch (e) { if (last || init.signal?.aborted) throw e }
+      await new Promise(r => setTimeout(r, RETRY_DELAYS[i]))
+    }
+  } finally { window.clearTimeout(timer); if (waiting.delete(key)) notify() }
+}
+
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers)
   const t = token.get()
   if (t) headers.set('Authorization', `Bearer ${t}`)
   if (init.body && !(init.body instanceof FormData)) headers.set('Content-Type', 'application/json')
-  const res = await fetch(`/api${path}`, { ...init, headers })
+  const res = await fetchAwake(`/api${path}`, { ...init, headers })
   if (res.status === 401 && t) { token.set(null); window.dispatchEvent(new Event('archvision-logout')) }
   if (!res.ok) {
     let msg = `Ошибка ${res.status}`

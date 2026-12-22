@@ -120,6 +120,8 @@ figcaption, .credit { font-family: var(--mono); font-size: 10.5px; letter-spacin
 .card-obj .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; }
 
 .steps { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid var(--ink); }
+.steps.cols-5 { grid-template-columns: repeat(5, 1fr); }
+.steps.cols-4 { grid-template-columns: repeat(4, 1fr); }
 .step { padding: 20px 20px 0 0; border-right: 1px solid var(--rule); padding-left: 20px; }
 .step:first-child { padding-left: 0; }
 .step:last-child { border-right: 0; }
@@ -373,7 +375,7 @@ table.data img { width: 56px; height: 40px; object-fit: cover; }
   .hero-text, .obj-title { border-right: 0; border-left: 0; }
   .hero-photo { min-height: 60vh; }
   .cards { grid-template-columns: 1fr 1fr; }
-  .steps { grid-template-columns: 1fr 1fr; }
+  .steps, .steps.cols-5, .steps.cols-4 { grid-template-columns: 1fr 1fr; }
   .sec-head { grid-template-columns: 1fr; gap: 12px; }
   .shell { grid-template-columns: 1fr; }
   .rail { position: static; height: auto; flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--ink); padding: 0; }
@@ -382,7 +384,7 @@ table.data img { width: 56px; height: 40px; object-fit: cover; }
 }
 @media (max-width: 640px) {
   .wrap { padding: 0 18px; }
-  .cards, .steps, .stat-row { grid-template-columns: 1fr; }
+  .cards, .steps, .steps.cols-5, .steps.cols-4, .stat-row { grid-template-columns: 1fr; }
   .main { padding: 20px 18px 48px; }
 }
 
@@ -778,4 +780,27 @@ table.claims tr.clickable:hover td { background: var(--accent-soft); }
   :root { --spring: ease-out; }
   .btn, .pill, .chip-btn, .quick-tile, .card-obj, .quick-btn, .to-top, .ask-fab, .rail-btn, .star-btn, .recent-btn, .mode-pick button,
   .site-nav a, .site-actions a:not(.btn), .obj-nav a { --sd: .12s; }
+}
+
+/* Плашка ожидания, пока бесплатный сервер просыпается */
+.wake { position: fixed; top: 84px; left: 50%; transform: translateX(-50%); z-index: 1300; display: flex; align-items: center; gap: 12px; width: max-content; max-width: calc(100vw - 32px);
+  padding: 12px 18px; border-radius: var(--r-md); background: var(--ink); color: #fff; font-size: 14px; box-shadow: var(--shadow-up); }
+.wake b { display: block; }
+.wake i { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(255,255,255,.3); border-top-color: #fff; animation: wake-spin .9s linear infinite; }
+@keyframes wake-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .wake i { animation-duration: 3s; } }
+
+/* Телефон: широкие таблицы прокручиваются внутри себя, а не вместе со страницей */
+.prob.prob-wide { grid-template-columns: 260px 1fr 54px; }
+@media (max-width: 640px) {
+  table.data { display: block; max-width: 100%; overflow-x: auto; }
+  .grid-2, .two, .steps, .steps.cols-5, .steps.cols-4 { grid-template-columns: minmax(0, 1fr); }
+  .grid-2 > *, .two > *, .steps > * { min-width: 0; }
+  .prob.prob-wide { grid-template-columns: minmax(0, 1fr) 90px 48px; }
+  .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .form-grid input, .form-grid select { width: 100%; min-width: 0; }
+  .form .btn { max-width: 100%; }
+  .obj-hero { grid-template-columns: minmax(0, 1fr); padding: 16px 18px; }
+  .obj-title { padding: 22px; }
+  .algo-votes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

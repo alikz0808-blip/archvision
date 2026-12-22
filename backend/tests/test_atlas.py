@@ -55,3 +55,15 @@ def test_atlas_missing_gives_404(client, tmp_path, monkeypatch):
         assert client.get("/api/atlas/summary").status_code == 404
     finally:
         atlas.load.cache_clear()
+
+
+def test_residents_of_untyped_buildings():
+    r = atlas.residents_of
+    yes = {"building": "yes"}
+    assert r(yes, 120, 1, True) == atlas.PERSONS_PER_HOUSE          # без типа, размер частного дома
+    assert r(yes, 30, 1, True) == 0                                 # сарай или гараж
+    assert r(yes, 1000, 1, True) == 0                               # крупное низкое — скорее склад
+    assert r(yes, 1000, 5, False) == 1000 * 5 * 0.75 / 25           # крупное многоэтажное — квартиры
+    assert r({**yes, "shop": "mall"}, 1000, 5, False) == 0          # явно нежилое
+    assert r({"building": "school"}, 1000, 4, False) == 0
+    assert r({"building": "house"}, 500, 2, False) == atlas.PERSONS_PER_HOUSE

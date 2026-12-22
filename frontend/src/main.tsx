@@ -4,6 +4,7 @@ import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom
 import { AuthProvider, useAuth } from './auth'
 import { CompareProvider, ToastProvider } from './components/kit'
 import Shell from './components/Shell'
+import WakeNotice from './components/WakeNotice'
 import QuickBar from './components/QuickBar'
 import SiteHeader from './components/SiteHeader'
 import { AdminAudit, AdminEdit, AdminImport, AdminLayout, AdminModeration, AdminObjects, AdminOverview, AdminUsers, AdminZones } from './pages/Admin'
@@ -34,7 +35,7 @@ function Private({ children }: { children: ReactNode }) {
 }
 
 function Site() {
-  return <><SiteHeader /><Outlet /><QuickBar /></>
+  return <><SiteHeader /><WakeNotice /><Outlet /><QuickBar /></>
 }
 
 createRoot(document.getElementById('root')!).render(

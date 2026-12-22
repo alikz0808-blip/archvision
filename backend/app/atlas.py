@@ -37,11 +37,31 @@ HOUSE = {"house", "detached", "semidetached_house", "terrace", "bungalow"}
 M2_PER_PERSON = 25.0      # жилая площадь на человека — грубое допущение для оценки
 LIVING_SHARE = 0.75       # доля жилой площади в площади этажа
 PERSONS_PER_HOUSE = 3.5
-# Официальная численность населения для калибровки. Оценка по зданиям видит жителей только там, где в OSM указан
-# жилой тип дома (≈64 тыс. из 181 тыс. зданий), и даёт ≈1,43 млн — меньше реальной. Поэтому итог по городу
-# выравнивается под официальные данные, а распределение по домам, районам и клеткам остаётся из оценки.
+# В OSM у большинства зданий тип не указан (building=yes). Если на них нет признаков нежилого назначения, считаем:
+# 60–300 м² — частный дом; крупные здания от 4 этажей — многоквартирный дом; остальные (сараи, склады) — без жителей.
+NON_RESIDENTIAL_TAGS = ("amenity", "shop", "office", "tourism", "leisure", "healthcare", "industrial", "man_made", "craft",
+                        "religion", "railway", "power", "military", "historic")
+HOUSE_AREA = (60.0, 300.0)
+FLATS_MIN_LEVELS = 4
+FLATS_MIN_AREA = {"osm": 150.0, "model": 300.0}  # этажность от модели менее надёжна — порог площади выше
+# Официальная численность: оценка по зданиям даёт близкий итог, остаток выравнивается общим множителем.
 POPULATION_OFFICIAL = 2_390_000
 POPULATION_SOURCE = "Бюро национальной статистики по г. Алматы: более 2,39 млн человек на 1 октября 2026 г."
+
+
+def residents_of(tags: dict, area: float, levels: float | None, levels_from_model: bool) -> float:
+    """Грубая оценка числа жителей здания по типу, площади и этажности."""
+    b = tags.get("building", "")
+    flats = area * (levels or 1) * LIVING_SHARE / M2_PER_PERSON
+    if b in RESIDENTIAL:
+        return flats
+    if b in HOUSE:
+        return PERSONS_PER_HOUSE
+    if b != "yes" or any(k in tags for k in NON_RESIDENTIAL_TAGS):
+        return 0.0
+    if (levels or 1) >= FLATS_MIN_LEVELS and area >= FLATS_MIN_AREA["model" if levels_from_model else "osm"]:
+        return flats
+    return PERSONS_PER_HOUSE if HOUSE_AREA[0] <= area <= HOUSE_AREA[1] else 0.0
 
 
 # ---------------- загрузка ----------------
@@ -226,11 +246,10 @@ def build(params: dict, hazard_intensity: int = 9, log=print) -> dict:
             mix = mixture({ml.GROUP_TO_SYSTEM[c]: float(p) for c, p in zip(params["classes"], probs)}, hazard_intensity, yr,
                           lv or (h / 3.2 if h else None), irregular=shape != "rectangular" and area > 150, pounding=pound)
             tier, index, vclass = mix["tier"], mix["index"], class_of_v(mix["v"])
-        b = tags.get("building", "")
-        res = (area * (lv or 1) * LIVING_SHARE / M2_PER_PERSON) if b in RESIDENTIAL else PERSONS_PER_HOUSE if b in HOUSE else 0
+        res = residents_of(tags, area, lv, bool(lf))
         for k, v in (("lat", round(lat, 6)), ("lon", round(lon, 6)), ("lv", int(lv) if lv else 0), ("lf", int(bool(lf))), ("yr", yr or 0), ("ar", round(area)),
                      ("g", gi), ("gp", round(float(probs[gi]) * 100)), ("vc", "ABCDEF".index(vclass)), ("t", TIERS.index(tier)),
-                     ("ix", index), ("d", district), ("res", round(res)), ("pd", int(pound))):
+                     ("ix", index), ("d", district), ("res", round(res, 1)), ("pd", int(pound))):
             cols[k].append(v)
         if i % 20000 == 0:
             log(f"оценено {i}/{len(els)} за {time.perf_counter() - t0:.0f} с")

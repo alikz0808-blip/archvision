@@ -31,7 +31,7 @@ export function AlgoComparison({ met }: { met: MLMetrics }) {
   const rows: AlgoRow[] = met.comparison ?? []
   const best = Math.max(...rows.filter(r => r.key !== 'baseline').map(r => r.accuracy))
   return (
-    <div style={{ display: 'grid', gap: 24 }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 24 }}>
       <table className="data">
         <thead><tr><th>Алгоритм</th><th>Точность (CV)</th><th>Macro-F1</th><th>На обучающих</th><th>Переобучение</th><th>Время CV</th><th>Объяснимость</th></tr></thead>
         <tbody>{rows.map(r => {
@@ -52,7 +52,7 @@ export function AlgoComparison({ met }: { met: MLMetrics }) {
       <div className="panel">
         <h3>Точность на кросс-валидации</h3>
         {rows.map(r => (
-          <div key={r.key} className="prob" style={{ gridTemplateColumns: '260px 1fr 54px' }}>
+          <div key={r.key} className="prob prob-wide">
             <span>{r.name}</span>
             <span className="track"><i style={{ width: `${r.accuracy * 100}%`, background: r.key === 'baseline' ? 'var(--rule-2)' : r.accuracy === best ? 'var(--ok)' : 'var(--ink)' }} /></span>
             <span className="mono">{pct(r.accuracy)}</span>

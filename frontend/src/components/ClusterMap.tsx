@@ -46,7 +46,7 @@ export default function ClusterMap() {
   const color = (p: ClusterResult['points'][number]) => colorBy === 'cluster' ? CLUSTER_COLORS[p.cluster % 7] : (GROUP_COLOR[p.group ?? ''] ?? '#999')
 
   return (
-    <div style={{ display: 'grid', gap: 24 }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 24 }}>
       <div className="toolbar">
         <div className="chips">
           <span className="lbl-text" style={{ alignSelf: 'center', marginRight: 6 }}>Число кластеров k</span>

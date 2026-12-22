@@ -218,3 +218,11 @@ def test_data_fix_replaces_wrong_architect(client):
 def test_petronas_height_fix(client):
     o = client.get("/api/catalog/petronas-towers").json()
     assert 400 < o["height_m"] < 460
+
+
+def test_completion_years(client):
+    for slug, year in (("atomium", 1958), ("burj-khalifa", 2010), ("eiffel-tower", 1889), ("willis-tower", 1973),
+                       ("petronas-towers", 1998), ("ostankino-tower", 1967), ("solomon-r-guggenheim-museum", 1959)):
+        o = client.get(f"/api/catalog/{slug}").json()
+        assert o["year"] == year, slug
+        assert next(c for c in o["claims"] if c["attribute"] == "year_built")["value"] == year, slug

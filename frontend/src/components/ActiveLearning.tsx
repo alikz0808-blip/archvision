@@ -65,8 +65,8 @@ export default function ActiveLearning({ onRetrained }: { onRetrained: () => voi
   if (!d) return <span className="mono">Загрузка…</span>
   const hist = d.history
   return (
-    <div style={{ display: 'grid', gap: 24 }}>
-      <div className="steps" style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 24 }}>
+      <div className="steps cols-4">
         <div className="step"><span className="label">1</span><h4>Модель сомневается</h4><p>Находим объекты, где вероятности классов близки (высокая энтропия), или где модель спорит с меткой.</p></div>
         <div className="step"><span className="label">2</span><h4>Человек уточняет</h4><p>Редактор проверяет источники и ставит или исправляет метку несущей системы.</p></div>
         <div className="step"><span className="label">3</span><h4>Переобучение</h4><p>Новая версия модели учится на уточнённых данных.</p></div>

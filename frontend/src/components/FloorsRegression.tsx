@@ -16,7 +16,7 @@ export default function FloorsRegression() {
   if (!d) return <span className="mono">Загрузка…</span>
   const k = d.metrics.knn, b = d.metrics.baseline
   return (
-    <div style={{ display: 'grid', gap: 24 }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 24 }}>
       <div className="kpis">
         <div className="kpi"><b>{d.n.toLocaleString('ru-RU')}</b><span className="label">зданий Алматы с этажностью в OSM — обучающая выборка</span></div>
         <div className="kpi"><b>±{k.mae.toFixed(2)}</b><span className="label">этажа — средняя ошибка (у базовой линии ±{b.mae.toFixed(2)})</span></div>

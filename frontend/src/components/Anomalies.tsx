@@ -25,7 +25,7 @@ export default function Anomalies() {
   if (err) return <p className="sub">{err}</p>
   if (!d) return <span className="mono">Загрузка…</span>
   return (
-    <div style={{ display: 'grid', gap: 24 }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 24 }}>
       <div className="grid-2">
         <div className="panel">
           <h3>Насколько объект необычен</h3>

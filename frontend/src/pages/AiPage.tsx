@@ -100,7 +100,7 @@ function Playground() {
 }
 
 const AI_TASKS = [
-  { kind: 'классификация', title: 'Тип несущей конструкции', href: '#ai-classify', text: 'Кладка, бетон, сталь или дерево — по году, высоте, материалам и типу здания. Четыре алгоритма, лучшие — около 95% на кросс-валидации.' },
+  { kind: 'классификация', title: 'Тип несущей конструкции', href: '#ai-classify', text: 'Кладка, бетон, сталь или дерево — по году, высоте, материалам и типу здания. Четыре алгоритма, лучший — {acc} на кросс-валидации.' },
   { kind: 'регрессия', title: 'Этажность здания', href: '#ai-floors', text: 'Если в OSM нет этажности, kNN оценивает её по похожим зданиям квартала. Ошибка в среднем меньше этажа.' },
   { kind: 'без учителя', title: 'Группы похожих зданий', href: '#ai-clusters', text: 'k-средних и PCA сами находят группы, не зная правильных ответов.' },
   { kind: 'аномалии', title: 'Ошибки в данных', href: '#ai-anomalies', text: 'Расстояние Махаланобиса и проверки согласованности находят подозрительные записи каталога.' },
@@ -125,6 +125,7 @@ export default function AiPage() {
   }
   const a = st?.active
   const met = a?.metrics
+  const accs = (met?.comparison ?? []).filter(r => r.key !== 'baseline').map(r => r.accuracy)
   return (
     <>
       <section className="section">
@@ -135,7 +136,7 @@ export default function AiPage() {
             <p>В ArchVision не одна модель, а несколько — под разные задачи. Почти всё написано с нуля, без готовых ML-библиотек, и проверено <Term k="cv">кросс-валидацией</Term>.</p>
           </div>
           <div className="ai-tasks">
-            {AI_TASKS.map(t => { const body = <><span className="label">{t.kind}</span><h4>{t.title}</h4><p>{t.text}</p></>
+            {AI_TASKS.map(t => { const body = <><span className="label">{t.kind}</span><h4>{t.title}</h4><p>{t.text.replace('лучший — {acc}', accs.length ? `лучший — ${(Math.max(...accs) * 100).toFixed(1).replace('.', ',')}%` : 'сравнение')}</p></>
               return t.href.startsWith('/') ? <Link key={t.title} className="step" to={t.href}>{body}</Link>
                 : t.href ? <a key={t.title} className="step" href={t.href}>{body}</a> : <div key={t.title} className="step">{body}</div> })}
           </div>
@@ -149,9 +150,9 @@ export default function AiPage() {
             <h2>Своя обучаемая модель</h2>
             <p>ArchVision учится на собственной базе: по году, высоте, материалам, типу здания и широте предсказывает, из чего сделана несущая конструкция — кладка, бетон, сталь или дерево. Модель написана с нуля, без готовых ML-библиотек.</p>
           </div>
-          <div className="steps" style={{ gridTemplateColumns: 'repeat(5, 1fr)' }}>
+          <div className="steps cols-5">
             <div className="step"><span className="label">1 · данные</span><h4>{st?.available_samples ?? '…'} объектов</h4><p>Объекты каталога с указанной несущей системой — это «учитель» (<Term k="labels">метки</Term>).</p></div>
-            <div className="step"><span className="label">2 · признаки</span><h4>{st?.features.length ?? 19} чисел</h4><p>Год, высота и площадь (логарифм), флаги материалов и главный материал, тип, широта, признаки «значение неизвестно».</p></div>
+            <div className="step"><span className="label">2 · признаки</span><h4>{st?.features.length ?? 26} чисел</h4><p>Год, высота и площадь (логарифм), флаги материалов и главный материал, тип, широта, признаки «значение неизвестно».</p></div>
             <div className="step"><span className="label">3 · модели</span><h4>4 алгоритма</h4><p>Логистическая регрессия, k ближайших соседей, дерево решений и нейросеть — все написаны с нуля.</p></div>
             <div className="step"><span className="label">4 · обучение</span><h4><Term k="gd">Градиентный спуск</Term></h4><p>500 <Term k="epoch">эпох</Term>, минимизация <Term k="xent">кросс-энтропии</Term> с <Term k="l2">L2-регуляризацией</Term> против <Term k="overfit">переобучения</Term>.</p></div>
             <div className="step"><span className="label">5 · проверка</span><h4>{met?.k_folds ?? 5}-блочная CV</h4><p>Каждый объект предсказывается моделью, которая его не видела.</p></div>
@@ -202,8 +203,8 @@ w ← w − η · ∂L/∂w                       — шаг градиентн�
             <div className="tree-wrap"><DecisionTree node={met.tree_structure} /></div>
           </div>}
           {met.mlp_loss_history && <div className="grid-2" style={{ marginTop: 24 }}>
-            <div className="panel"><h3>Нейросеть: {st?.features.length ?? 19} → {met.mlp_hidden} → {met.classes.length}</h3>
-              <p className="sub">Вход — {st?.features.length ?? 19} признаков, скрытый слой из {met.mlp_hidden} нейронов с активацией <Term k="tanh">tanh</Term>, выход — <Term k="softmax">softmax</Term> по {met.classes.length} классам. Обучение — <Term k="backprop">обратное распространение ошибки</Term>, 1500 <Term k="epoch">эпох</Term>.</p>
+            <div className="panel"><h3>Нейросеть: {st?.features.length ?? 26} → {met.mlp_hidden} → {met.classes.length}</h3>
+              <p className="sub">Вход — {st?.features.length ?? 26} признаков, скрытый слой из {met.mlp_hidden} нейронов с активацией <Term k="tanh">tanh</Term>, выход — <Term k="softmax">softmax</Term> по {met.classes.length} классам. Обучение — <Term k="backprop">обратное распространение ошибки</Term>, 1500 <Term k="epoch">эпох</Term>.</p>
               <LossCurve data={met.mlp_loss_history} /></div>
             <div className="panel"><h3>Что из этого следует</h3>
               <p className="sub">Нейросеть и kNN достигают 100% на обучающих данных, но на новых зданиях их точность ниже — это и есть переобучение. На 68 объектах сложная модель почти не выигрывает у простой: для маленьких данных важнее качество признаков, чем сложность алгоритма.</p></div>
@@ -214,7 +215,7 @@ w ← w − η · ∂L/∂w                       — шаг градиентн�
       <section className="section" id="ai-clusters">
         <div className="wrap">
           <div className="sec-head"><span className="num">ИИ / 05</span><h2>Обучение без учителя</h2>
-            <p>Здесь модель не знает правильных ответов. Метод <Term k="kmeans">k-средних</Term> сам делит здания на группы по сходству признаков, а метод главных компонент (<Term k="pca">PCA</Term>) сжимает 15 признаков до двух осей, чтобы их можно было нарисовать. Потом сравниваем найденные группы с настоящими типами конструкций.</p></div>
+            <p>Здесь модель не знает правильных ответов. Метод <Term k="kmeans">k-средних</Term> сам делит здания на группы по сходству признаков, а метод главных компонент (<Term k="pca">PCA</Term>) сжимает {st?.features.length ?? 26} признаков до двух осей, чтобы их можно было нарисовать. Потом сравниваем найденные группы с настоящими типами конструкций.</p></div>
           <ClusterMap />
         </div>
       </section>
